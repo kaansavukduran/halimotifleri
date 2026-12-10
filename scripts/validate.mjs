@@ -24,6 +24,9 @@ for (const record of records) {
     assert.equal(record.source, `https://www.artic.edu/artworks/${record.museumId}`);
   }
   assert.ok(record.title && record.sourceTitle && record.accession);
+  if (record.details?.sortYear !== undefined) {
+    assert.ok(Number.isInteger(record.details.sortYear) && record.details.date, record.id);
+  }
   assert.ok(!ids.has(record.id), `Duplicate record: ${record.id}`);
   ids.add(record.id);
   assert.ok(record.region === null || Object.hasOwn(map.points, record.region), record.id);

@@ -1,3 +1,4 @@
+import { chronologyYear, compareByDate } from './chronology';
 import { regionalFacts, typeByArtifact } from './regional-types';
 import { contextNotes } from './context-notes';
 import { catalogFacets, classify } from './catalog-topics';
@@ -20,7 +21,7 @@ export function detailCaption(record: RecordView) {
 }
 
 export function galleryCard(record: RecordView) {
-  return `<article class="artifact-card">
+  return `<article class="artifact-card" data-year="${chronologyYear(record) ?? ''}">
     <a href="#/eser/${record.id}">
       <div class="artifact-preview">
         ${record.image ? imageTag(record.image, false) : `<div class="archive-slip"><span>${escape(museumName(record).toLocaleUpperCase('en'))}</span><b>${escape(record.accession)}</b><small>Koleksiyon kaydı</small></div>`}
@@ -58,11 +59,11 @@ export function bindGallery(root: HTMLElement) {
     const search = normalize(filters.get('ara') ?? '');
     const region = filters.get('bolge');
     const period = periods.find(item => item.id === filters.get('donem'));
-    const list = [...catalog()].sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image))).filter(record => {
+    const list = catalog().sort(region ? compareByDate : (a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image))).filter(record => {
       if (region && record.region !== region) return false;
       if (period) {
-        const start = record.details?.start;
-        const end = record.details?.end;
+        const start = record.details?.start ?? chronologyYear(record);
+        const end = record.details?.end ?? chronologyYear(record);
         if (start == null || end == null || start > period.end || end < period.start) return false;
       }
       const classification = classify(record);

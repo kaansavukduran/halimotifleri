@@ -146,6 +146,11 @@ test('all atlas regions expose photographed rug types with sourced technical inf
     const types = page.getByRole('region', { name: 'Bölgenin halı türleri' });
     await expect(types).toBeVisible();
     expect(await types.getByRole('heading', { level: 4 }).count()).toBeGreaterThan(1);
+    const years = await types.locator('.regional-type').evaluateAll(cards => cards.map(card => {
+      const year = card.getAttribute('data-year');
+      return year ? Number(year) : Number.POSITIVE_INFINITY;
+    }));
+    expect(years).toEqual([...years].sort((a, b) => a - b));
     const first = types.locator('.regional-type').first();
     await expect(first.getByText('Malzeme', { exact: true })).toBeVisible();
     await expect(first.getByText('Dokuma tekniği', { exact: true })).toBeVisible();
@@ -160,4 +165,32 @@ test('all atlas regions expose photographed rug types with sourced technical inf
   await kashmir.getByRole('link', { name: 'İşaretli fotoğrafı incele' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Bin çiçek bezemeli yün halı' })).toBeVisible();
   await expect(page.getByText('Paşmina (ince keçi lifi)', { exact: true })).toBeVisible();
+});
+
+
+test('the museum gallery preserves regional chronology and leaves undated artifacts last', async ({ page }) => {
+  await page.route('https://api.artic.edu/**', route => route.abort());
+  await page.goto('./#/eserler?bolge=orta-asya');
+  const cards = page.locator('.artifact-card');
+  await expect(cards.first()).toContainText('Pazyryk');
+  const years = await cards.evaluateAll(items => items.map(item => {
+    const year = item.getAttribute('data-year');
+    return year ? Number(year) : Number.POSITIVE_INFINITY;
+  }));
+  expect(years[0]).toBeLessThan(0);
+  expect(years).toEqual([...years].sort((a, b) => a - b));
+  await page.goto('./#/atlas?bolge=kuzey-afrika');
+  await expect(page.getByRole('heading', { name: 'Tarihi belirlenemeyen örnekler' })).toBeVisible();
+  await expect(page.locator('.regional-type').last()).toHaveAttribute('data-year', '');
+});
+
+test('header and favicon use the inverted rust-colored emblem', async ({ page }) => {
+  await page.route('https://api.artic.edu/**', route => route.abort());
+  await page.goto('./#/atlas');
+  const logo = page.locator('.brand svg path');
+  await expect(logo).toHaveAttribute('transform', 'rotate(180 626.5 647.5)');
+  await expect(logo).toHaveCSS('fill', 'rgb(164, 62, 46)');
+  const favicon = await page.locator('link[rel=icon]').evaluate(link => (link as HTMLLinkElement).href);
+  const response = await page.request.get(favicon);
+  expect(await response.text()).toContain('rotate(180 626.5 647.5)');
 });

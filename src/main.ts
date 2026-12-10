@@ -147,6 +147,8 @@ function render() {
       root.innerHTML = `<div class="section-heading"><div><h1>Kaynaklar ve görsel hakları</h1><p>Eser kaydı, görsel lisansı ve öğretim çiziminin dayanağı.</p></div></div>
       <div class="reference-copy"><h2>Koleksiyon</h2><p>Eser adları, envanter numaraları ve tarihler müze katalogları ve kaynakları belirtilen Wikimedia Commons kayıtlarına dayanır. Türkçe adlar uygulama için çevrilmiştir. Bir bilgi yüklenemezse özgün kurum kaydına bağlantı sunulur.</p>
       <p>Fotoğrafların kamu malı durumu veya açık lisansı, atıf bilgileriyle birlikte eser sayfasında gösterilir. Yakınlaştırma ve 3B gösterim, aynı ön yüz fotoğrafını kullanır. Kapak deseni, motif çizimleri ve dokuma modelleri eğitim için hazırlanmıştır.</p>
+      <p>Atlas, müze kayıtları ve açık fotoğraf arşivlerinde belgelenen bir seçkidir. Kronoloji kayıtların başlangıç tarihini veya kaynağın verdiği yaklaşık yılı kullanır. Dokuma tarihi bilinmediğinde fotoğraf yılı, dokumanın üretim tarihi yerine kullanılmaz.</p>
+      <p>Sol üstteki amblem Vegan Türkiye’nin vektör logosundan uyarlanmıştır. ${sourceLink('https://veganturkiye.com/brand/vegan-turkiye-logo-dark.svg', 'Özgün logo')}</p>
       <h2>Kaynakça</h2><ul class="source-list">${Object.values(sources).map(source => `<li>${sourceLink(source.url, source.title)}</li>`).join('')}</ul></div>`;
       break;
     default:

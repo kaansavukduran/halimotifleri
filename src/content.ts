@@ -78,6 +78,7 @@ export interface MuseumDetails {
   date: string;
   start: number | null;
   end: number | null;
+  sortYear?: number;
   place: string;
   medium: string;
   dimensions: string;

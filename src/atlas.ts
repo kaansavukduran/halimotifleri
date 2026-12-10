@@ -1,9 +1,10 @@
+import { chronologyYear, compareByDate } from './chronology';
 import { periods, regions, sources } from './content';
 import { escape, sourceLink } from './dom';
 import map from './map.json';
 import { catalog, getRecord } from './museum';
 import { imageTag } from './exhibits';
-import { regionalFacts, regionalTypes, type RegionalType } from './regional-types';
+import { regionalFacts, regionalTypes } from './regional-types';
 
 type Filter = { region: string; period: string };
 const points = map.points as Record<string, number[]>;
@@ -14,30 +15,36 @@ export function periodDate(start: number, end: number) {
 }
 
 function renderRegionalTypes(regionId: string) {
-  const types = regionalTypes[regionId] ?? [];
-  const families = new Map<string, RegionalType[]>();
-  for (const type of types) {
-    const entries = families.get(type.family) ?? [];
-    entries.push(type);
-    families.set(type.family, entries);
+  const entries = (regionalTypes[regionId] ?? []).map(type => ({
+    type, record: getRecord(type.artifact)!,
+  })).sort((a, b) => compareByDate(a.record, b.record));
+  const dated = entries.filter(entry => chronologyYear(entry.record) !== null);
+  const undated = entries.filter(entry => chronologyYear(entry.record) === null);
+
+  function list(items: typeof entries) {
+    return `<ol class="regional-type-grid">${items.map(({ type, record }) => {
+      const year = chronologyYear(record);
+      return `<li><article class="regional-type" data-year="${year ?? ''}">
+        <a class="regional-photo" href="#/eser/${record.id}" aria-label="${escape(record.title)} eserini incele">
+          ${imageTag(record.image!, false)}
+        </a>
+        <div class="regional-type-body">
+          <p class="regional-type-date">${escape(record.details?.date || 'Tarihi bilinmiyor')}</p>
+          <p class="muted regional-type-family">${escape(type.family)}</p>
+          <h4>${escape(type.name)}</h4>
+          <dl class="facts">${regionalFacts(type).map(([label, value]) => `<div><dt>${label}</dt><dd>${escape(value ?? 'Kaynakta belirtilmemiş')}</dd></div>`).join('')}</dl>
+          ${type.reading ? `<p><strong>Motif ve bağlam</strong> ${escape(type.reading)}</p>` : ''}
+          <div class="regional-type-links"><a href="#/eser/${record.id}">İşaretli fotoğrafı incele</a>${sourceLink(record.source, 'Eserin kaynağı')}</div>
+        </div>
+      </article></li>`;
+    }).join('')}</ol>`;
   }
+
   return `<section class="regional-types" aria-labelledby="regional-types-heading">
     <div class="subheading"><div><h2 id="regional-types-heading">Bölgenin halı türleri</h2>
-    <p>Malzeme, teknik ve kullanım bilgileri karttaki örneğe aittir.</p></div></div>
-    ${[...families].map(([family, entries]) => `<section class="regional-family"><h3>${escape(family)}</h3>
-      <div class="regional-type-grid">${entries.map(type => {
-        const record = getRecord(type.artifact)!;
-        return `<article class="regional-type">
-          <a class="regional-photo" href="#/eser/${record.id}" aria-label="${escape(record.title)} eserini incele">
-            ${imageTag(record.image!, false)}
-          </a>
-          <div class="regional-type-body"><h4>${escape(type.name)}</h4>
-            <dl class="facts">${regionalFacts(type).map(([label, value]) => `<div><dt>${label}</dt><dd>${escape(value ?? 'Kaynakta belirtilmemiş')}</dd></div>`).join('')}</dl>
-            ${type.reading ? `<p><strong>Motif ve bağlam</strong> ${escape(type.reading)}</p>` : ''}
-            <div class="regional-type-links"><a href="#/eser/${record.id}">İşaretli fotoğrafı incele</a>${sourceLink(record.source, 'Eserin kaynağı')}</div>
-          </div>
-        </article>`;
-      }).join('')}</div></section>`).join('')}
+    <p>Fotoğraflı seçki, kayıtların başlangıç tarihine göre eskiden yeniye sıralanır. Kartlarda eserin ait olduğu tür ve alt tür gösterilir.</p></div></div>
+    ${dated.length ? `<section aria-label="Tarihlenen örnekler">${list(dated)}</section>` : ''}
+    ${undated.length ? `<section class="regional-undated" aria-labelledby="regional-undated-heading"><h3 id="regional-undated-heading">Tarihi belirlenemeyen örnekler</h3>${list(undated)}</section>` : ''}
   </section>`;
 }
 
@@ -82,7 +89,7 @@ export function renderAtlas(query: URLSearchParams) {
   <section class="history">
     <div class="subheading"><h2>Zaman çizelgesi</h2></div>
     <nav aria-label="Tarih dönemleri" class="timeline">${periods.map(item => `<a ${period.id === item.id ? 'aria-current="true"' : ''} href="#/atlas?bolge=${selected.id}&amp;donem=${item.id}"><span>${escape(periodDate(item.start, item.end))}</span>${item.title}</a>`).join('')}</nav>
-    <div class="history-detail"><div><h3>${period.title}</h3><p>${period.text}</p><p class="text-link">${sourceLink(sources[period.source].url, 'Tarihsel kaynak')}</p></div><a class="button secondary" href="#/eserler?donem=${period.id}">Bu dönemin eserleri</a></div>
+    <div class="history-detail"><div><h3>${period.title}</h3><p>${period.text}</p><p class="text-link">${sourceLink(sources[period.source].url, 'Tarihsel kaynak')}</p></div><a class="button secondary" href="#/eserler?bolge=${selected.id}&amp;donem=${period.id}">Bu dönemin eserleri</a></div>
   </section>`;
 }
 

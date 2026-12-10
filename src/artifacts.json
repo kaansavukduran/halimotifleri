@@ -1708,7 +1708,8 @@
       "end": null,
       "place": "Tibet",
       "medium": "Yün",
-      "dimensions": ""
+      "dimensions": "",
+      "sortYear": 1900
     },
     "image": {
       "url": "media/museum/commons-6669677.webp",
@@ -1758,7 +1759,8 @@
       "end": null,
       "place": "Memlük dönemi; Mısır halı geleneği",
       "medium": "",
-      "dimensions": ""
+      "dimensions": "",
+      "sortYear": 1500
     },
     "image": {
       "url": "media/museum/commons-57854928.webp",
@@ -1808,7 +1810,8 @@
       "end": null,
       "place": "Memlük dönemi; kesin dokuma yeri bu kayıtta belirtilmiyor",
       "medium": "",
-      "dimensions": ""
+      "dimensions": "",
+      "sortYear": 1500
     },
     "image": {
       "url": "media/museum/commons-22938653.webp",
@@ -2086,6 +2089,516 @@
         "label": "Dış figür kuşağı",
         "note": "Dış kuşakta at ve insan figürleri, içteki hayvan dizisinden ayrı bir sırada ilerliyor.",
         "source": "https://commons.wikimedia.org/wiki/File:Pazyryk_carpet.jpg"
+      }
+    ]
+  },
+  {
+    "id": "commons-6643019",
+    "museumId": 6643019,
+    "museum": "Museum für Islamische Kunst, Berlin",
+    "title": "Küçük desenli Holbein halısı",
+    "sourceTitle": "Small-pattern Holbein carpet",
+    "accession": "Commons 6643019",
+    "region": "anadolu",
+    "motifs": [
+      "madalyon",
+      "bordur"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Small_pattern_Holbein_carpet_Anatolia_16th_century.jpg",
+    "details": {
+      "date": "16. yüzyıl",
+      "start": 1500,
+      "end": 1599,
+      "place": "Anadolu",
+      "medium": "",
+      "dimensions": ""
+    },
+    "image": {
+      "url": "media/museum/commons-6643019.webp",
+      "width": 752,
+      "height": 1450,
+      "alt": "Küçük desenli Holbein halısı gerçek dokuma fotoğrafı",
+      "rights": "Kamu malı",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Rosamond Mack, Bazaar to Piazza, s. 79 / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Small_pattern_Holbein_carpet_Anatolia_16th_century.jpg"
+    },
+    "marks": [
+      {
+        "motif": "madalyon",
+        "x": 0.51,
+        "y": 0.49,
+        "label": "Sıralanan küçük birimler",
+        "note": "Kırmızı zeminde iç içe çokgen ve dairesel biçimler ardışık sıralar oluşturuyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Small_pattern_Holbein_carpet_Anatolia_16th_century.jpg"
+      },
+      {
+        "motif": "bordur",
+        "x": 0.92,
+        "y": 0.5,
+        "label": "Koyu dış kuşak",
+        "note": "Zemindeki daha büyük tekrarların yanında ince bir çevre kuşağı görülüyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Small_pattern_Holbein_carpet_Anatolia_16th_century.jpg"
+      }
+    ]
+  },
+  {
+    "id": "commons-60894260",
+    "museumId": 60894260,
+    "museum": "The Metropolitan Museum of Art",
+    "title": "Holbein düzenli Ezine halısı",
+    "sourceTitle": "Holbein Ezine Carpet",
+    "accession": "1974.149.24",
+    "region": "anadolu",
+    "motifs": [
+      "madalyon",
+      "yildiz"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Holbein_Ezine_Carpet_MET_204477.jpg",
+    "details": {
+      "date": "Muhtemelen 19. yüzyıl başı",
+      "start": 1800,
+      "end": 1825,
+      "place": "Ezine adıyla kataloglanmış",
+      "medium": "Yün çözgü, atkı ve hav; simetrik düğüm",
+      "dimensions": ""
+    },
+    "image": {
+      "url": "media/museum/commons-60894260.webp",
+      "width": 558,
+      "height": 632,
+      "alt": "Holbein düzenli Ezine halısı gerçek dokuma fotoğrafı",
+      "rights": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "credit": "The Metropolitan Museum of Art / Open Access",
+      "source": "https://commons.wikimedia.org/wiki/File:Holbein_Ezine_Carpet_MET_204477.jpg"
+    },
+    "marks": [
+      {
+        "motif": "madalyon",
+        "x": 0.49,
+        "y": 0.51,
+        "label": "Ortadaki geniş çokgen",
+        "note": "Siyah beyaz arşiv fotoğrafında, merkezdeki geniş çokgen ve iki uçtaki küçük birimler ayırt edilebiliyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Holbein_Ezine_Carpet_MET_204477.jpg"
+      },
+      {
+        "motif": "yildiz",
+        "x": 0.63,
+        "y": 0.405,
+        "label": "Zemindeki yıldız",
+        "note": "Koyu merkez alanında sıralanan küçük yıldız biçimlerinden biri.",
+        "source": "https://commons.wikimedia.org/wiki/File:Holbein_Ezine_Carpet_MET_204477.jpg"
+      }
+    ]
+  },
+  {
+    "id": "commons-27305189",
+    "museumId": 27305189,
+    "museum": "Los Angeles County Museum of Art",
+    "title": "LACMA’daki Erdebil halısı",
+    "sourceTitle": "Ardabil Carpet",
+    "accession": "53.50.2",
+    "region": "iran",
+    "motifs": [
+      "madalyon",
+      "bordur"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Ardabil_Carpet_LACMA_53.50.2_(1_of_8).jpg",
+    "details": {
+      "date": "1539–1540, Hicrî 946",
+      "start": 1539,
+      "end": 1540,
+      "place": "İran; LACMA kaydında Tebriz",
+      "medium": "İpek temel üzerine düğümlü yün hav",
+      "dimensions": ""
+    },
+    "image": {
+      "url": "media/museum/commons-27305189.webp",
+      "width": 1450,
+      "height": 824,
+      "alt": "LACMA’daki Erdebil halısı gerçek dokuma fotoğrafı",
+      "rights": "Kamu malı",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Los Angeles County Museum of Art / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Ardabil_Carpet_LACMA_53.50.2_(1_of_8).jpg"
+    },
+    "marks": [
+      {
+        "motif": "madalyon",
+        "x": 0.45,
+        "y": 0.48,
+        "label": "Merkez madalyonu",
+        "note": "Geniş, dilimli merkez parçasının çevresindeki küçük bezeme birimleri koyu zeminden ayrılıyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Ardabil_Carpet_LACMA_53.50.2_(1_of_8).jpg"
+      },
+      {
+        "motif": "bordur",
+        "x": 0.07,
+        "y": 0.51,
+        "label": "Kenar kuşağı",
+        "note": "Çiçekli zeminden farklı bir tekrar düzeni halının çevresini izliyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Ardabil_Carpet_LACMA_53.50.2_(1_of_8).jpg"
+      }
+    ]
+  },
+  {
+    "id": "commons-146044736",
+    "museumId": 146044736,
+    "museum": "The Burrell Collection",
+    "title": "Wagner Bahçe Halısı",
+    "sourceTitle": "Wagner Garden Carpet",
+    "accession": "Commons 146044736",
+    "region": "iran",
+    "motifs": [
+      "bahce",
+      "cicek"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Wagner_Garden_Carpet,_Burrell_Gollection.jpg",
+    "details": {
+      "date": "17. yüzyıl",
+      "start": 1600,
+      "end": 1699,
+      "place": "İran, Kirman geleneği",
+      "medium": "",
+      "dimensions": ""
+    },
+    "image": {
+      "url": "media/museum/commons-146044736.webp",
+      "width": 879,
+      "height": 1080,
+      "alt": "Wagner Bahçe Halısı gerçek dokuma fotoğrafı",
+      "rights": "Kamu malı",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "The Metropolitan Museum of Art / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Wagner_Garden_Carpet,_Burrell_Gollection.jpg"
+    },
+    "marks": [
+      {
+        "motif": "bahce",
+        "x": 0.51,
+        "y": 0.43,
+        "label": "Kanalların kesişimi",
+        "note": "Açık renkli kanallar bitkisel bezemeli dikdörtgen alanları birbirinden ayırıyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Wagner_Garden_Carpet,_Burrell_Gollection.jpg"
+      },
+      {
+        "motif": "cicek",
+        "x": 0.67,
+        "y": 0.61,
+        "label": "Bahçe parselindeki bitkiler",
+        "note": "Bir kanalın yanında kalan parselde küçük bitkisel biçimler sık aralıklarla tekrarlanıyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Wagner_Garden_Carpet,_Burrell_Gollection.jpg"
+      }
+    ]
+  },
+  {
+    "id": "commons-27835652",
+    "museumId": 27835652,
+    "museum": "Persian Carpet Guide fotoğraf kaydı",
+    "title": "Hndzoresk’e atfedilen Karabağ halısı",
+    "sourceTitle": "Armenian Dragon Rug, Vishapagorg",
+    "accession": "Kar994",
+    "region": "kafkasya",
+    "motifs": [
+      "madalyon",
+      "bulut"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Armenian_Dragon_Rug_Vishapagorg_Kazak_193x122_1892_Chondoresk_Karabagh_Kar994.jpg",
+    "details": {
+      "date": "1892 (fotoğraf kaydındaki eser tarihi)",
+      "start": 1892,
+      "end": 1892,
+      "place": "Kafkasya; fotoğraf kaydında Hndzoresk, Karabağ",
+      "medium": "",
+      "dimensions": ""
+    },
+    "image": {
+      "url": "media/museum/commons-27835652.webp",
+      "width": 313,
+      "height": 480,
+      "alt": "Hndzoresk’e atfedilen Karabağ halısı gerçek dokuma fotoğrafı",
+      "rights": "Kamu malı",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Persian Carpet Guide / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Armenian_Dragon_Rug_Vishapagorg_Kazak_193x122_1892_Chondoresk_Karabagh_Kar994.jpg"
+    },
+    "marks": [
+      {
+        "motif": "madalyon",
+        "x": 0.47,
+        "y": 0.34,
+        "label": "Üst çokgen madalyon",
+        "note": "Koyu çokgen içinde açık renkli kıvrımlı biçimler merkezi çevreliyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Armenian_Dragon_Rug_Vishapagorg_Kazak_193x122_1892_Chondoresk_Karabagh_Kar994.jpg"
+      },
+      {
+        "motif": "bulut",
+        "x": 0.66,
+        "y": 0.68,
+        "label": "Kıvrımlı bezeme",
+        "note": "İkinci madalyonda açık renkli şerit geri dönerek kıvrımlı bir biçim oluşturuyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Armenian_Dragon_Rug_Vishapagorg_Kazak_193x122_1892_Chondoresk_Karabagh_Kar994.jpg"
+      }
+    ]
+  },
+  {
+    "id": "commons-108822419",
+    "museumId": 108822419,
+    "museum": "Wikimedia Commons fotoğraf kaydı",
+    "title": "Fas’ta tezgâhta dokunan Amazigh halısı",
+    "sourceTitle": "Handmade Berber carpet from Morocco",
+    "accession": "Commons 108822419",
+    "region": "kuzey-afrika",
+    "motifs": [
+      "cicek",
+      "bordur"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Berber_carpet_from_Morocco.jpg",
+    "details": {
+      "date": "2009 (dokuma sırasında çekilen fotoğraf)",
+      "start": null,
+      "end": null,
+      "place": "Fas",
+      "medium": "",
+      "dimensions": "",
+      "sortYear": 2009
+    },
+    "image": {
+      "url": "media/museum/commons-108822419.webp",
+      "width": 745,
+      "height": 581,
+      "alt": "Fas’ta tezgâhta dokunan Amazigh halısı gerçek dokuma fotoğrafı",
+      "rights": "Kamu malı",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Amazigh Man / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Berber_carpet_from_Morocco.jpg"
+    },
+    "marks": [
+      {
+        "motif": "cicek",
+        "x": 0.47,
+        "y": 0.47,
+        "label": "Bitkisel görünümlü renkli birim",
+        "note": "Henüz tezgâhta duran dokumanın koyu alanında açık renkli ve renkli tekrarlar görülüyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Berber_carpet_from_Morocco.jpg"
+      },
+      {
+        "motif": "bordur",
+        "x": 0.31,
+        "y": 0.66,
+        "label": "Desen kuşakları",
+        "note": "Dar kuşaklar yan yana uzanarak daha geniş bezeme alanlarını ayırıyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Berber_carpet_from_Morocco.jpg"
+      }
+    ]
+  },
+  {
+    "id": "commons-2671530",
+    "museumId": 2671530,
+    "museum": "Wikimedia Commons fotoğraf kaydı",
+    "title": "Ürgüp’te belgelenen ipek Hereke halısı",
+    "sourceTitle": "Pure silk Hereke carpet",
+    "accession": "Commons 2671530",
+    "region": "anadolu",
+    "motifs": [
+      "hayvan",
+      "bordur"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Turkeye.Urg%C3%BCp08.jpg",
+    "details": {
+      "date": "Fotoğraf 2007; dokuma tarihi belirtilmemiş",
+      "start": null,
+      "end": null,
+      "place": "Hereke tipi; fotoğraf yeri Ürgüp",
+      "medium": "İpek üzerine ipek düğümlü hav",
+      "dimensions": ""
+    },
+    "image": {
+      "url": "media/museum/commons-2671530.webp",
+      "width": 788,
+      "height": 960,
+      "alt": "Ürgüp’te belgelenen ipek Hereke halısı gerçek dokuma fotoğrafı",
+      "rights": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "credit": "Georges Jansoone (JoJan) / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Turkeye.Urg%C3%BCp08.jpg"
+    },
+    "marks": [
+      {
+        "motif": "hayvan",
+        "x": 0.51,
+        "y": 0.448,
+        "label": "Manzaradaki hayvan dizisi",
+        "note": "Merkezdeki manzara içinde yük taşıyan hayvanlar kemer yapısına doğru ilerliyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Turkeye.Urg%C3%BCp08.jpg"
+      },
+      {
+        "motif": "bordur",
+        "x": 0.752,
+        "y": 0.108,
+        "label": "Bitkisel bordür",
+        "note": "Manzara sahnesini koyu zemin üzerinde kıvrımlı bitkilerden oluşan bir kuşak çevreliyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Turkeye.Urg%C3%BCp08.jpg"
+      }
+    ]
+  },
+  {
+    "id": "commons-89921933",
+    "museumId": 89921933,
+    "museum": "Andy Lloyd, Bath (HALI kaydı)",
+    "title": "Kuzey Hindistan’dan tavus kuşlu dhurrie",
+    "sourceTitle": "Peacock-design dhurrie",
+    "accession": "Commons 89921933",
+    "region": "guney-asya",
+    "motifs": [
+      "kus",
+      "bordur"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Peacock-design_dhurrie,_India.JPG",
+    "details": {
+      "date": "19. yüzyıl sonu–20. yüzyıl başı",
+      "start": 1880,
+      "end": 1920,
+      "place": "Kuzey Hindistan",
+      "medium": "Pamuk; kenetlemeli atkı yüzlü düz dokuma",
+      "dimensions": "203 × 234 cm"
+    },
+    "image": {
+      "url": "media/museum/commons-89921933.webp",
+      "width": 1000,
+      "height": 1181,
+      "alt": "Kuzey Hindistan’dan tavus kuşlu dhurrie gerçek dokuma fotoğrafı",
+      "rights": "Kamu malı",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "HALI / Andy Lloyd, Bath / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Peacock-design_dhurrie,_India.JPG"
+    },
+    "marks": [
+      {
+        "motif": "kus",
+        "x": 0.503,
+        "y": 0.476,
+        "label": "Merkezde tavus kuşu",
+        "note": "Kuyruk tüyleri yelpaze gibi açılan kuş, ortada kırmızı zemin üzerinde yer alıyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Peacock-design_dhurrie,_India.JPG"
+      },
+      {
+        "motif": "kus",
+        "x": 0.305,
+        "y": 0.212,
+        "label": "Yeşil papağan",
+        "note": "Ağacın iki yanındaki kuşlardan bu örnek üst solda, iri tavus kuşunun üzerinde görülüyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Peacock-design_dhurrie,_India.JPG"
+      },
+      {
+        "motif": "bordur",
+        "x": 0.788,
+        "y": 0.903,
+        "label": "Tavus kuşlu dış kuşak",
+        "note": "Kuyruğu açık tavus kuşları, kenar kuşağında düzenli bir sıra oluşturuyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Peacock-design_dhurrie,_India.JPG"
+      }
+    ]
+  },
+  {
+    "id": "commons-7670163",
+    "museumId": 7670163,
+    "museum": "Wikimedia Commons fotoğraf kaydı",
+    "title": "Kızıl-Car’da yerde serili Kırgız şırdağı",
+    "sourceTitle": "Shyrdak on floor",
+    "accession": "Commons 7670163",
+    "region": "orta-asya",
+    "motifs": [
+      "kanca",
+      "baklava"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Shyrdak_on_floor.jpg",
+    "details": {
+      "date": "Fotoğraf 2008; üretim tarihi belirtilmemiş",
+      "start": null,
+      "end": null,
+      "place": "Kızıl-Car, Aksı, Celal-Abad, Kırgızistan",
+      "medium": "Keçe halı",
+      "dimensions": ""
+    },
+    "image": {
+      "url": "media/museum/commons-7670163.webp",
+      "width": 1450,
+      "height": 1088,
+      "alt": "Kızıl-Car’da yerde serili Kırgız şırdağı gerçek halı fotoğrafı",
+      "rights": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "Firespeaker / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Shyrdak_on_floor.jpg"
+    },
+    "marks": [
+      {
+        "motif": "kanca",
+        "x": 0.49,
+        "y": 0.65,
+        "label": "Birbirini izleyen kıvrımlar",
+        "note": "Kırmızı ve turkuaz alanların sınırında, ters yönlere kıvrılan biçimler tekrarlanıyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Shyrdak_on_floor.jpg"
+      },
+      {
+        "motif": "baklava",
+        "x": 0.2,
+        "y": 0.47,
+        "label": "Baklava düzeni",
+        "note": "Köşeli alanların içine farklı renklerde kıvrımlar yerleştirilmiş.",
+        "source": "https://commons.wikimedia.org/wiki/File:Shyrdak_on_floor.jpg"
+      }
+    ]
+  },
+  {
+    "id": "commons-58728114",
+    "museumId": 58728114,
+    "museum": "The Metropolitan Museum of Art",
+    "title": "Edward Sands Frost’a atfedilen kartallı kancalı halı",
+    "sourceTitle": "Hooked Rug",
+    "accession": "45.15",
+    "region": "amerika",
+    "motifs": [
+      "kus",
+      "yaprak"
+    ],
+    "source": "https://www.metmuseum.org/art/collection/search/13954",
+    "details": {
+      "date": "Yaklaşık 1870",
+      "start": null,
+      "end": null,
+      "place": "ABD",
+      "medium": "Yün ve pamuk; kancayla ilmek çekme",
+      "dimensions": "161,3 × 88,9 cm",
+      "sortYear": 1870
+    },
+    "image": {
+      "url": "media/museum/commons-58728114.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Edward Sands Frost’a atfedilen kartallı kancalı halı gerçek halı fotoğrafı",
+      "rights": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "credit": "The Metropolitan Museum of Art / Rogers Fund, 1945",
+      "source": "https://commons.wikimedia.org/wiki/File:Hooked_Rug_MET_AR279.jpg"
+    },
+    "marks": [
+      {
+        "motif": "kus",
+        "x": 0.488,
+        "y": 0.445,
+        "label": "Kartal figürü",
+        "note": "Kanatları açık kuş figürü, açık renkli gökyüzü ve manzara önünde belirginleşiyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Hooked_Rug_MET_AR279.jpg"
+      },
+      {
+        "motif": "yaprak",
+        "x": 0.606,
+        "y": 0.224,
+        "label": "Yapraklı kenar bezemesi",
+        "note": "Merkezdeki sahneyi bitkisel biçimlerin uzandığı bir dış kuşak çevreliyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Hooked_Rug_MET_AR279.jpg"
       }
     ]
   }

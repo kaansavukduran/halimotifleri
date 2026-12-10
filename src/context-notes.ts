@@ -8,6 +8,26 @@ interface ContextNote {
 
 export const contextNotes: ContextNote[] = [
   {
+    artifact: 'commons-7670163', motif: 'kanca', heading: 'Kırgız evinde şırdak',
+    text: 'UNESCO, şırdak ve ala-kiyizi Kırgız keçe halısı gelenekleri arasında kaydeder ve desenlerin kültürel bilgi taşıdığını belirtir. Bu fotoğraf, Kızıl-Car’da ev zeminine serilmiş bir şırdağı gösterir. Görseldeki kıvrımlara özel bir anlam fotoğraf kaydında verilmez.',
+    source: 'https://ich.unesco.org/en/USL/ala-kiyiz-and-shyrdak-art-of-kyrgyz-traditional-felt-carpets-00693',
+  },
+  {
+    artifact: 'commons-89921933', motif: 'kus', heading: 'Dhurrie’de tavus kuşu ve papağan',
+    text: 'HALI incelemesi, Kuzey Hindistan’ın bu pamuk dokumasında ağaca konmuş tavus kuşlarını ve papağanları tanımlar. Tavus kuşunu Hint tekstillerinde zarafet, gurur ve güzellik çağrışımlarıyla, papağanı ise aşk tanrısı Kamadeva anlatısındaki yeri üzerinden kur yapmayla ilişkilendirir.',
+    source: 'https://hali.com/news/thread-of-time-a-qing-kesi-roundel-and-an-indian-cotton-dhurrie/',
+  },
+  {
+    artifact: 'commons-146044736', motif: 'bahce', heading: 'Wagner halısında su ve bahçe',
+    text: 'The Met, halının desenini su kanallarıyla bölümlenen bir bahçe olarak ele alır. Halıda kanal hatları ve bitkiler, büyük ölçekli bir bahçe planının parçaları olarak birlikte okunabilir.',
+    source: 'https://www.metmuseum.org/blogs/now-at-the-met/2018/eternal-springtime-wagner-garden-carpet',
+  },
+  {
+    artifact: 'commons-27305189', motif: 'madalyon', heading: 'Erdebil halısındaki tarih',
+    text: 'LACMA, yün havlı ve ipek temelli bu örneği Hicrî 946 olarak kaydeder. Bu tarih 1539–1540’a karşılık gelir. Eserde tarih bilgisi, madalyon kompozisyonunun biçimine ek olarak tarihlemeyi destekler.',
+    source: 'https://collections.lacma.org/node/230372',
+  },
+  {
     artifact: 'commons-187844428', motif: 'yaprak', heading: 'Fin ryijy’sinde kullanım değişikliği',
     text: 'Lappeenranta Müzelerinin kaydı, Anna-Maria Ingholm’un dokumasının kızak örtüsü olarak yapıldığını ve daha sonra duvara asılacak biçimde düzenlendiğini anlatır. Bir uçtaki bezemeyi stilize bitki olarak tanımlar.',
     source: 'https://www.finna.fi/Record/lappeenrannanmuseot.DB72BDCA-F067-44E0-A068-AE3D54A19387',

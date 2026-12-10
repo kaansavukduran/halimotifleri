@@ -12,6 +12,20 @@ export interface RegionalType {
 export const regionalTypes: Record<string, RegionalType[]> = {
   anadolu: [
     {
+      artifact: 'commons-2671530', family: 'Hereke halıları', name: 'Hereke · İpekli, manzaralı halı',
+      material: 'İpek temel ve ipek hav', technique: 'Düğümlü hav',
+      reading: 'Fotoğraf kaydı malzemeyi ipek olarak tanımlar. Halının iç alanı, hayvanların ve yapıların yer aldığı bir manzara olarak düzenlenmiştir.',
+    },
+    {
+      artifact: 'commons-6643019', family: 'Düğümlü halılar', name: 'Küçük desenli Holbein tipi',
+      reading: 'Rosamond Mack’in yayını ve fotoğraf kaydı bu 16. yüzyıl Anadolu örneğini küçük desenli Holbein grubuna yerleştirir. Zemindeki küçük birimler düzenli sıralar oluşturur.',
+    },
+    {
+      artifact: 'commons-60894260', family: 'Düğümlü halılar', name: 'Ezine · Holbein düzeninin geç örneği',
+      material: 'Yün çözgü, atkı ve hav', technique: 'Simetrik düğüm',
+      reading: 'Met kaydının muhtemelen 19. yüzyıl başına tarihlendirdiği bu halı, Holbein adı verilen geometrik düzenin daha geç bir örneğidir.',
+    },
+    {
       artifact: 'cma-172571', family: 'Düğümlü halılar', name: 'Uşak · Lotto desenli halı',
       material: 'Yün', technique: 'Simetrik halı düğümü',
       use: 'Yer halısı. Cleveland kaydı bu grubun ihracat için dokunduğunu ve Avrupa’da masa üzerinde de sergilendiğini anlatır.',
@@ -29,6 +43,25 @@ export const regionalTypes: Record<string, RegionalType[]> = {
     },
   ],
   iran: [
+    {
+      artifact: 'cma-142301', family: 'Selçuklu dönemi halıları', name: 'İki yüzü desenli halı parçası',
+      technique: 'Asimetrik düğüm (Senna)',
+      reading: 'Cleveland kaydı, yüzlerden birinde stilize lale, diğerinde iki kanatlı dağkeçisi tanımlar.',
+    },
+    {
+      artifact: 'commons-27305189', family: 'Safevî dönemi halıları', name: 'Erdebil · Kitabeli madalyonlu halı',
+      material: 'İpek temel, yün hav', technique: 'Düğümlü hav',
+      reading: 'LACMA kaydı eseri Hicrî 946’ya, 1539–1540’a tarihler. Ortadaki büyük madalyon çevresinde daha küçük bezemeler sıralanır.',
+    },
+    {
+      artifact: 'commons-146044736', family: 'Safevî dönemi halıları', name: 'Wagner · Bahçe düzenli halı',
+      reading: 'Kanallar zemini parseller halinde böler. The Met’in eser incelemesi bu düzeni, halıya aktarılan bahçe tasarımıyla ilişkilendirir.',
+    },
+    {
+      artifact: 'cma-154198', family: 'Bölgesel halılar', name: 'Rey · Hayvan ve yazı bezemeli parça',
+      material: 'İpek', technique: 'Düğümlü hav',
+      reading: 'Cleveland kaydı köşe bezemelerinde hayvan ve kuş biçimlerini, iç karelerde yazıyı tanımlar.',
+    },
     {
       artifact: 'cma-108857', family: 'Saray halıları', name: 'Safevî sarayı · Metal iplikli İsfahan halısı',
       material: 'Pamuk çözgü, pamuk ve ipek atkı, ipek hav, yaldızlı ve gümüş metal iplik',
@@ -54,6 +87,15 @@ export const regionalTypes: Record<string, RegionalType[]> = {
   ],
   kafkasya: [
     {
+      artifact: 'commons-27835652', family: 'Karabağ ve çevresi', name: 'Hndzoresk · Kıvrımlı çokgen madalyonlar',
+      reading: 'Fotoğraf kaydının 1892’ye tarihlediği halıda iki çokgen madalyon ve içlerinde kıvrımlı şeritler görülür.',
+    },
+    {
+      artifact: 'cma-136904', family: 'Düğümlü havlı halılar', name: 'Azerbaycan · Ağaç ve hayvan desenli halı',
+      material: 'Yün ve pamuk', technique: 'Simetrik düğüm (Ghiordes)',
+      reading: 'Orta eksendeki bitki biçiminin iki yanında açık renkli hayvan figürleri yer alır.',
+    },
+    {
       artifact: 'cma-154908', family: 'Düğümlü havlı halılar', name: 'Kazak · Çift ışınlı madalyon',
       material: 'Boyasız yün çözgü, koyu kahverengi yün atkı ve boyalı yün hav',
       technique: 'Simetrik düğüm (Ghiordes)',
@@ -78,6 +120,12 @@ export const regionalTypes: Record<string, RegionalType[]> = {
   ],
   'orta-asya': [
     {
+      artifact: 'commons-7670163', family: 'Kırgız keçe halıları', name: 'Şırdak · Renkli parçalı keçe halı',
+      material: 'Keçe', technique: 'Renkli keçe parçalarının kesilip birleştirildiği şırdak geleneği',
+      use: 'Fotoğraftaki halı Kırgızistan’ın Kızıl-Car köyünde bir evin zeminine serilmiş.',
+      reading: 'Dönerek geri gelen kıvrımlar ve baklava alanları, farklı renkli keçe parçalarının kenarlarında belirginleşir.',
+    },
+    {
       artifact: 'commons-3195948', family: 'Arkeolojik halılar', name: 'Altaylar · Pazyryk düğümlü hav halısı',
       technique: 'Düğümlü hav',
       use: 'Halı bir mezar kurganında bulundu. Kaynak, ilk kullanım amacını veya üretim yerini kesinleştirmez.',
@@ -97,6 +145,12 @@ export const regionalTypes: Record<string, RegionalType[]> = {
     },
   ],
   'guney-asya': [
+    {
+      artifact: 'commons-89921933', family: 'Dhurrie düz dokumaları', name: 'Kuzey Hindistan · Tavus kuşlu pamuk dhurrie',
+      material: 'Pamuk', technique: 'Kenetlemeli atkı yüzlü düz dokuma',
+      use: 'HALI, bu dokuma grubunda oda ve tören zemini, örtü ve ibadet yaygısı kullanımlarını belgeler. Fotoğraftaki bu eserin tekil kullanımı belirtilmez.',
+      reading: 'HALI, Hindistan tekstillerinde tavus kuşunu zarafet, gurur ve güzellikle; papağanı ise bazı anlatılarda kur yapma ile ilişkilendirir.',
+    },
     {
       artifact: 'cma-115383', family: 'Babür dönemi halıları', name: 'Keşmir · Bin çiçekli paşmina halı',
       material: 'Paşmina (ince keçi lifi)', technique: 'Asimetrik düğüm',
@@ -134,6 +188,11 @@ export const regionalTypes: Record<string, RegionalType[]> = {
     },
   ],
   'kuzey-afrika': [
+    {
+      artifact: 'commons-108822419', family: 'Fas halıları', name: 'Amazigh halısı · Tezgâhta görülen yapım',
+      technique: 'Fotoğrafta çözgü ipleri ve tezgâh üzerindeki dokuma yüzeyi görülüyor.',
+      reading: '2009 tarihli fotoğraf dokuma sırasındaki görünümü kaydeder. Renkli bezeme kuşakları birbirinden ayırt edilebilir.',
+    },
     {
       artifact: 'commons-8747839', family: 'Fas halıları', name: 'Rabat · Simetrik düğümlü yün halı',
       material: 'Yün temel ve yün hav', technique: 'Simetrik düğüm',
@@ -175,6 +234,11 @@ export const regionalTypes: Record<string, RegionalType[]> = {
     },
   ],
   amerika: [
+    {
+      artifact: 'commons-58728114', family: 'ABD kancalı halıları', name: 'Frost · Kartal desenli kancalı halı',
+      material: 'Yün ve pamuk', technique: 'Kancayla temel yüzeyden ilmek çekme (hooked rug)',
+      reading: 'Açık kanatlı kartal, merkezdeki manzaranın üzerinde gösterilir. Kurum kaydı bu örneği yaklaşık 1870’e tarihler.',
+    },
     {
       artifact: 'commons-175486414', family: 'Oaxaca tapeteleri', name: 'Zapotek baklavalı tapete',
       reading: 'Fotoğraf kaydı deseni Zapotek baklavası olarak adlandırır ve dokumacıyı Bulmaro Pérez Mendoza olarak tanımlar. Kayıt bu desene simgesel bir karşılık vermez.',

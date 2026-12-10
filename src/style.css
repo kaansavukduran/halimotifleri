@@ -296,10 +296,10 @@ dialog h2 { margin-bottom: 10px; font-size: 1.75rem; }
 .context-grid article > :last-child { margin-bottom: 0; }
 .regional-types { margin-block: 3rem; }
 .regional-types .subheading p { color: var(--muted); margin: .45rem 0 0; }
-.regional-family + .regional-family { margin-top: 1.8rem; }
-.regional-family h3 { margin-bottom: .75rem; }
-.regional-type-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
-.regional-type { min-width: 0; border: 1px solid var(--line); background: var(--canvas); }
+.regional-undated { margin-top: 1.8rem; }
+.regional-undated h3 { margin-bottom: .75rem; }
+.regional-type-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.regional-type { height: 100%; min-width: 0; border: 1px solid var(--line); background: var(--canvas); }
 .regional-photo { display: block; position: relative; overflow: hidden; aspect-ratio: 5 / 3; background: var(--paper); border-bottom: 1px solid var(--line); }
 .regional-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .regional-type-body { padding: .9rem 1.1rem 1rem; }
@@ -307,3 +307,6 @@ dialog h2 { margin-bottom: 10px; font-size: 1.75rem; }
 .regional-type-body p { font-size: .91rem; margin: .8rem 0; }
 .regional-type-body p strong { display: block; }
 .regional-type-links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+
+.regional-type-body .regional-type-date { color: var(--rust-dark); font-size: .91rem; font-weight: 760; margin: 0 0 .4rem; }
+.regional-type-body .regional-type-family { font-size: .83rem; margin: 0 0 .24rem; }

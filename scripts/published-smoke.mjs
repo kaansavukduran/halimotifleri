@@ -6,6 +6,9 @@ assert.ok(url && new URL(url).protocol === 'https:', 'Expected the HTTPS Pages d
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
+  await page.goto(new URL('#/atlas?bolge=orta-asya', url).href);
+  assert.match(await page.locator('.regional-type').first().innerText(), /Pazyryk/);
+  assert.equal(await page.locator('.brand svg path').getAttribute('transform'), 'rotate(180 626.5 647.5)');
   await page.goto(new URL('#/atlas?bolge=kuzey-afrika', url).href);
   const rabat = page.locator('.regional-type').filter({ hasText: 'Rabat · Simetrik düğümlü yün halı' });
   await rabat.scrollIntoViewIfNeeded();
