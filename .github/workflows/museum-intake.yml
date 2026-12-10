@@ -2,6 +2,9 @@ name: Cleveland Museum photo intake
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/acquire-cma.mjs]
 
 permissions:
   contents: write
@@ -22,7 +25,8 @@ jobs:
           else
             git switch -c museum-photo-sources
           fi
-          node scripts/acquire-cma.mjs
+          git show "${GITHUB_SHA}:scripts/acquire-cma.mjs" > /tmp/acquire-cma.mjs
+          node /tmp/acquire-cma.mjs
           git add museum-source/
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import credited CC0 Cleveland Museum photographs'
