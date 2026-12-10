@@ -102,7 +102,9 @@ function artifactFacts(record: RecordView) {
     ['Kurum', museumName(record)],
     ['Envanter', record.accession],
     ['Tarihleme', record.details?.date],
-    ['Üretim yeri', record.details?.place || regions.find(region => region.id === record.region)?.title],
+    record.details?.place
+      ? [record.details.placeLabel ?? 'Üretim yeri', record.details.place]
+      : ['Bölge', regions.find(region => region.id === record.region)?.title],
     ...(type ? [['Alt tür', type.name], ...regionalFacts(type)] : [['Malzeme ve teknik', record.details?.medium]]),
     ['Ölçüler', record.details?.dimensions],
   ];
@@ -161,34 +163,36 @@ export function bindArtifact(root: HTMLElement, id: string, motif?: string | nul
   const media = root.querySelector<HTMLElement>('#object-media')!;
   const facts = root.querySelector<HTMLElement>('#object-facts')!;
   let stopScene: (() => void) | undefined;
-  let view = 'front';
   let viewToken = 0;
   let zoom = 1;
   let record = getRecord(id)!;
   const initialMark = record.marks?.findIndex(mark => mark.motif === motif) ?? -1;
   let selected: number | undefined = initialMark >= 0 ? initialMark : undefined;
+  let view: string = record.marks?.[initialMark]?.view ?? 'front';
 
   function paint() {
     const token = ++viewToken;
     stopScene?.();
     stopScene = undefined;
-    const image = view === 'back' ? record.back : record.image;
+    const image = view === 'back' ? record.back : view === 'detail' ? record.detail : record.image;
     if (!image) {
       media.innerHTML = `<div class="empty-image"><div class="archive-slip"><span>${escape(museumName(record).toLocaleUpperCase('en'))}</span><b>${escape(record.accession)}</b><small>Koleksiyon kaydı</small></div><p>Yayımlanabilir kurum fotoğrafı şu anda görüntülenemiyor.</p><p>${sourceLink(record.source, 'Kurum kaydını aç')}</p></div>`;
       return;
     }
     const marks = record.marks ?? [];
-    const markOptions = view === 'front' ? marks.map((mark, index) => `<button class="chip" data-mark="${index}" aria-pressed="${index === selected}">${escape(mark.label)}</button>`).join('') : '';
+    const visibleMarks = marks.map((mark, index) => ({ mark, index })).filter(({ mark }) => (mark.view ?? 'front') === view);
+    const markOptions = visibleMarks.map(({ mark, index }) => `<button class="chip" data-mark="${index}" aria-pressed="${index === selected}">${escape(mark.label)}</button>`).join('');
     media.innerHTML = `
       <div class="studio-bar"><div class="segmented" role="group" aria-label="Eser görünümü">
         <button data-object-view="front" aria-pressed="${view === 'front'}">Ön yüz</button>
+        ${record.detail ? `<button data-object-view="detail" aria-pressed="${view === 'detail'}">Yakın plan</button>` : ''}
         ${record.back ? `<button data-object-view="back" aria-pressed="${view === 'back'}">Arka yüz</button>` : ''}
         <button data-object-view="3d" aria-pressed="${view === '3d'}">3B gösterim</button>
       </div>${view === '3d' ? '<div class="segmented"><button data-angle="front">Karşıdan</button><button data-angle="angle">Açılı</button></div>' : `<label class="zoom-control">Yakınlaştır <input type="range" min="1" max="3" step=".25" value="${zoom}"></label>`}</div>
       ${view === '3d' ? '<div class="artifact-3d"></div><p class="muted">Ön yüz fotoğrafıyla oluşturulmuş gösterim.</p>' : `
       <div class="photo-scroll" tabindex="0" aria-label="Eser fotoğrafı. Yakınlaştırınca kaydırılabilir."><div class="photo-scale" style="--zoom:${zoom}">
         ${imageTag(image, true, 'eager')}
-        ${view === 'front' ? marks.map((mark, index) => `<button class="photo-mark" type="button" data-mark="${index}" aria-label="${escape(mark.label)}" aria-pressed="${index === selected}" style="left:${mark.x * 100}%;top:${mark.y * 100}%">${index + 1}</button>`).join('') : ''}
+        ${visibleMarks.map(({ mark, index }) => `<button class="photo-mark" type="button" data-mark="${index}" aria-label="${escape(mark.label)}" aria-pressed="${index === selected}" style="left:${mark.x * 100}%;top:${mark.y * 100}%">${index + 1}</button>`).join('')}
       </div></div>`}
       ${markOptions ? `<div class="atlas-links" id="mark-options">${markOptions}</div><p id="mark-info" class="part-info" aria-live="polite"></p>` : ''}
       <p class="photo-credit">${escape(image.credit)} · ${sourceLink(image.licenseUrl ?? 'https://creativecommons.org/publicdomain/zero/1.0/', image.rights)}${image.source ? ' · ' + sourceLink(image.source, 'Özgün fotoğraf') : ''}${image.rights.startsWith('CC BY') ? ' · WebP’ye dönüştürüldü ve ölçeklendi' : ''}</p>`;
@@ -209,7 +213,7 @@ export function bindArtifact(root: HTMLElement, id: string, motif?: string | nul
     });
     function showMark() {
       const info = media.querySelector<HTMLElement>('#mark-info');
-      const mark = selected === undefined ? undefined : marks[selected];
+      const mark = visibleMarks.find(({ index }) => index === selected)?.mark;
       if (info && mark) info.innerHTML = `<strong>${escape(mark.label)}</strong> ${escape(mark.note)} ${sourceLink(mark.source, 'Kaynak')}`;
       else if (info) info.textContent = 'Fotoğrafta bir ayrıntı seç.';
       media.querySelectorAll('[data-mark]').forEach(button => button.setAttribute('aria-pressed', String(Number((button as HTMLElement).dataset.mark) === selected)));

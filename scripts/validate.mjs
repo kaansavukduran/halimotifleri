@@ -49,7 +49,7 @@ for (const record of records) {
   ids.add(record.id);
   assert.ok(record.region === null || Object.hasOwn(map.points, record.region), record.id);
   assert.ok(record.motifs.every(id => motifNames.has(id)), record.id);
-  for (const image of [record.image, record.back].filter(Boolean)) {
+  for (const image of [record.image, record.back, record.detail].filter(Boolean)) {
     assert.ok(/^(CC0|Kamu malı|CC BY(?:-SA)? [234]\.\d)$/.test(image.rights), record.id);
     if (image.rights !== 'CC0' || image.licenseUrl) assert.match(image.licenseUrl, /^https:\/\/creativecommons\.org\/(publicdomain|licenses)\//);
     assert.ok(image.credit && image.alt && image.width > 0 && image.height > 0, record.id);
@@ -60,7 +60,8 @@ for (const record of records) {
     assert.ok(/^https:\/\/www\.artic\.edu\/iiif\/2\//.test(image.url) || /^media\/(?:museum\/)?[a-zA-Z0-9._-]+$/.test(image.url), record.id);
   }
   for (const mark of record.marks ?? []) {
-    assert.ok(record.image, record.id);
+    assert.ok(mark.view === undefined || mark.view === 'detail' || mark.view === 'back', record.id);
+    assert.ok(record[mark.view ?? 'image'], record.id);
     assert.ok(motifNames.has(mark.motif) && record.motifs.includes(mark.motif), record.id);
     assert.ok(Number.isFinite(mark.x) && Number.isFinite(mark.y) && mark.x >= 0 && mark.x <= 1 && mark.y >= 0 && mark.y <= 1, record.id);
     assert.ok(mark.label && mark.note && mark.source.startsWith('https://'), record.id);

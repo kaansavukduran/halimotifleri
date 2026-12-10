@@ -309,6 +309,8 @@ dialog h2 { margin-bottom: 10px; font-size: 1.75rem; }
 .context-grid article > :last-child { margin-bottom: 0; }
 .regional-types { margin-block: 3rem; }
 .regional-types .subheading p { color: var(--muted); margin: .45rem 0 0; }
+.regional-family-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .85rem; margin-bottom: 1rem; }
+.regional-family-filter select { max-width: 100%; }
 .regional-undated { margin-top: 1.8rem; }
 .regional-undated h3 { margin-bottom: .75rem; }
 .regional-type-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }

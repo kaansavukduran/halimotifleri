@@ -50,6 +50,16 @@ try {
   const workshopPhoto = page.getByRole('img', { name: /yün liflerini tutarak/ });
   await workshopPhoto.scrollIntoViewIfNeeded();
   await workshopPhoto.evaluate(img => img.decode());
+  await page.goto(new URL('#/motifler?bolge=anadolu&ara=kurt%20agzi', url).href);
+  await page.getByRole('link', { name: /^Kurt ağzı/ }).click();
+  await page.getByRole('heading', { name: 'Kurt ağzı', exact: true }).waitFor();
+  await page.goto(new URL('#/eser/commons-43152960?motif=orgulu-dugum', url).href);
+  await page.locator('.photo-scale img').evaluate(img => img.decode());
+  assert.equal(await page.getByRole('button', { name: 'Yakın plan', exact: true }).getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('.photo-mark[aria-label="Bordürde örgülü düğüm"]').getAttribute('aria-pressed'), 'true');
+  await page.goto(new URL('#/eser/cma-117289?motif=eye-dazzler-zikzagi', url).href);
+  await page.locator('.photo-scale img').evaluate(img => img.decode());
+  assert.match(await page.locator('#mark-info').innerText(), /İç içe taraklı zikzaklar/);
   console.log('Published atlas, artifact, and workshop flows passed.');
 } finally {
   await browser.close();

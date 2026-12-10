@@ -12,6 +12,11 @@ export interface RegionalType {
 export const regionalTypes: Record<string, RegionalType[]> = {
   anadolu: [
     {
+      artifact: 'commons-60925133', family: 'Düğümlü halılar', name: 'Holbein · The Met koleksiyonundaki parça',
+      material: 'Yün', technique: 'Düğümlü hav. The Met, simetrik düğümü olası olarak kaydeder.',
+      reading: 'Arşiv fotoğrafının alt bölümünde kırmızı zeminin bir kısmı ve dar bordür korunmuştur.',
+    },
+    {
       artifact: 'commons-2671530', family: 'Hereke halıları', name: 'Hereke · İpekli, manzaralı halı',
       material: 'İpek temel ve ipek hav', technique: 'Düğümlü hav',
       reading: 'Fotoğraf kaydı malzemeyi ipek olarak tanımlar. Halının iç alanı, hayvanların ve yapıların yer aldığı bir manzara olarak düzenlenmiştir.',
@@ -47,6 +52,11 @@ export const regionalTypes: Record<string, RegionalType[]> = {
     },
   ],
   iran: [
+    {
+      artifact: 'cma-104187', family: 'Safevî dönemi halıları', name: 'Kirman’a atfedilen çiçek ağlı halı',
+      material: 'Yün ve pamuk', technique: 'Asimetrik düğüm (Senna)',
+      reading: 'Müze eseri muhtemelen 17. yüzyılın Kirman dokuması olarak kaydeder. Koyu zemindeki ince dallar farklı büyüklükteki çiçekleri birbirine bağlar.',
+    },
     {
       artifact: 'commons-119446841', family: 'Safevî dönemi halıları', name: 'Güney İran’a atfedilen hayvan mücadeleli halı',
       reading: 'MAK kaydı, hayvan figürlerinin yatay ve dikey eksenlere göre yansıtıldığını ve eşlik eden bordürde nestalik yazıyla şiir bulunduğunu belirtir.',
@@ -94,6 +104,10 @@ export const regionalTypes: Record<string, RegionalType[]> = {
     },
   ],
   kafkasya: [
+    {
+      artifact: 'commons-18159833', family: 'Bölgesel sergi örnekleri', name: 'Dilijan · Dizili motifleri olan sergi halısı',
+      reading: 'Müze sergi fotoğrafında küçük birimlerin düzenli sıralar oluşturduğu yeşil zeminli halı görülür.',
+    },
     {
       artifact: 'commons-27835655', family: 'Karabağ ve çevresi', name: 'Hndzoresk · 1880 tarihli çift madalyonlu örnek',
       reading: 'Fotoğraf kaydı bu halıyı Vishapagorg adıyla, 1892 tarihli örnekle aynı grup içinde verir. İki fotoğrafta kıvrımların dizilişini karşılaştırabilirsin.',
@@ -158,10 +172,15 @@ export const regionalTypes: Record<string, RegionalType[]> = {
       artifact: 'cma-164835', family: 'Türkmen ana halıları', name: 'Saryk · Dilimli göl desenli ana halı',
       material: 'Yün ve ipek', technique: 'Simetrik düğüm',
       use: 'Koleksiyon kaydında ana halı olarak sınıflandırılır.',
-      reading: 'Müze, iç bölümlerinde üç yonca benzeri öğe bulunan ana gölü Salor örnekleriyle ilişkilendirir. Benzer göller başka Türkmen dokumalarında da görülür.',
+      reading: 'Müze, göllerdeki küçük yonca biçimlerini Salor geleneğiyle, kenardaki zıt renkli küçük üçgenleri de Saryk örnekleriyle ilişkilendirir.',
     },
   ],
   'guney-asya': [
+    {
+      artifact: 'cma-109572', family: 'Babür dönemi halıları', name: 'Hindistan · Karşılıklı çiçekli halı parçası',
+      material: 'İpek ve yün',
+      reading: '1600–1650’ye tarihlenen parça, farklı yönlere bakan turuncu çiçekleri koyu bir dal ağı üzerinde birleştirir. Cleveland bunu 1928.205 numaralı diğer halı parçalarıyla ilişkili olarak kaydeder.',
+    },
     {
       artifact: 'commons-89921933', family: 'Dhurrie düz dokumaları', name: 'Kuzey Hindistan · Tavus kuşlu pamuk dhurrie',
       material: 'Pamuk', technique: 'Kenetlemeli atkı yüzlü düz dokuma',
@@ -196,7 +215,7 @@ export const regionalTypes: Record<string, RegionalType[]> = {
     {
       artifact: 'commons-43152960', family: 'Çin halıları', name: 'Saray dokuması · Kral Mu’nun Sekiz Atı',
       use: 'Fotoğraf kaydı eseri Çin saray üretimi olarak tanımlar.',
-      reading: 'Fotoğraf kaydı, manzara içindeki atları Kral Mu’nun Sekiz Atı anlatısıyla ilişkilendirir.',
+      reading: 'Fotoğraf kaydı, manzara içindeki atları Kral Mu’nun Sekiz Atı anlatısıyla ilişkilendirir. Bordürün yakın planında çapraz geçen koyu şeritler ayrı bir bezeme oluşturur.',
     },
     {
       artifact: 'commons-6669677', family: 'Tibet halıları', name: 'Gau desenli yün halı',
@@ -213,7 +232,7 @@ export const regionalTypes: Record<string, RegionalType[]> = {
     {
       artifact: 'commons-8747839', family: 'Fas halıları', name: 'Rabat · Simetrik düğümlü yün halı',
       material: 'Yün temel ve yün hav', technique: 'Simetrik düğüm',
-      reading: 'Kırmızı alanın üstünde basamaklı bir niş, altında büyük mavi baklava görülür.',
+      reading: 'Kırmızı alanın üstünde basamaklı bir niş, altında büyük mavi baklava görülür. Yakın plan, niş çevresinde dönüşümlü kullanılan renkleri gösterir.',
     },
     {
       artifact: 'commons-57854928', family: 'Memlük halıları', name: 'İç içe madalyonlu Memlük halısı',
@@ -235,7 +254,7 @@ export const regionalTypes: Record<string, RegionalType[]> = {
       artifact: 'commons-187844428', family: 'Fin havlı dokumaları', name: 'Ryijy · Kızak örtüsü',
       technique: 'Havlı dokuma. Müze kaydı bazı hav ipliklerinin kesilmediğini belirtir.',
       use: 'Kızak örtüsü olarak yapıldı. Daha sonra duvara asmak için bir ray eklendi.',
-      reading: 'Müze, örtünün bir ucunda stilize bitkisel motif olduğunu belirtir.',
+      reading: 'Müze örtünün bir ucunda stilize bitkisel motif olduğunu belirtir. Yakın planda görülen havlı yüzey ile arka yüzdeki iplik sıraları karşılaştırılabilir.',
     },
     {
       artifact: 'cma-128056', family: 'Fransa saray halıları', name: 'Savonnerie · Kraliyet armalı halı',
@@ -251,6 +270,27 @@ export const regionalTypes: Record<string, RegionalType[]> = {
     },
   ],
   amerika: [
+    {
+      artifact: 'cma-117289', family: 'Diné yer halıları', name: 'Eye-dazzler · İç içe zikzaklı halı',
+      material: 'El eğirmesi yün', technique: 'Atkı yüzlü düz dokuma',
+      reading: 'Açık ve koyu ince hatların çapraz yönde birbirini izlemesi, kırmızı zeminde büyük zikzaklar oluşturur.',
+    },
+    {
+      artifact: 'cma-117205', family: 'Diné yer halıları', name: 'Diamond Stripes · Baklavalı şerit halısı',
+      material: 'El eğirmesi yün', technique: 'Atkı yüzlü düz dokuma',
+      reading: 'Kurumun “Diamond Stripes” adını verdiği yoğun siyah-beyaz tekrarlar, düz kırmızı şeritlerle ayrılır.',
+    },
+    {
+      artifact: 'cma-109344', family: 'Diné yer ve eyer dokumaları', name: 'Dalgalı kuşaklı halı veya eyer örtüsü',
+      material: 'Pamuk ve el eğirmesi yün', technique: 'Atkı yüzlü düz dokuma',
+      use: 'Müze halı veya eyer örtüsü olarak kataloglar.',
+      reading: 'Enine dalgalı kuşaklarla üç açık renkli dikdörtgen alan aynı yüzeyde görülür.',
+    },
+    {
+      artifact: 'cma-103614', family: 'Diné yer halıları', name: 'Pound Blanket üslubunda şeritli halı',
+      material: 'Yün', technique: 'Atkı yüzlü düz dokuma',
+      reading: 'Müze şeritli düzeni Pound Blanket üslubu altında kaydeder. Geniş renk şeritleri küçük basamaklarla kesilir.',
+    },
     {
       artifact: 'commons-58728103', family: 'ABD kancalı halıları', name: 'Frost · Çiçek buketli kancalı halı',
       material: 'Yün', technique: 'Kancayla ilmek çekme (hooked rug)',

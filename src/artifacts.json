@@ -269,7 +269,9 @@
     "motifs": [
       "mihrab",
       "baklava",
-      "basamakli-nis"
+      "basamakli-nis",
+      "hac-kilim",
+      "hayat-agaci"
     ],
     "source": "https://clevelandart.org/art/1961.388",
     "details": {
@@ -304,6 +306,22 @@
         "y": 0.52,
         "label": "Bordürde baklava",
         "note": "Nişi çevreleyen kırmızı kuşakta baklava biçimleri düşey bir sıra oluşturuyor.",
+        "source": "https://clevelandart.org/art/1961.388"
+      },
+      {
+        "motif": "hac-kilim",
+        "x": 0.105,
+        "y": 0.536,
+        "label": "Koyu kenardaki dört kollu biçim",
+        "note": "Açık renkli ipliğin dört kola ayrıldığı küçük birimi izle. Cleveland kaydı bu örnekteki biçime simgesel bir anlam vermiyor.",
+        "source": "https://clevelandart.org/art/1961.388"
+      },
+      {
+        "motif": "hayat-agaci",
+        "x": 0.505,
+        "y": 0.268,
+        "label": "Nişin üzerinde ağaç biçimi",
+        "note": "Açık renkli ana gövdeden iki yana kısa dallar çıkıyor. Motifin bu kilime özgü adı müze kaydında belirtilmemiş.",
         "source": "https://clevelandart.org/art/1961.388"
       }
     ]
@@ -837,7 +855,9 @@
     "accession": "2006.201",
     "region": "orta-asya",
     "motifs": [
-      "gol"
+      "gol",
+      "saryk-golu",
+      "saryk-ucgen-kusagi"
     ],
     "source": "https://clevelandart.org/art/2006.201",
     "details": {
@@ -864,6 +884,22 @@
         "y": 0.5,
         "label": "Dilimli göl birimleri",
         "note": "Müzenin göl olarak tanımladığı tekrar birimleri kırmızı zemin boyunca düzenli aralıklarla sıralanıyor.",
+        "source": "https://clevelandart.org/art/2006.201"
+      },
+      {
+        "motif": "saryk-golu",
+        "x": 0.52,
+        "y": 0.597,
+        "label": "Dilimli Saryk gölündeki küçük yoncalar",
+        "note": "Koyu çerçeveli gölün bölmelerinde açık renkli küçük üçlü bezemeler görülüyor.",
+        "source": "https://clevelandart.org/art/2006.201"
+      },
+      {
+        "motif": "saryk-ucgen-kusagi",
+        "x": 0.965,
+        "y": 0.514,
+        "label": "İnce kenardaki üçgenler",
+        "note": "Uzun kenardaki dar, açık-koyu üçgen dizisine bak. Müze bu diziyi Saryk örneklerinin ayırt edici özelliklerinden biri olarak tanımlar.",
         "source": "https://clevelandart.org/art/2006.201"
       }
     ]
@@ -935,7 +971,8 @@
     "accession": "1922.349",
     "region": "iran",
     "motifs": [
-      "cicek"
+      "cicek",
+      "kirman-cicek-agi"
     ],
     "source": "https://clevelandart.org/art/1922.349",
     "details": {
@@ -962,6 +999,14 @@
         "y": 0.43,
         "label": "Orta eksendeki çiçek",
         "note": "Renkli çiçek başı, koyu zemindeki daha ince dalların arasında yer alıyor.",
+        "source": "https://clevelandart.org/art/1922.349"
+      },
+      {
+        "motif": "kirman-cicek-agi",
+        "x": 0.505,
+        "y": 0.676,
+        "label": "Çiçekleri bağlayan ince dallar",
+        "note": "Koyu zeminde küçük çiçek başları ile geniş çiçekler arasındaki ince bağlantıları izle.",
         "source": "https://clevelandart.org/art/1922.349"
       }
     ]
@@ -1270,7 +1315,8 @@
     "region": "guney-asya",
     "motifs": [
       "cicek",
-      "baklava"
+      "baklava",
+      "ayna-cicekleri"
     ],
     "source": "https://clevelandart.org/art/1928.205.a",
     "details": {
@@ -1305,6 +1351,14 @@
         "y": 0.57,
         "label": "Turuncu çiçek biçimi",
         "note": "Çiçek başının dış çizgisi köşeli bir baklavayı andırıyor.",
+        "source": "https://clevelandart.org/art/1928.205.a"
+      },
+      {
+        "motif": "ayna-cicekleri",
+        "x": 0.459,
+        "y": 0.357,
+        "label": "İki yöne bakan turuncu çiçekler",
+        "note": "Turuncu çiçek başlarının bir kısmı sola, bir kısmı sağa dönüyor. Kıvrımlı saplar aynı yatay şeritte birleşiyor.",
         "source": "https://clevelandart.org/art/1928.205.a"
       }
     ]
@@ -1728,7 +1782,8 @@
     "motifs": [
       "hayvan",
       "bordur",
-      "sekiz-at"
+      "sekiz-at",
+      "orgulu-dugum"
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Hamburg_MKG_Imperial_Chinese_carpet_01.JPG",
     "details": {
@@ -1765,8 +1820,27 @@
         "label": "Bitkisel bordür",
         "note": "Sarı kuşakta kıvrımlı bitkisel öğeler ve küçük bezeme birimleri birbirini izliyor.",
         "source": "https://commons.wikimedia.org/wiki/File:Hamburg_MKG_Imperial_Chinese_carpet_01.JPG"
+      },
+      {
+        "motif": "orgulu-dugum",
+        "x": 0.498,
+        "y": 0.845,
+        "label": "Bordürde örgülü düğüm",
+        "note": "Sarı şeritteki koyu çizgiler birbirini çaprazlayarak kapalı bir baklava örüntüsü oluşturuyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Hamburg_MKG_Imperial_Chinese_carpet_02.jpg",
+        "view": "detail"
       }
-    ]
+    ],
+    "detail": {
+      "url": "media/museum/commons-43152961.webp",
+      "width": 936,
+      "height": 1248,
+      "alt": "Çin saray halısının sarı bordüründe örülü koyu mavi çizgiler",
+      "rights": "Kamu malı",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Museum für Kunst und Gewerbe Hamburg / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Hamburg_MKG_Imperial_Chinese_carpet_02.jpg"
+    }
   },
   {
     "id": "commons-6669677",
@@ -1992,7 +2066,8 @@
     "region": "avrupa",
     "motifs": [
       "yaprak",
-      "serit"
+      "serit",
+      "ryijy-bitkisi"
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Ryijy_DB72BDCA-F067-44E0-A068-AE3D54A19387.jpg",
     "details": {
@@ -2029,8 +2104,37 @@
         "label": "Enine kırmızı kuşak",
         "note": "Alt kenarı ayıran kırmızı çizginin çevresinde dokumanın uzun havı seçilebiliyor.",
         "source": "https://commons.wikimedia.org/wiki/File:Ryijy_DB72BDCA-F067-44E0-A068-AE3D54A19387.jpg"
+      },
+      {
+        "motif": "ryijy-bitkisi",
+        "x": 0.515,
+        "y": 0.511,
+        "label": "Renkli havla oluşan bitki",
+        "note": "Uçları görülen renkli havlar, kırmızı ve sarı bitki deseninin sınırlarını kuruyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Ryijy_DB72BDCA-F067-44E0-A068-AE3D54A19387_(3).jpg",
+        "view": "detail"
       }
-    ]
+    ],
+    "detail": {
+      "url": "media/museum/commons-187844424.webp",
+      "width": 881,
+      "height": 1200,
+      "alt": "Ingholm’un ryijy örtüsündeki kırmızı ve sarı bitkisel motifin renkli havları",
+      "rights": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "credit": "Lappeenranta Museums / Finna",
+      "source": "https://commons.wikimedia.org/wiki/File:Ryijy_DB72BDCA-F067-44E0-A068-AE3D54A19387_(3).jpg"
+    },
+    "back": {
+      "url": "media/museum/commons-187844423.webp",
+      "width": 920,
+      "height": 1200,
+      "alt": "Ingholm’un ryijy örtüsünün arka yüzünde görünen yatay iplik sıraları",
+      "rights": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "credit": "Lappeenranta Museums / Finna",
+      "source": "https://commons.wikimedia.org/wiki/File:Ryijy_DB72BDCA-F067-44E0-A068-AE3D54A19387_(2).jpg"
+    }
   },
   {
     "id": "commons-175486414",
@@ -2093,7 +2197,8 @@
     "region": "kuzey-afrika",
     "motifs": [
       "mihrab",
-      "baklava"
+      "baklava",
+      "rabat-nis-kusagi"
     ],
     "source": "https://commons.wikimedia.org/wiki/File:WLA_brooklynmuseum_Rabat_Carpet_ca_19th_century_2.jpg",
     "details": {
@@ -2130,8 +2235,27 @@
         "label": "Mavi baklava",
         "note": "Kırmızı zeminin içindeki büyük mavi baklava, daha küçük köşeli biçimlerden ayrılıyor.",
         "source": "https://commons.wikimedia.org/wiki/File:WLA_brooklynmuseum_Rabat_Carpet_ca_19th_century_2.jpg"
+      },
+      {
+        "motif": "rabat-nis-kusagi",
+        "x": 0.633,
+        "y": 0.312,
+        "label": "Nişin basamaklı renk şeridi",
+        "note": "Kırmızı niş ile mavi alan arasında açık rengin küçük adımlarla ilerlediği çizgiyi takip et.",
+        "source": "https://commons.wikimedia.org/wiki/File:WLA_brooklynmuseum_Rabat_Carpet_ca_19th_century.jpg",
+        "view": "detail"
       }
-    ]
+    ],
+    "detail": {
+      "url": "media/museum/commons-8747159.webp",
+      "width": 800,
+      "height": 1200,
+      "alt": "Rabat halısının kırmızı nişini ve basamaklı renkli şeritlerini gösteren yakın plan",
+      "rights": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "credit": "shooting_brooklyn / Wikipedia Loves Art",
+      "source": "https://commons.wikimedia.org/wiki/File:WLA_brooklynmuseum_Rabat_Carpet_ca_19th_century.jpg"
+    }
   },
   {
     "id": "commons-3195948",
@@ -2151,7 +2275,8 @@
       "date": "MÖ 4. yüzyıl (fotoğraf kaydı)",
       "start": -400,
       "end": -301,
-      "place": "Altaylar, Pazyryk kurganı (buluntu yeri)",
+      "place": "Altaylar, Pazyryk kurganı",
+      "placeLabel": "Buluntu yeri",
       "medium": "Düğümlü hav",
       "dimensions": ""
     },
@@ -3009,6 +3134,258 @@
         "label": "Sağdaki Zapotek baklavası",
         "note": "Çapraz ağın sarı ve kırmızı alanları farklı yönlere bakan kıvrımlarla doldurulmuş.",
         "source": "https://commons.wikimedia.org/wiki/File:Codice_and_Zapotec_Diamond_tapetes_by_Isaac_V%C3%A1squez_Garc%C3%ADa,_Teotitlan_del_Valle.jpg"
+      }
+    ]
+  },
+  {
+    "id": "cma-117205",
+    "museumId": 117205,
+    "museum": "Cleveland Museum of Art",
+    "title": "Diné baklavalı şerit halısı",
+    "sourceTitle": "Rug Banded with “Diamond Stripes”",
+    "accession": "1937.761",
+    "region": "amerika",
+    "motifs": [
+      "baklava-seridi"
+    ],
+    "source": "https://clevelandart.org/art/1937.761",
+    "details": {
+      "date": "Yaklaşık 1890–1900",
+      "start": 1890,
+      "end": 1900,
+      "place": "Kuzey Amerika, Güneybatı, Diné",
+      "medium": "El eğirmesi yün; atkı yüzlü düz dokuma",
+      "dimensions": "211 × 142,5 cm"
+    },
+    "image": {
+      "url": "media/museum/cma-117205.webp",
+      "width": 589,
+      "height": 893,
+      "alt": "Kırmızı düz şeritlerle siyah-beyaz baklavalı şeritlerin dönüşümlü dokunduğu dikdörtgen halı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Gift of Amelia Elizabeth White",
+      "source": "https://openaccess-cdn.clevelandart.org/1937.761/1937.761_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "baklava-seridi",
+        "x": 0.54,
+        "y": 0.28,
+        "label": "Koyu ve açık baklavalı şerit",
+        "note": "Kırmızı düz şeridin arasındaki koyu ve açık köşeli tekrar başka şeritlerde de görülüyor.",
+        "source": "https://clevelandart.org/art/1937.761"
+      }
+    ]
+  },
+  {
+    "id": "cma-117289",
+    "museumId": 117289,
+    "museum": "Cleveland Museum of Art",
+    "title": "Diné Eye-dazzler üslubunda halı",
+    "sourceTitle": "Eyedazzler Style Rug",
+    "accession": "1937.855",
+    "region": "amerika",
+    "motifs": [
+      "eye-dazzler-zikzagi"
+    ],
+    "source": "https://clevelandart.org/art/1937.855",
+    "details": {
+      "date": "Yaklaşık 1890–1900",
+      "start": 1890,
+      "end": 1900,
+      "place": "Kuzey Amerika, Güneybatı, Diné",
+      "medium": "El eğirmesi yün; atkı yüzlü düz dokuma",
+      "dimensions": "184 × 138,5 cm"
+    },
+    "image": {
+      "url": "media/museum/cma-117289.webp",
+      "width": 643,
+      "height": 893,
+      "alt": "Kırmızı zemininde koyu ve açık çizgilerle büyük, iç içe zikzaklar bulunan halı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Gift of Amelia Elizabeth White",
+      "source": "https://openaccess-cdn.clevelandart.org/1937.855/1937.855_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "eye-dazzler-zikzagi",
+        "x": 0.5,
+        "y": 0.64,
+        "label": "İç içe taraklı zikzaklar",
+        "note": "Kırmızı zeminle karşıtlık kuran açık ve koyu çizgiler, çapraz yön değiştirerek iç içe ilerliyor.",
+        "source": "https://clevelandart.org/art/1937.855"
+      }
+    ]
+  },
+  {
+    "id": "cma-109344",
+    "museumId": 109344,
+    "museum": "Cleveland Museum of Art",
+    "title": "Diné halısı veya eyer örtüsü",
+    "sourceTitle": "Rug or Saddle Blanket",
+    "accession": "1927.490",
+    "region": "amerika",
+    "motifs": [
+      "eyer-kusagi"
+    ],
+    "source": "https://clevelandart.org/art/1927.490",
+    "details": {
+      "date": "Yaklaşık 1890–1910",
+      "start": 1890,
+      "end": 1910,
+      "place": "Kuzey Amerika, Güneybatı, Diné",
+      "medium": "Pamuk ve el eğirmesi yün; atkı yüzlü düz dokuma",
+      "dimensions": "127 × 92 cm"
+    },
+    "image": {
+      "url": "media/museum/cma-109344.webp",
+      "width": 637,
+      "height": 893,
+      "alt": "Koyu kırmızı, dalgalı enine bantları ve üç açık renkli dikdörtgeni olan Diné dokuması",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Educational Purchase Fund",
+      "source": "https://openaccess-cdn.clevelandart.org/1927.490/1927.490_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "eyer-kusagi",
+        "x": 0.49,
+        "y": 0.69,
+        "label": "Dalgalı alt kuşak",
+        "note": "Ortadaki açık renkli dikdörtgenlerden sonra aşağıda yeniden başlayan dalgalı çizgiyi izle.",
+        "source": "https://clevelandart.org/art/1927.490"
+      }
+    ]
+  },
+  {
+    "id": "cma-103614",
+    "museumId": 103614,
+    "museum": "Cleveland Museum of Art",
+    "title": "Diné Pound Blanket üslubunda şeritli halı",
+    "sourceTitle": "Rug (banded pound blanket style)",
+    "accession": "1921.561",
+    "region": "amerika",
+    "motifs": [
+      "serit"
+    ],
+    "source": "https://clevelandart.org/art/1921.561",
+    "details": {
+      "date": "Yaklaşık 1895–1910",
+      "start": 1895,
+      "end": 1910,
+      "place": "Kuzey Amerika, Güneybatı, Diné",
+      "medium": "Yün; atkı yüzlü düz dokuma",
+      "dimensions": "220 × 138,8 cm"
+    },
+    "image": {
+      "url": "media/museum/cma-103614.webp",
+      "width": 1254,
+      "height": 893,
+      "alt": "Açık, kırmızı ve koyu basamaklı şeritlerin yan yana sıralandığı geniş halı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Gift of J. H. Wade",
+      "source": "https://openaccess-cdn.clevelandart.org/1921.561/1921.561_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "serit",
+        "x": 0.52,
+        "y": 0.53,
+        "label": "Basamaklı renk şeridi",
+        "note": "Geniş açık ve koyu renk alanlarının sınırları küçük dik açılarla ilerliyor.",
+        "source": "https://clevelandart.org/art/1921.561"
+      }
+    ]
+  },
+  {
+    "id": "commons-60925133",
+    "museumId": 60925133,
+    "museum": "The Metropolitan Museum of Art",
+    "title": "The Met koleksiyonundaki Holbein halısı parçası",
+    "sourceTitle": "'Holbein' Carpet",
+    "accession": "2009.458.1",
+    "region": "anadolu",
+    "motifs": [
+      "holbein-sekizgeni",
+      "bordur"
+    ],
+    "source": "https://www.metmuseum.org/art/collection/search/456970",
+    "details": {
+      "date": "15.–16. yüzyıl",
+      "start": 1401,
+      "end": 1600,
+      "place": "Anadolu (koleksiyon atfı)",
+      "medium": "Yün, muhtemelen simetrik düğümlü hav",
+      "dimensions": "276,9 × 203,2 cm (koleksiyon kaydı)"
+    },
+    "image": {
+      "url": "media/museum/commons-60925133.webp",
+      "width": 1440,
+      "height": 1080,
+      "alt": "Açık bir taşıyıcı üzerinde sergilenen, kırmızı zeminli Holbein halısından korunmuş bölüm",
+      "rights": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0",
+      "credit": "The Metropolitan Museum of Art · Gift from the Collection of Hillary Black Dumas and Dr. D. Gilbert Dumas, 2009",
+      "source": "https://commons.wikimedia.org/wiki/File:%27Holbein%27_Carpet_MET_DP329384.jpg"
+    },
+    "marks": [
+      {
+        "motif": "holbein-sekizgeni",
+        "x": 0.235,
+        "y": 0.872,
+        "label": "Korunmuş bölümde sekizgen",
+        "note": "Fotoğrafın altındaki kırmızı dokunmuş alanda, açık renkli çizgiyle çevrelenen geometrik birim görülüyor.",
+        "source": "https://www.metmuseum.org/art/collection/search/456970"
+      },
+      {
+        "motif": "bordur",
+        "x": 0.793,
+        "y": 0.851,
+        "label": "Sağda korunmuş bordür",
+        "note": "Fotoğrafın sağında dar bir bordür, kırmızı desen alanını sınırlıyor.",
+        "source": "https://www.metmuseum.org/art/collection/search/456970"
+      }
+    ]
+  },
+  {
+    "id": "commons-18159833",
+    "museumId": 18159833,
+    "museum": "Dilijan Tarih ve Kültür Müzesi (fotoğraf kaydı)",
+    "title": "Dilijan müzesinde sergilenen halılar",
+    "sourceTitle": "Dilijan carpets in Dilijan Historical and Cultural Reserve Museum",
+    "accession": "Commons 18159833",
+    "region": "kafkasya",
+    "motifs": [
+      "dilijan-motif-dizisi"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:%D4%B4%D5%AB%D5%AC%D5%AB%D5%BB%D5%A1%D5%B6%D5%AB_%D5%A3%D5%B8%D6%80%D5%A3%D5%A5%D6%80.JPG",
+    "details": {
+      "date": "Fotoğraf 2010; dokuma tarihleri kaynakta belirtilmemiş",
+      "start": null,
+      "end": null,
+      "place": "Dilijan, Ermenistan",
+      "placeLabel": "Sergi yeri",
+      "medium": "",
+      "dimensions": ""
+    },
+    "image": {
+      "url": "media/museum/commons-18159833.webp",
+      "width": 1080,
+      "height": 1440,
+      "alt": "Dilijan müzesinde yer alan, çiçekli ve küçük geometrik motifli halıların sergi fotoğrafı",
+      "rights": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "Chaojoker / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:%D4%B4%D5%AB%D5%AC%D5%AB%D5%BB%D5%A1%D5%B6%D5%AB_%D5%A3%D5%B8%D6%80%D5%A3%D5%A5%D6%80.JPG"
+    },
+    "marks": [
+      {
+        "motif": "dilijan-motif-dizisi",
+        "x": 0.61,
+        "y": 0.455,
+        "label": "Açık küçük motiflerin sırası",
+        "note": "Ortadaki yeşil halıda, soluk renkli küçük birimler eş aralıklarla yan yana ve alt alta diziliyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:%D4%B4%D5%AB%D5%AC%D5%AB%D5%BB%D5%A1%D5%B6%D5%AB_%D5%A3%D5%B8%D6%80%D5%A3%D5%A5%D6%80.JPG"
       }
     ]
   }

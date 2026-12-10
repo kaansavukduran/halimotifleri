@@ -1,6 +1,32 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+test('close-up motifs open on the correct photograph and retain the selected mark', async ({ page }) => {
+  await page.goto('./#/motif/orgulu-dugum');
+  await page.getByRole('link', { name: /Kral Mu’nun sekiz atını betimleyen Çin halısı/ }).click();
+  const photo = page.locator('.photo-scale img');
+  const view = page.getByRole('button', { name: 'Yakın plan', exact: true });
+  const marker = page.locator('.photo-mark[aria-label="Bordürde örgülü düğüm"]');
+  await expect(view).toHaveAttribute('aria-pressed', 'true');
+  await expect(photo).toHaveAttribute('src', /commons-43152961\.webp$/);
+  await expect(marker).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Ön yüz', exact: true }).click();
+  await expect(marker).toHaveCount(0);
+  await view.click();
+  await expect(marker).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('atlas group filter keeps its selection in a shared regional link', async ({ page }) => {
+  await page.goto('./#/atlas?bolge=amerika');
+  const family = page.getByLabel('Halı grubu');
+  await family.selectOption('Diné yer ve eyer dokumaları');
+  await expect(page.locator('.regional-type')).toHaveCount(1);
+  await expect(page.locator('.regional-type h4')).toHaveText('Dalgalı kuşaklı halı veya eyer örtüsü');
+  await page.reload();
+  await expect(family).toHaveValue('Diné yer ve eyer dokumaları');
+  await expect(page.locator('.regional-type')).toHaveCount(1);
+});
+
 test('motif search keeps region and photo filters when opening an example', async ({ page }) => {
   await page.goto('./#/motifler?bolge=iran');
   await page.getByRole('searchbox', { name: 'Motif ara' }).fill('kitabeli bordur');
@@ -152,9 +178,9 @@ test('a licensed Cleveland photograph displays its annotated motif at every zoom
 test('catalog combines regions, technique and material and links to sourced motifs', async ({ page }) => {
   await page.route('https://api.artic.edu/**', route => route.abort());
   await page.goto('./#/eserler?bolge=amerika&teknik=duz&malzeme=yun');
-  await expect(page.locator('.artifact-card')).toHaveCount(5);
+  await expect(page.locator('.artifact-card')).toHaveCount(9);
   await page.getByLabel('Kullanım ve eser türü').selectOption('ortu');
-  await expect(page.locator('.artifact-card')).toHaveCount(4);
+  await expect(page.locator('.artifact-card')).toHaveCount(5);
   await page.getByRole('link', { name: /Moki şeritli omuz örtüsü/ }).click();
   await expect(page.getByRole('heading', { name: 'Kültürel bağlam' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Müze yorumu' })).toHaveAttribute('href', 'https://clevelandart.org/art/1921.564');

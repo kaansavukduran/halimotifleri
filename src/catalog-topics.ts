@@ -45,7 +45,7 @@ export function classify(record: Artifact): Record<FacetKey, string[]> {
       ['simetrik', /\bsymmetrical\b|ghiord[ezs]+/],
       ['asimetrik', /\basymmetrical\b|senn[ae]/],
       ['ispanyol', /spanish knot/], ['jufti', /jufti knot/],
-      ['duz', /tapestry weave|flat[- ]woven|flatweave|slit tapestry/],
+      ['duz', /tapestry weave|flat[- ]woven|flatweave|slit tapestry|düz dokuma/],
       ['kadife', /\bvelvet\b/],
       ['kece', /\bfelt\b|keçe/],
     ]).concat(matches(titles, [['kancali', /\bhooked rug\b|kancalı halı/]])),
@@ -53,7 +53,7 @@ export function classify(record: Artifact): Record<FacetKey, string[]> {
       ['seccade', /prayer (rug|carpet)|seccade/],
       ['saray', /royal (rug|carpet)|saray halısı|kraliyet/],
       ['masa', /table carpet|masa halısı/], ['tapinak', /temple column|tapına[kğ]/],
-      ['ortu', /blanket|battaniye|örtü/], ['kilim', /kilim/],
+      ['ortu', /blanket(?! style| üslubunda)|battaniye|örtü/], ['kilim', /kilim/],
       ['parca', /fragment|portion of|parça/],
     ]),
   };

@@ -2,6 +2,16 @@ import { regionalMotifs } from './regional-motifs';
 import data from './artifacts.json';
 
 export const sources = {
+  sarykMain: { title: 'Cleveland Museum of Art · Saryk Türkmen ana halısı', url: 'https://clevelandart.org/art/2006.201' },
+  kermanVases: { title: 'Cleveland Museum of Art · Kirman’a atfedilen halı', url: 'https://clevelandart.org/art/1922.349' },
+  mughalSecond: { title: 'Cleveland Museum of Art · Hindistan’dan halı parçası, 1928.205.a', url: 'https://clevelandart.org/art/1928.205.a' },
+  hamburgBorder: { title: 'Museum für Kunst und Gewerbe · Kral Mu halısının bordür ayrıntısı', url: 'https://commons.wikimedia.org/wiki/File:Hamburg_MKG_Imperial_Chinese_carpet_02.jpg' },
+  rabatWool: { title: 'Brooklyn Museum · Rabat halısı, 88.195', url: 'https://commons.wikimedia.org/wiki/File:WLA_brooklynmuseum_Rabat_Carpet_ca_19th_century.jpg' },
+  finRyijy: { title: 'Lappeenranta Museums · Anna-Maria Ingholm’un ryijy dokuması', url: 'https://www.finna.fi/Record/lappeenrannanmuseot.DB72BDCA-F067-44E0-A068-AE3D54A19387' },
+  dineDazzler: { title: 'Cleveland Museum of Art · Eyedazzler Style Rug, 1937.855', url: 'https://clevelandart.org/art/1937.855' },
+  dineStripes: { title: 'Cleveland Museum of Art · Rug Banded with “Diamond Stripes”, 1937.761', url: 'https://clevelandart.org/art/1937.761' },
+  dineSaddle: { title: 'Cleveland Museum of Art · Rug or Saddle Blanket, 1927.490', url: 'https://clevelandart.org/art/1927.490' },
+  dilijanRugs: { title: 'Dilijan Tarih ve Kültür Müzesi · Halı sergisinin fotoğraf kaydı', url: 'https://commons.wikimedia.org/wiki/File:%D4%B4%D5%AB%D5%AC%D5%AB%D5%BB%D5%A1%D5%B6%D5%AB_%D5%A3%D5%B8%D6%80%D5%A3%D5%A5%D6%80.JPG' },
   iranCombat: { title: 'MAK Viyana · Hayvan mücadeleli halı, T 8334', url: 'https://sammlung.mak.at/sammlung_online?id=collect-98329' },
   karabaghCloud: { title: 'Karabağ · 1880 tarihli Vishapagorg halısının fotoğraf kaydı', url: 'https://commons.wikimedia.org/wiki/File:Armenian_Dragon_Rug_Vishapagorg_Kazak_242x138_1880_Chondoresk_Karabagh_Kar997.jpg' },
   oaxacaCodice: { title: 'Friends of Oaxacan Folk Art · Isaac Vásquez García’nın tapeteleri', url: 'https://commons.wikimedia.org/wiki/File:Codice_and_Zapotec_Diamond_tapetes_by_Isaac_V%C3%A1squez_Garc%C3%ADa,_Teotitlan_del_Valle.jpg' },
@@ -79,6 +89,7 @@ export interface Artifact {
   source: string;
   image?: Photo;
   back?: Photo;
+  detail?: Photo;
   details?: MuseumDetails;
   marks?: Mark[];
 }
@@ -101,6 +112,7 @@ export interface Mark {
   label: string;
   note: string;
   source: string;
+  view?: 'detail' | 'back';
 }
 
 export interface MuseumDetails {
@@ -109,6 +121,7 @@ export interface MuseumDetails {
   end: number | null;
   sortYear?: number;
   place: string;
+  placeLabel?: 'Buluntu yeri' | 'Sergi yeri';
   medium: string;
   dimensions: string;
 }
