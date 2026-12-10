@@ -144,6 +144,10 @@ input[type="range"] { width: 100%; accent-color: var(--rust); }
 .motif-feature { display: grid; grid-template-columns: minmax(170px, .75fr) 1fr; align-items: center; gap: 24px; margin-bottom: 33px; }
 .motif-feature .motif-sample { min-height: 240px; }
 .motif-feature h2 { margin-bottom: 12px; }
+.motif-feature h3 { margin: .8rem 0 .35rem; }
+.motif-reference, .motif-related { margin-bottom: 28px; }
+.motif-reference figure { width: fit-content; max-width: 100%; margin: 12px 0 0; border: 1px solid var(--line); background: var(--canvas); }
+.motif-reference img { display: block; max-width: 100%; height: auto; }
 .artifact-detail { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); gap: 20px; align-items: start; }
 .object-media, .artifact-notes, .compare-object { min-width: 0; border: 1px solid var(--line); background: var(--canvas); }
 .artifact-notes, .compare-object { padding: 20px; }
@@ -310,3 +314,5 @@ dialog h2 { margin-bottom: 10px; font-size: 1.75rem; }
 
 .regional-type-body .regional-type-date { color: var(--rust-dark); font-size: .91rem; font-weight: 760; margin: 0 0 .4rem; }
 .regional-type-body .regional-type-family { font-size: .83rem; margin: 0 0 .24rem; }
+
+.footer-meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; justify-content: end; }

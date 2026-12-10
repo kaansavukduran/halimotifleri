@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { chromium } from '@playwright/test';
 
 const url = process.argv[2];
+const { version } = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 assert.ok(url && new URL(url).protocol === 'https:', 'Expected the HTTPS Pages deployment URL');
 const browser = await chromium.launch();
 try {
@@ -30,7 +32,16 @@ try {
   await page.getByRole('button', { name: 'Çivit mavisi', exact: true }).click();
   await page.getByRole('button', { name: '1. sıra, 1. konum, hedef Çivit mavisi' }).click();
   await page.getByRole('button', { name: '1. sıra, 1. konum, Çivit mavisi', exact: true }).waitFor();
-  console.log('Published artifact-to-workshop flow passed.');
+  await page.goto(new URL('#/motifler?bolge=anadolu', url).href);
+  await page.getByRole('link', { name: /^Bereket/ }).click();
+  await page.getByRole('heading', { name: 'Bereket', exact: true }).waitFor();
+  await page.locator('.motif-reference img').evaluate(img => img.decode());
+  assert.equal(await page.locator('#site-version').innerText(), `v${version}`);
+  await page.getByRole('navigation', { name: 'İlgili motifler' }).getByRole('link', { name: 'Elibelinde' }).click();
+  await page.getByRole('link', { name: /Elibelinde motifli kilim/ }).click();
+  await page.waitForFunction(() => document.querySelector('.photo-scale img')?.naturalWidth > 0);
+  assert.equal(await page.locator('.photo-mark[aria-label="Turuncu elibelinde figürü"]').getAttribute('aria-pressed'), 'true');
+  console.log('Published atlas, artifact, and workshop flows passed.');
 } finally {
   await browser.close();
 }

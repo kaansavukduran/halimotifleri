@@ -77,6 +77,7 @@ export function renderAtlas(query: URLSearchParams) {
       <p class="muted">${photos ? `Koleksiyonda ${photos} fotoğraflı eser.` : 'Bu bölge için koleksiyona henüz fotoğraf eklenmedi.'}</p>
       <p class="text-link">${sourceLink(sources[selected.source].url, 'Bölgenin kaynağı')}</p>
       ${material.length ? `<a class="button secondary" href="#/eserler?bolge=${selected.id}">Bölgenin ${material.length} eserini gör</a>` : ''}
+      <p class="text-link"><a href="#/motifler?bolge=${selected.id}">Bölgenin motiflerini incele</a></p>
     </div>
   </div>
   <nav aria-label="Bölge seçimi" class="atlas-links">${regions.map(region => `<a class="chip" ${selected.id === region.id ? 'aria-current="true"' : ''} href="#/atlas?bolge=${region.id}&amp;donem=${period.id}">${region.title}</a>`).join('')}</nav>

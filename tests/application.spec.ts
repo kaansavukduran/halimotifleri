@@ -1,6 +1,35 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+test('regional motif atlas shows sourced variants and opens the new kilim at its marker', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./#/atlas?bolge=anadolu');
+  await page.getByRole('link', { name: /bölgenin motifleri/i }).click();
+  const regions = page.getByRole('navigation', { name: 'Motif bölgeleri' });
+  await expect(regions.getByRole('link')).toHaveCount(10);
+  await expect(regions.getByRole('link', { name: 'Anadolu' })).toHaveAttribute('aria-current', 'true');
+  await page.getByRole('link', { name: /^Bereket/ }).click();
+  await expect(page.getByRole('heading', { name: 'Kaynakta belgelenen yorum' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Özgün çizim' })).toHaveAttribute('href', /Fertility_Kilim_Motif/);
+  await expect(page.getByRole('link', { name: '← Motif Atlası' })).toHaveAttribute('href', '#/motifler?bolge=anadolu');
+  await expect(page.locator('.motif-reference img')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  await page.getByRole('navigation', { name: 'İlgili motifler' }).getByRole('link', { name: 'Elibelinde' }).click();
+  await page.getByRole('link', { name: /Elibelinde motifli kilim/ }).click();
+  await expect(page.getByRole('button', { name: 'Turuncu elibelinde figürü' }).first()).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#mark-info')).toContainText('Soldaki baş bölümünden');
+});
+
+test('South Asian motif details select the matching mark on the licensed dhurrie photo', async ({ page }) => {
+  await page.goto('./#/motifler?bolge=guney-asya');
+  await expect(page.getByRole('link', { name: /^Bereket/ })).toHaveCount(0);
+  await page.getByRole('link', { name: /^Tavus kuşu/ }).click();
+  await expect(page.getByText(/zarafet, gurur ve güzellikle/)).toBeVisible();
+  await page.getByRole('link', { name: /Kuzey Hindistan’dan tavus kuşlu dhurrie/ }).click();
+  await expect(page.locator('.photo-mark[aria-label="Merkezde tavus kuşu"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#mark-info')).toContainText('Merkezde tavus kuşu');
+});
+
 test('catalog, motif and artifact comparison use real records at the Pages base path', async ({ page }) => {
   await page.route('https://api.artic.edu/**', route => route.abort());
   await page.goto('./#/eserler?ara=Uşak');

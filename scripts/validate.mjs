@@ -1,3 +1,4 @@
+import { regionalMotifs } from '../src/regional-motifs.ts';
 import { regionalTypes } from '../src/regional-types.ts';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -9,6 +10,23 @@ const context = await readFile(new URL('../src/content.ts', import.meta.url), 'u
 const motifNames = new Set([...context.matchAll(/\{ id: '([^']+)', title: '[^']+', form:/g)].map(match => match[1]));
 assert.equal(records.filter(record => record.id.startsWith('aic-')).length, 24);
 assert.ok(motifNames.size >= 12);
+for (const motif of regionalMotifs) {
+  assert.ok(!motifNames.has(motif.id) && /^[a-z0-9-]+$/.test(motif.id), motif.id);
+  assert.ok(motif.regions?.length && motif.regions.every(region => Object.hasOwn(map.points, region)), motif.id);
+  assert.match(context, new RegExp(`^  ${motif.source}: \\{ title:`, 'm'), motif.source);
+  motifNames.add(motif.id);
+}
+for (const motif of regionalMotifs) {
+  assert.ok(motif.related?.every(id => id !== motif.id && motifNames.has(id)) ?? true, motif.id);
+  const drawing = motif.referenceDrawing;
+  if (drawing) {
+    assert.match(drawing.source, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    assert.match(drawing.licenseUrl, /^https:\/\/creativecommons\.org\/licenses\//);
+    assert.match(drawing.url, /^media\/motifs\/[a-z-]+\.jpg$/);
+    assert.ok(drawing.credit && drawing.alt && drawing.width > 0 && drawing.height > 0, motif.id);
+    assert.ok((await readFile(new URL('../public/' + drawing.url, import.meta.url))).length > 1000, motif.id);
+  }
+}
 assert.equal(Object.keys(map.points).length, 9);
 for (const record of records) {
   if (record.id.startsWith('cma-')) {

@@ -317,7 +317,8 @@
     "region": "anadolu",
     "motifs": [
       "yaprak",
-      "bordur"
+      "bordur",
+      "kartus"
     ],
     "source": "https://clevelandart.org/art/2015.61",
     "details": {
@@ -353,6 +354,14 @@
         "label": "Koyu bordür",
         "note": "Kırmızı zeminden ayrı okunan koyu kuşakta renkli birimler yukarıdan aşağıya tekrarlanıyor.",
         "source": "https://clevelandart.org/art/2015.61"
+      },
+      {
+        "motif": "kartus",
+        "x": 0.755,
+        "y": 0.095,
+        "label": "Üst bordürde kartuş",
+        "note": "Koyu mavi bordürün içindeki kırmızı, çerçeveli biçim yanlara doğru uzuyor.",
+        "source": "https://clevelandart.org/art/2015.61"
       }
     ]
   },
@@ -366,7 +375,8 @@
     "region": "kafkasya",
     "motifs": [
       "madalyon",
-      "bordur"
+      "bordur",
+      "isinli-madalyon"
     ],
     "source": "https://clevelandart.org/art/1989.473",
     "details": {
@@ -388,7 +398,7 @@
     },
     "marks": [
       {
-        "motif": "madalyon",
+        "motif": "isinli-madalyon",
         "x": 0.5,
         "y": 0.32,
         "label": "Üst madalyon",
@@ -464,7 +474,8 @@
     "region": "guney-asya",
     "motifs": [
       "cicek",
-      "bordur"
+      "bordur",
+      "millefleurs"
     ],
     "source": "https://clevelandart.org/art/1936.17",
     "details": {
@@ -486,7 +497,7 @@
     },
     "marks": [
       {
-        "motif": "cicek",
+        "motif": "millefleurs",
         "x": 0.51,
         "y": 0.43,
         "label": "Küçük çiçek tekrarı",
@@ -513,7 +524,8 @@
     "region": "avrupa",
     "motifs": [
       "arma",
-      "cicek"
+      "cicek",
+      "bolluk-boynuzu"
     ],
     "source": "https://clevelandart.org/art/1950.8",
     "details": {
@@ -548,6 +560,14 @@
         "y": 0.71,
         "label": "Çiçekli bezeme",
         "note": "Merkez çevresindeki çiçekli alan, kıvrımlı sarı çizgilerle birlikte köşeye uzanıyor.",
+        "source": "https://clevelandart.org/art/1950.8"
+      },
+      {
+        "motif": "bolluk-boynuzu",
+        "x": 0.745,
+        "y": 0.225,
+        "label": "Köşedeki bolluk boynuzu",
+        "note": "Kıvrık uç, köşedeki meyve ve yaprak bezemesine açılıyor. Cleveland kaydı köşe parçalarından çıkan bu biçimleri bolluk boynuzu olarak tanımlar.",
         "source": "https://clevelandart.org/art/1950.8"
       }
     ]
@@ -611,7 +631,8 @@
     "region": "avrupa",
     "motifs": [
       "yildiz",
-      "bordur"
+      "bordur",
+      "sekizgen-icinde-yildiz"
     ],
     "source": "https://clevelandart.org/art/1952.511",
     "details": {
@@ -633,7 +654,7 @@
     },
     "marks": [
       {
-        "motif": "yildiz",
+        "motif": "sekizgen-icinde-yildiz",
         "x": 0.47,
         "y": 0.5,
         "label": "Sekizgen içindeki yıldız",
@@ -660,7 +681,8 @@
     "region": "orta-asya",
     "motifs": [
       "gol",
-      "bordur"
+      "bordur",
+      "elem"
     ],
     "source": "https://clevelandart.org/art/2010.190",
     "details": {
@@ -696,6 +718,14 @@
         "label": "Üst kenar kuşağı",
         "note": "Büyük zemin birimlerinden daha küçük desenler üst kenarda kesintisiz bir sıra oluşturuyor.",
         "source": "https://clevelandart.org/art/2010.190"
+      },
+      {
+        "motif": "elem",
+        "x": 0.072,
+        "y": 0.57,
+        "label": "Sol uçtaki elem",
+        "note": "Merkezdeki göl sıralarını çevreleyen dar bordürün dışında, bitkisel biçimlerin yer aldığı uç kuşağına bak.",
+        "source": "https://clevelandart.org/art/2010.190"
       }
     ]
   },
@@ -708,7 +738,8 @@
     "accession": "1988.243",
     "region": "iran",
     "motifs": [
-      "hayvan"
+      "hayvan",
+      "palmet"
     ],
     "source": "https://clevelandart.org/art/1988.243",
     "details": {
@@ -735,6 +766,14 @@
         "y": 0.2,
         "label": "Mavi hayvan figürü",
         "note": "Gövdeden çıkan ayaklar, mavi biçimi çevresindeki geometrik öğelerden ayırıyor.",
+        "source": "https://clevelandart.org/art/1988.243"
+      },
+      {
+        "motif": "palmet",
+        "x": 0.65,
+        "y": 0.24,
+        "label": "Köşedeki palmet alanı",
+        "note": "Müze, köşe bölümlerini büyük, kürek biçimli palmetler olarak tanımlar. Açık renkli palmet alanında koyu hayvan figürleri görülebilir.",
         "source": "https://clevelandart.org/art/1988.243"
       }
     ]
@@ -918,7 +957,8 @@
     "region": "kafkasya",
     "motifs": [
       "hayvan",
-      "cicek"
+      "cicek",
+      "dallanan-agac"
     ],
     "source": "https://clevelandart.org/art/1961.383",
     "details": {
@@ -953,6 +993,14 @@
         "y": 0.35,
         "label": "Ağacın üzerindeki bitkisel bezeme",
         "note": "Orta gövdeden iki yana çıkan dallar renkli tomurcuk ve yaprak biçimleri taşıyor.",
+        "source": "https://clevelandart.org/art/1961.383"
+      },
+      {
+        "motif": "dallanan-agac",
+        "x": 0.493,
+        "y": 0.503,
+        "label": "Merkezdeki ağaç gövdesi",
+        "note": "Alt bölümden yükselen gövde, iki tarafa uzanan renkli dalları birbirine bağlıyor.",
         "source": "https://clevelandart.org/art/1961.383"
       }
     ]
@@ -1390,7 +1438,8 @@
     "region": "amerika",
     "motifs": [
       "baklava",
-      "moki"
+      "moki",
+      "basamakli-baklava"
     ],
     "source": "https://clevelandart.org/art/1917.62",
     "details": {
@@ -1412,7 +1461,7 @@
     },
     "marks": [
       {
-        "motif": "baklava",
+        "motif": "basamakli-baklava",
         "x": 0.52,
         "y": 0.5,
         "label": "Basamaklı baklava",
@@ -1599,7 +1648,8 @@
     "region": "dogu-asya",
     "motifs": [
       "ejderha",
-      "bordur"
+      "bordur",
+      "meander"
     ],
     "source": "https://commons.wikimedia.org/wiki/File:WLA_vanda_Pillar_carpet_Qing_Dynasty.jpg",
     "details": {
@@ -1630,7 +1680,7 @@
         "source": "https://commons.wikimedia.org/wiki/File:WLA_vanda_Pillar_carpet_Qing_Dynasty.jpg"
       },
       {
-        "motif": "bordur",
+        "motif": "meander",
         "x": 0.55,
         "y": 0.058,
         "label": "Üst bordür",
@@ -1649,7 +1699,8 @@
     "region": "dogu-asya",
     "motifs": [
       "hayvan",
-      "bordur"
+      "bordur",
+      "sekiz-at"
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Hamburg_MKG_Imperial_Chinese_carpet_01.JPG",
     "details": {
@@ -1672,7 +1723,7 @@
     },
     "marks": [
       {
-        "motif": "hayvan",
+        "motif": "sekiz-at",
         "x": 0.267,
         "y": 0.633,
         "label": "At figürü",
@@ -1750,7 +1801,8 @@
     "region": "kuzey-afrika",
     "motifs": [
       "madalyon",
-      "bordur"
+      "bordur",
+      "kartus"
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Mamluk_Carpet_MET_AR107.jpg",
     "details": {
@@ -1782,7 +1834,7 @@
         "source": "https://commons.wikimedia.org/wiki/File:Mamluk_Carpet_MET_AR107.jpg"
       },
       {
-        "motif": "bordur",
+        "motif": "kartus",
         "x": 0.856,
         "y": 0.438,
         "label": "Kartuşlu dış kuşak",
@@ -1801,7 +1853,8 @@
     "region": "kuzey-afrika",
     "motifs": [
       "madalyon",
-      "bordur"
+      "bordur",
+      "sekiz-uclu-madalyon"
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Mamluk_Prayer_Rug_-_Google_Art_Project.jpg",
     "details": {
@@ -1825,7 +1878,7 @@
     },
     "marks": [
       {
-        "motif": "madalyon",
+        "motif": "sekiz-uclu-madalyon",
         "x": 0.495,
         "y": 0.48,
         "label": "Merkezdeki sekiz uçlu madalyon",
@@ -1952,7 +2005,8 @@
     "region": "amerika",
     "motifs": [
       "baklava",
-      "serit"
+      "serit",
+      "zapotek-baklavasi"
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Zapotec_banner.jpg",
     "details": {
@@ -1975,7 +2029,7 @@
     },
     "marks": [
       {
-        "motif": "baklava",
+        "motif": "zapotek-baklavasi",
         "x": 0.5,
         "y": 0.5,
         "label": "Ortadaki Zapotek baklavası",
@@ -2052,7 +2106,8 @@
     "region": "orta-asya",
     "motifs": [
       "hayvan",
-      "bordur"
+      "bordur",
+      "atli-alay"
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Pazyryk_carpet.jpg",
     "details": {
@@ -2088,6 +2143,14 @@
         "y": 0.1,
         "label": "Dış figür kuşağı",
         "note": "Dış kuşakta at ve insan figürleri, içteki hayvan dizisinden ayrı bir sırada ilerliyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Pazyryk_carpet.jpg"
+      },
+      {
+        "motif": "atli-alay",
+        "x": 0.59,
+        "y": 0.895,
+        "label": "Atlı figürlerin sırası",
+        "note": "Alt dış kuşakta atların gövde ve bacaklarını, yanlarındaki insan figürlerinden ayırabilirsin.",
         "source": "https://commons.wikimedia.org/wiki/File:Pazyryk_carpet.jpg"
       }
     ]
@@ -2202,7 +2265,8 @@
     "region": "iran",
     "motifs": [
       "madalyon",
-      "bordur"
+      "bordur",
+      "semse"
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Ardabil_Carpet_LACMA_53.50.2_(1_of_8).jpg",
     "details": {
@@ -2225,7 +2289,7 @@
     },
     "marks": [
       {
-        "motif": "madalyon",
+        "motif": "semse",
         "x": 0.45,
         "y": 0.48,
         "label": "Merkez madalyonu",
@@ -2252,7 +2316,8 @@
     "region": "iran",
     "motifs": [
       "bahce",
-      "cicek"
+      "cicek",
+      "su-kanali"
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Wagner_Garden_Carpet,_Burrell_Gollection.jpg",
     "details": {
@@ -2275,7 +2340,7 @@
     },
     "marks": [
       {
-        "motif": "bahce",
+        "motif": "su-kanali",
         "x": 0.51,
         "y": 0.43,
         "label": "Kanalların kesişimi",
@@ -2453,7 +2518,9 @@
     "region": "guney-asya",
     "motifs": [
       "kus",
-      "bordur"
+      "bordur",
+      "tavus-kusu",
+      "papagan"
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Peacock-design_dhurrie,_India.JPG",
     "details": {
@@ -2476,7 +2543,7 @@
     },
     "marks": [
       {
-        "motif": "kus",
+        "motif": "tavus-kusu",
         "x": 0.503,
         "y": 0.476,
         "label": "Merkezde tavus kuşu",
@@ -2484,7 +2551,7 @@
         "source": "https://commons.wikimedia.org/wiki/File:Peacock-design_dhurrie,_India.JPG"
       },
       {
-        "motif": "kus",
+        "motif": "papagan",
         "x": 0.305,
         "y": 0.212,
         "label": "Yeşil papağan",
@@ -2511,7 +2578,8 @@
     "region": "orta-asya",
     "motifs": [
       "kanca",
-      "baklava"
+      "baklava",
+      "sirali-kece-kivrimlari"
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Shyrdak_on_floor.jpg",
     "details": {
@@ -2534,7 +2602,7 @@
     },
     "marks": [
       {
-        "motif": "kanca",
+        "motif": "sirali-kece-kivrimlari",
         "x": 0.49,
         "y": 0.65,
         "label": "Birbirini izleyen kıvrımlar",
@@ -2561,7 +2629,8 @@
     "region": "amerika",
     "motifs": [
       "kus",
-      "yaprak"
+      "yaprak",
+      "kartal"
     ],
     "source": "https://www.metmuseum.org/art/collection/search/13954",
     "details": {
@@ -2585,7 +2654,7 @@
     },
     "marks": [
       {
-        "motif": "kus",
+        "motif": "kartal",
         "x": 0.488,
         "y": 0.445,
         "label": "Kartal figürü",
@@ -2599,6 +2668,47 @@
         "label": "Yapraklı kenar bezemesi",
         "note": "Merkezdeki sahneyi bitkisel biçimlerin uzandığı bir dış kuşak çevreliyor.",
         "source": "https://commons.wikimedia.org/wiki/File:Hooked_Rug_MET_AR279.jpg"
+      }
+    ]
+  },
+  {
+    "id": "commons-56574051",
+    "museumId": 56574051,
+    "museum": "Wikimedia Commons",
+    "title": "Elibelinde motifli kilim",
+    "sourceTitle": "Korhan Halı Kilim Koleksiyonu Eli Belinde motifi",
+    "accession": "Commons 56574051",
+    "region": "anadolu",
+    "motifs": [
+      "elibelinde"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Korhan_Hal%C4%B1_elibelinde.jpg",
+    "details": {
+      "date": "Fotoğraf 2016; dokuma tarihi belirtilmemiş",
+      "start": null,
+      "end": null,
+      "place": "",
+      "medium": "",
+      "dimensions": ""
+    },
+    "image": {
+      "url": "media/museum/commons-56574051.webp",
+      "width": 1440,
+      "height": 1080,
+      "alt": "Mavi-gri kilim yüzeyine dokunmuş, yatay duran turuncu elibelinde figürü",
+      "rights": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Canweigl / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Korhan_Hal%C4%B1_elibelinde.jpg"
+    },
+    "marks": [
+      {
+        "motif": "elibelinde",
+        "x": 0.54,
+        "y": 0.49,
+        "label": "Turuncu elibelinde figürü",
+        "note": "Fotoğrafta figür yana dönük. Soldaki baş bölümünden sağa doğru gövdeye, oradan bele dönen kolları gösteren iki çıkıntıya bak.",
+        "source": "https://commons.wikimedia.org/wiki/File:Korhan_Hal%C4%B1_elibelinde.jpg"
       }
     ]
   }

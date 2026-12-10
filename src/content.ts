@@ -1,6 +1,27 @@
+import { regionalMotifs } from './regional-motifs';
 import data from './artifacts.json';
 
 export const sources = {
+  kilimMotifs: { title: 'Kilim Motifs · Anadolu kilim motifleri ve kaynakçası', url: 'https://en.wikipedia.org/wiki/Kilim_motifs' },
+  hullKilim: { title: 'Alastair Hull ve José Luczyc-Wyhowska · Kilim: The Complete Guide', url: 'https://openlibrary.org/isbn/9780811803595' },
+  shyrdak: { title: 'UNESCO · Kırgız ala-kiyiz ve şırdak geleneği', url: 'https://ich.unesco.org/en/USL/ala-kiyiz-and-shyrdak-art-of-kyrgyz-traditional-felt-carpets-00693' },
+  spanishOctagons: { title: 'Cleveland Museum of Art · Türk desenli İspanyol halısı', url: 'https://clevelandart.org/art/1952.511' },
+  lotto: { title: 'Cleveland Museum of Art · Lotto desenli Uşak halısı', url: 'https://clevelandart.org/art/2015.61' },
+  ardabilLacma: { title: 'LACMA · Erdebil halısı ve koleksiyon kaydı', url: 'https://collections.lacma.org/node/230372' },
+  rayCarpet: { title: 'Cleveland Museum of Art · Rey halı parçası', url: 'https://clevelandart.org/art/1988.243' },
+  wagner: { title: 'The Met · Wagner Bahçe Halısı', url: 'https://www.metmuseum.org/blogs/now-at-the-met/2018/eternal-springtime-wagner-garden-carpet' },
+  kazakCarpet: { title: 'Cleveland Museum of Art · Kazak bölgesi halısı', url: 'https://clevelandart.org/art/1989.473' },
+  azerCarpet: { title: 'Cleveland Museum of Art · Azerbaycan halısı', url: 'https://clevelandart.org/art/1961.383' },
+  yomud: { title: 'Cleveland Museum of Art · Yomud ana halısı', url: 'https://clevelandart.org/art/2010.190' },
+  cashmereRug: { title: 'Cleveland Museum of Art · Keşmir halısı', url: 'https://clevelandart.org/art/1936.17' },
+  haliDhurrie: { title: 'HALI · Kuzey Hindistan pamuk dhurrie’si', url: 'https://hali.com/news/thread-of-time-a-qing-kesi-roundel-and-an-indian-cotton-dhurrie/' },
+  hamburgHorses: { title: 'Kral Mu’nun Sekiz Atı · Hamburg koleksiyon fotoğrafı', url: 'https://commons.wikimedia.org/wiki/File:Hamburg_MKG_Imperial_Chinese_carpet_01.JPG' },
+  qingPillar: { title: 'Qing sütun halısı · Victoria and Albert Museum fotoğraf kaydı', url: 'https://commons.wikimedia.org/wiki/File:WLA_vanda_Pillar_carpet_Qing_Dynasty.jpg' },
+  berlinMamluk: { title: 'Museum für Islamische Kunst · Memlük seccadesi fotoğrafı', url: 'https://commons.wikimedia.org/wiki/File:Mamluk_Prayer_Rug_-_Google_Art_Project.jpg' },
+  savonnerie: { title: 'Cleveland Museum of Art · Savonnerie halısı', url: 'https://clevelandart.org/art/1950.8' },
+  oaxacaRug: { title: 'Friends of Oaxacan Folk Art · Zapotek tapetesi', url: 'https://commons.wikimedia.org/wiki/File:Zapotec_banner.jpg' },
+  dineRug: { title: 'Cleveland Museum of Art · Moki şeritli Diné halısı', url: 'https://clevelandart.org/art/1917.62' },
+  frostRug: { title: 'The Met · Edward Sands Frost, Hooked Rug', url: 'https://www.metmuseum.org/art/collection/search/13954' },
   artic: { title: 'Art Institute of Chicago · Koleksiyon verisi', url: 'https://github.com/art-institute-of-chicago/api-data' },
   gau: { title: 'Wikimedia Commons · Gau desenli Tibet halısı', url: 'https://commons.wikimedia.org/wiki/File:Tibetan_wool_rug_with_Gau_(amulet)_design,_woven_about_1900.jpg' },
   cma: { title: 'Cleveland Museum of Art · Açık koleksiyon ve CC0', url: 'https://github.com/ClevelandMuseumArt/openaccess' },
@@ -101,9 +122,15 @@ export interface Motif {
   note: string;
   source: SourceId;
   drawing: string;
+  regions?: readonly string[];
+  meaning?: string;
+  aliases?: readonly string[];
+  related?: readonly string[];
+  referenceDrawing?: Photo;
 }
 
 export const motifs: Motif[] = [
+  ...regionalMotifs,
   { id: 'yaprak', title: 'Stilize yaprak', form: 'Dala bağlı veya kıvrımlı bir kol olarak işlenen bitkisel biçim.', note: 'Uşak halısında birbirine bağlanan sarı yapraklar zeminin tamamında bir tekrar kurar.', source: 'cma', drawing: 'M18 85Q55 52 79 22M53 52Q29 15 82 14 96 57 53 52Z M36 64Q8 54 12 34 45 37 36 64Z' },
   { id: 'gol', title: 'Türkmen gölü', form: 'Türkmen halılarında görülen, iç bölmeleri ve dilimli kenarları olabilen tekrar birimi.', note: 'Kurum kayıtlarında gul veya göl olarak geçer. Bir örneği incelerken kenar biçimini, iç bölmelerini ve sıra düzenini birlikte izle.', source: 'cma', drawing: 'M32 13H68L75 24 87 29V71L75 76 68 87H32L25 76 13 71V29L25 24Z M50 26V74 M26 50H74' },
   { id: 'arma', title: 'Arma', form: 'Bir hanedan, kurum veya kişiyi temsil eden işaretlerin düzeni.', note: 'Fransız Savonnerie halısında arma, sipariş sahibine ve saray bağlamına ilişkin bir ipucu verir.', source: 'cma', drawing: 'M24 34H76V63Q72 78 50 88 28 78 24 63Z M26 24 30 12 42 20 50 10 58 20 70 12 74 24Z' },

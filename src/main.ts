@@ -1,3 +1,4 @@
+import { version as appVersion } from '../package.json';
 import '@fontsource-variable/bricolage-grotesque/wght.css';
 import '@fontsource-variable/instrument-sans/wght.css';
 import './style.css';
@@ -9,6 +10,7 @@ import { bindLesson, renderLesson, renderLessons } from './lessons';
 import { featuredRecords, getRecord, hasChicagoDetails, loadCatalog } from './museum';
 
 const main = document.querySelector<HTMLElement>('#content')!;
+document.querySelector<HTMLElement>('#site-version')!.textContent = `v${appVersion}`;
 const nav = [...document.querySelectorAll<HTMLAnchorElement>('.header-inner nav a')];
 let dispose: (() => void) | undefined;
 let routeVersion = 0;
@@ -47,7 +49,7 @@ function renderHome() {
       </section>
       <section class="featured" aria-labelledby="featured-title">
         <div class="subheading"><div><p class="kicker">KOLEKSİYON</p><h2 id="featured-title">Müzeden üç eser</h2></div><a href="#/eserler" class="text-link">Tüm eserler ${arrow}</a></div>
-        <div id="home-artifacts" class="artifact-grid">${featuredRecords().map(galleryCard).join('')}</div>
+        <div id="home-artifacts" class="artifact-grid">${featuredRecords().map(record => galleryCard(record)).join('')}</div>
       </section>
       <section class="home-lesson"><div><h2>Bir halı nasıl üretilir?</h2><p>Lifin hazırlanmasından dokumanın tezgâhtan alınmasına kadar her aşamayı incele.</p></div><a class="button secondary" href="#/dersler">Üretim dersleri ${arrow}</a></section>
     </div>`;
@@ -82,7 +84,7 @@ function render() {
       void loadCatalog().then(ok => {
         const target = root.querySelector<HTMLElement>('#home-artifacts');
         if (ok && target?.isConnected) {
-          target.innerHTML = featuredRecords().map(galleryCard).join('');
+          target.innerHTML = featuredRecords().map(record => galleryCard(record)).join('');
           target.querySelectorAll('img').forEach(image => image.addEventListener('error', () => {
             const message = document.createElement('p');
             message.className = 'image-unavailable';
@@ -110,7 +112,7 @@ function render() {
     case 'eser': {
       const record = getRecord(id);
       root.innerHTML = record ? renderArtifact(record) : notFound();
-      if (record) dispose = bindArtifact(root, id);
+      if (record) dispose = bindArtifact(root, id, query.get('motif'));
       break;
     }
     case 'karsilastir':
@@ -118,11 +120,11 @@ function render() {
       bindCompare(root, query);
       break;
     case 'motifler':
-      root.innerHTML = renderMotifs();
+      root.innerHTML = renderMotifs(query);
       break;
     case 'motif': {
       const motif = motifs.find(value => value.id === id);
-      root.innerHTML = motif ? renderMotif(motif) : notFound();
+      root.innerHTML = motif ? renderMotif(motif, query.get('bolge')) : notFound();
       if (motif) bindMotif(root, id);
       break;
     }

@@ -41,6 +41,10 @@ export const regionalTypes: Record<string, RegionalType[]> = {
       material: 'Yün ve pamuk', technique: 'Atkı yüzlü düz dokuma (tapestry weave)',
       reading: 'Orta alanın basamaklı nişi ile yan kuşaktaki baklavalar fotoğrafta ayrı ayrı izlenebilir.',
     },
+    {
+      artifact: 'commons-56574051', family: 'Düz dokumalar', name: 'Elibelinde motifli kilim',
+      reading: 'Commons kaydı, kilim yüzeyinin yakın planındaki turuncu figürü elibelinde olarak adlandırır.',
+    },
   ],
   iran: [
     {

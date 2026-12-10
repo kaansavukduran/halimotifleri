@@ -20,9 +20,10 @@ export function detailCaption(record: RecordView) {
   return [record.details?.date || null, region].filter(Boolean).join(' · ') || museumName(record);
 }
 
-export function galleryCard(record: RecordView) {
+export function galleryCard(record: RecordView, motif?: string) {
+  const marker = motif && record.marks?.some(item => item.motif === motif) ? `?motif=${motif}` : '';
   return `<article class="artifact-card" data-year="${chronologyYear(record) ?? ''}">
-    <a href="#/eser/${record.id}">
+    <a href="#/eser/${record.id}${marker}">
       <div class="artifact-preview">
         ${record.image ? imageTag(record.image, false) : `<div class="archive-slip"><span>${escape(museumName(record).toLocaleUpperCase('en'))}</span><b>${escape(record.accession)}</b><small>Koleksiyon kaydı</small></div>`}
       </div>
@@ -77,7 +78,7 @@ export function bindGallery(root: HTMLElement) {
       return search.split(/\s+/).every(word => tokens.some(token => token.startsWith(word)));
     });
     status.textContent = `${list.length} eser${sourceStatus}`;
-    results.innerHTML = list.length ? list.map(galleryCard).join('') : '<p class="empty">Bu seçimle eşleşen kayıt bulunamadı. Bir filtreyi kaldırıp yeniden dene.</p>';
+    results.innerHTML = list.length ? list.map(record => galleryCard(record)).join('') : '<p class="empty">Bu seçimle eşleşen kayıt bulunamadı. Bir filtreyi kaldırıp yeniden dene.</p>';
     bindImageErrors(results);
     if (syncURL) history.replaceState(null, '', '#/eserler' + (filters.size ? '?' + filters : ''));
   }
@@ -153,15 +154,16 @@ export function renderArtifact(record: RecordView) {
   ${renderContext(contextNotes.filter(note => note.artifact === record.id))}`;
 }
 
-export function bindArtifact(root: HTMLElement, id: string) {
+export function bindArtifact(root: HTMLElement, id: string, motif?: string | null) {
   const media = root.querySelector<HTMLElement>('#object-media')!;
   const facts = root.querySelector<HTMLElement>('#object-facts')!;
   let stopScene: (() => void) | undefined;
   let view = 'front';
   let viewToken = 0;
   let zoom = 1;
-  let selected: number | undefined;
   let record = getRecord(id)!;
+  const initialMark = record.marks?.findIndex(mark => mark.motif === motif) ?? -1;
+  let selected: number | undefined = initialMark >= 0 ? initialMark : undefined;
 
   function paint() {
     const token = ++viewToken;
@@ -272,28 +274,61 @@ export function bindCompare(root: HTMLElement, query: URLSearchParams) {
   }
 }
 
-export function renderMotifs() {
-  return `<div class="section-heading"><div><p class="kicker">BİÇİMLER VE ANLAMLAR</p><h1>Motif Atlası</h1><p>Bir biçimi tanı ve farklı coğrafyalardaki örnekleri karşılaştır. Müze kaydında yer alan yorumları kültürel bağlam bölümünde bulabilirsin.</p></div></div>
-  <div class="motif-grid">${motifs.map(motif => `<a class="motif-card" href="#/motif/${motif.id}"><div class="motif-sample">${motifIcon(motif)}</div><div><h2>${motif.title} ${arrow}</h2><p>${motif.form}</p></div></a>`).join('')}</div>`;
+function motifRegions(motif: Motif) {
+  const matches = new Set(motif.regions);
+  for (const record of catalog()) if (record.region && record.motifs.includes(motif.id)) matches.add(record.region);
+  return regions.filter(region => matches.has(region.id));
 }
 
-export function renderMotif(motif: Motif) {
-  const records = catalog().filter(record => record.motifs.includes(motif.id));
+export function renderMotifs(query: URLSearchParams) {
+  const selected = regions.find(region => region.id === query.get('bolge'));
+  const visible = selected ? motifs.filter(motif => motifRegions(motif).some(region => region.id === selected.id)) : motifs;
+  return `<div class="section-heading"><div><p class="kicker">BİÇİMLER VE ANLAMLAR</p><h1>Motif Atlası</h1><p>Bir bölge seç ve dokumalardaki biçimleri, yorumları ve gerçek eser örneklerini incele.</p></div></div>
+  <nav class="atlas-links motif-regions" aria-label="Motif bölgeleri">
+    <a class="chip" href="#/motifler" ${selected ? '' : 'aria-current="true"'}>Tüm bölgeler</a>
+    ${regions.map(region => `<a class="chip" href="#/motifler?bolge=${region.id}" ${selected?.id === region.id ? 'aria-current="true"' : ''}>${region.title}</a>`).join('')}
+  </nav>
+  <p class="muted">${selected ? escape(selected.title) + ' · ' : ''}${visible.length} motif</p>
+  <div class="motif-grid">${visible.map(motif => `<a class="motif-card" href="#/motif/${motif.id}${selected ? '?bolge=' + selected.id : ''}"><div class="motif-sample">${motifIcon(motif)}</div><div><h2>${motif.title} ${arrow}</h2><p>${motif.form}</p></div></a>`).join('')}</div>`;
+}
+
+function motifExamples(id: string) {
+  return catalog().filter(record => record.motifs.includes(id))
+    .sort(compareByDate);
+}
+
+export function renderMotif(motif: Motif, origin?: string | null) {
+  const records = motifExamples(motif.id);
   const source = sources[motif.source];
-  return `<a class="back-link" href="#/motifler">← Motif Atlası</a>
-    <div class="section-heading"><div><h1>${motif.title}</h1><p>${motif.form}</p></div></div>
-    <section class="motif-feature"><div class="motif-sample">${motifIcon(motif)}<span>Öğretim çizimi</span></div><div><h2>Dokumada nasıl okunur?</h2><p>${motif.note}</p><p class="text-link">${sourceLink(source.url, source.title)}</p><a href="#/atolye" class="button primary">Deseni dene ${arrow}</a></div></section>
+  const locations = motifRegions(motif);
+  const validOrigin = locations.find(region => region.id === origin);
+  const drawing = motif.referenceDrawing;
+  const related = motifs.filter(item => motif.related?.includes(item.id));
+  return `<a class="back-link" href="#/motifler${validOrigin ? '?bolge=' + validOrigin.id : ''}">← Motif Atlası</a>
+    <div class="section-heading"><div><h1>${motif.title}</h1><p>${motif.form}</p>${motif.aliases?.length ? `<p class="muted">Diğer adları: ${motif.aliases.join(', ')}</p>` : ''}</div></div>
+    ${locations.length ? `<nav class="atlas-links" aria-label="Motifin bölgeleri">${locations.map(region => `<a class="chip" href="#/motifler?bolge=${region.id}">${region.title}</a>`).join('')}</nav>` : ''}
+    <section class="motif-feature"><div class="motif-sample">${motifIcon(motif)}<span>Öğretim çizimi</span></div><div><h2>Dokumada nasıl okunur?</h2><p>${motif.note}</p>
+    ${motif.meaning ? `<h3>Kaynakta belgelenen yorum</h3><p>${motif.meaning}</p>` : ''}
+    <p class="text-link">${sourceLink(source.url, source.title)}</p><a href="#/atolye" class="button primary">Deseni dene ${arrow}</a></div></section>
+    ${drawing ? `<section class="motif-reference"><h2>Kaynak çizimi</h2><figure>${imageTag(drawing, false)}
+      <figcaption class="photo-credit">${escape(drawing.credit)} · ${sourceLink(drawing.licenseUrl!, drawing.rights)} · ${sourceLink(drawing.source!, 'Özgün çizim')}</figcaption></figure></section>` : ''}
+    ${related.length ? `<section class="motif-related"><h2>İlgili motifler</h2><nav class="atlas-links" aria-label="İlgili motifler">${related.map(item => {
+      const returnRegion = validOrigin && motifRegions(item).some(region => region.id === validOrigin.id) ? '?bolge=' + validOrigin.id : '';
+      return `<a class="chip" href="#/motif/${item.id}${returnRegion}">${item.title}</a>`;
+    }).join('')}</nav></section>` : ''}
     ${renderContext(contextNotes.filter(note => note.motif === motif.id))}
-    ${records.length ? `<div class="subheading"><h2>İlgili eserler</h2></div><div id="motif-records" class="artifact-grid">${records.map(galleryCard).join('')}</div>` : ''}`;
+    ${records.length ? `<div class="subheading"><h2>İlgili eserler</h2></div><div id="motif-records" class="artifact-grid">${records.map(record => galleryCard(record, motif.id)).join('')}</div>` : ''}`;
 }
 
 export function bindMotif(root: HTMLElement, id: string) {
+  const reference = root.querySelector<HTMLElement>('.motif-reference');
+  if (reference) bindImageErrors(reference);
   const target = root.querySelector<HTMLElement>('#motif-records');
   if (target) {
     bindImageErrors(target);
     void loadCatalog().then(() => {
       if (!target.isConnected) return;
-      target.innerHTML = catalog().filter(record => record.motifs.includes(id)).map(galleryCard).join('');
+      target.innerHTML = motifExamples(id).map(record => galleryCard(record, id)).join('');
       bindImageErrors(target);
     });
   }
