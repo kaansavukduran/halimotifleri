@@ -1,21 +1,17 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 
-const target = 'museum-source/commons-chronology-broad';
+const target = 'museum-source/commons-chronology-techniques';
 const api = 'https://commons.wikimedia.org/w/api.php';
 const userAgent = 'HaliMotifleri/1.0 (https://github.com/kaansavukduran/halimotifleri; educational museum catalog)';
 const searches = [
-  ['anadolu', 'incategory:"Hereke carpets"'],
-  ['kafkasya', 'incategory:"Rugs and carpets of Armenia"'],
-  ['orta-asya', 'incategory:"Rugs and carpets of Turkmenistan"'],
-  ['guney-asya', 'incategory:"Rugs and carpets of India"'],
-  ['guney-asya', 'dhurrie weaving'],
-  ['dogu-asya', 'incategory:"Rugs and carpets of Tibet"'],
-  ['dogu-asya', 'incategory:"Rugs and carpets of China"'],
-  ['kuzey-afrika', 'boucherouite Moroccan rug'],
-  ['avrupa', 'Axminster rug English museum'],
-  ['avrupa', 'Aubusson rug French museum'],
-  ['amerika', 'incategory:"Navajo rugs"'],
-  ['amerika', 'Zapotec rug Oaxaca'],
+  ['orta-asya', 'shyrdak Kyrgyz felt'],
+  ['orta-asya', 'ala kiyiz Kyrgyz felt'],
+  ['avrupa', 'incategory:"Aubusson carpets"'],
+  ['avrupa', 'intitle:Axminster'],
+  ['kuzey-afrika', 'boucherouite rug'],
+  ['guney-asya', 'contemporary Nepal carpet'],
+  ['amerika', 'hooked rug American museum'],
+  ['amerika', 'intitle:Chimayó weaving'],
 ];
 const files = new Map();
 await mkdir(target, { recursive: true });
