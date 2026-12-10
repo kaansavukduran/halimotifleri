@@ -2,6 +2,9 @@ name: Open museum photo intake
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/acquire-commons.mjs, scripts/inspect-logo-source.mjs]
 
 permissions:
   contents: write
@@ -22,6 +25,8 @@ jobs:
           else
             git switch -c museum-photo-sources
           fi
+          git show "${GITHUB_SHA}:scripts/inspect-logo-source.mjs" > /tmp/inspect-logo-source.mjs
+          node /tmp/inspect-logo-source.mjs
           git show "${GITHUB_SHA}:scripts/acquire-cma.mjs" > /tmp/acquire-cma.mjs
           node /tmp/acquire-cma.mjs
           git show "${GITHUB_SHA}:scripts/acquire-commons.mjs" > /tmp/acquire-commons.mjs
