@@ -63,3 +63,21 @@ test('mobile navigation, course, and accessibility checks', async ({ page }) => 
   await page.getByRole('button', { name: 'Kontrol et' }).click();
   await expect(page.getByRole('status')).toHaveText('Doğru. Ders tamamlandı.');
 });
+
+test('static catalog renders an eligible photo and keeps a restricted record image-free', async ({ page }) => {
+  const image = '0d3f5a1c-e5ec-4562-853c-5d02405e7d62';
+  await page.route('**/museum/catalog.json', route => route.fulfill({ json: {
+    data: [
+      { id: 22030, date_display: 'Test catalog date', date_start: 1600, date_end: 1699, is_public_domain: true, image_id: image, local_image: 'museum/aic-22030.jpg' },
+      { id: 65990, is_public_domain: false, image_id: image, local_image: 'museum/aic-65990.jpg' },
+    ],
+  } }));
+  await page.route('**/museum/aic-22030.jpg', route => route.fulfill({ path: 'public/media/atolye-deseni-kucuk.webp', contentType: 'image/webp' }));
+  await page.goto('./#/eser/aic-22030');
+  await expect(page.getByRole('img', { name: 'Çift mihraplı Uşak halısı' })).toBeVisible();
+  await expect(page.getByText('Test catalog date')).toBeVisible();
+  await page.getByRole('slider', { name: 'Yakınlaştır' }).press('ArrowRight');
+  await expect(page.locator('.photo-scale')).toHaveCSS('--zoom', '1.25');
+  await page.goto('./#/eser/aic-65990');
+  await expect(page.locator('#object-media img')).toHaveCount(0);
+});

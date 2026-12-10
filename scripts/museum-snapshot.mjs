@@ -13,25 +13,54 @@ assert.ok(Array.isArray(data) && data.length > 0, 'AIC returned no records');
 const target = join(output, 'museum');
 await mkdir(target, { recursive: true });
 let photos = 0;
-const snapshot = await Promise.all(records.map(async record => {
+let eligible = 0;
+const imageProblems = new Map();
+const noteProblem = (problem) => imageProblems.set(problem, (imageProblems.get(problem) ?? 0) + 1);
+async function saveRecord(record) {
   const item = data.find(value => value.id === record.museumId);
   if (!item) return null;
   assert.equal(item.main_reference_number, record.accession, record.id);
   if (item.is_public_domain !== true || !/^[a-f0-9-]{36}$/i.test(item.image_id ?? '')) return item;
+  eligible++;
   const url = `https://www.artic.edu/iiif/2/${item.image_id}/full/843,/0/default.jpg`;
   try {
-    const image = await fetch(url, { signal: AbortSignal.timeout(20000) });
-    if (!image.ok || image.headers.get('content-type')?.split(';')[0] !== 'image/jpeg') return item;
+    let image;
+    for (const size of [843, 400]) {
+      image = await fetch(url.replace('/843,/', `/${size},/`), {
+        headers: { Accept: 'image/jpeg' },
+        signal: AbortSignal.timeout(12000),
+      });
+      if (image.ok || ![429, 503].includes(image.status)) break;
+      await image.body?.cancel();
+      await new Promise(resolve => setTimeout(resolve, 750));
+    }
+    if (!image?.ok) { noteProblem(`HTTP ${image?.status ?? 'unavailable'}`); return item; }
+    if (image.headers.get('content-type')?.split(';')[0].trim() !== 'image/jpeg') {
+      noteProblem('Unexpected image content type');
+      return item;
+    }
     const bytes = new Uint8Array(await image.arrayBuffer());
-    if (bytes.length <= 4 || bytes.length >= 4_000_000 || bytes[0] !== 255 || bytes[1] !== 216) return item;
+    if (bytes.length <= 4 || bytes.length >= 4_000_000 || bytes[0] !== 255 || bytes[1] !== 216) {
+      noteProblem('Invalid JPEG response');
+      return item;
+    }
     const name = `${record.id}.jpg`;
     await writeFile(join(target, name), bytes);
     photos++;
     return { ...item, local_image: 'museum/' + name };
   } catch (error) {
-    console.warn(`Image unavailable for ${record.id}: ${error.message}`);
+    noteProblem(error.name === 'TimeoutError' ? 'Request timeout' : 'Fetch error');
     return item;
   }
-}));
+}
+const snapshot = [];
+for (let index = 0; index < records.length; index += 4) {
+  snapshot.push(...await Promise.all(records.slice(index, index + 4).map(saveRecord)));
+}
 await writeFile(join(target, 'catalog.json'), JSON.stringify({ data: snapshot.filter(Boolean) }) + '\n');
-console.log(`AIC snapshot: ${snapshot.filter(Boolean).length} records, ${photos} CC0 photographs.`);
+const message = `AIC snapshot: ${snapshot.filter(Boolean).length} records, ${photos} of ${eligible} eligible CC0 photographs downloaded.`;
+console.log(process.env.GITHUB_ACTIONS ? `::notice title=Museum snapshot::${message}` : message);
+if (imageProblems.size) {
+  const problems = [...imageProblems].map(([problem, count]) => `${problem} (${count})`).join(', ');
+  console.warn(process.env.GITHUB_ACTIONS ? `::warning title=Museum photograph availability::${problems}` : problems);
+}
