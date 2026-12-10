@@ -75,7 +75,7 @@ export function renderAtlas(query: URLSearchParams) {
   <div class="section-heading"><div><p class="kicker">YERLER VE DÖNEMLER</p><h1>Dünya Halı Atlası</h1><p>Bir bölge ya da dönem seçerek dokuma geleneklerini keşfet.</p></div><a href="#/eserler" class="button secondary">Tüm eserler <span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
   <div class="atlas-board">
     <div class="map-frame">
-      <svg viewBox="0 65 800 365" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Dünya haritası. Aynı bölgeler aşağıdaki listeden seçilebilir.">
+      <svg viewBox="0 65 800 365" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Dünya haritası. Aynı bölgeler aşağıdaki listeden seçilebilir.">
         <defs><pattern id="graticule" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#d7c2aa" stroke-width="1"/></pattern></defs>
         <rect x="0" y="65" width="800" height="365" fill="url(#graticule)"/>
         <path d="${map.outline}" fill="#dfc9aa" stroke="#b7a18a" stroke-width=".75"/>
