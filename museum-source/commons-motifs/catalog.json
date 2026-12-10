@@ -1,0 +1,674 @@
+[
+  {
+    "id": 18127654,
+    "name": "commons-18127654.jpg",
+    "title": "File:Elibelinde2.jpg",
+    "region": "anadolu",
+    "source": "https://commons.wikimedia.org/wiki/File:Elibelinde2.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/3/36/Elibelinde2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "metadata": {
+      "DateTime": {
+        "value": "2012-01-22 09:51:22",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Elibelinde2",
+        "source": "mediawiki-metadata"
+      },
+      "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+      },
+      "Categories": {
+        "value": "PD ineligible|Women in art|Location not applicable|Iconography|Diagram images that should use vector graphics|JPG images that should use vector graphics|Images with extracted images|Template Unknown (author)|Kilim motifs",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "ImageDescription": {
+        "value": "Einige Beispiele für Eibelinden",
+        "source": "commons-desc-page"
+      },
+      "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external free\" href=\"http://www.historicalbaggage.com/baggage/elibelinde%20pomegranate%20bag.htm\">http://www.historicalbaggage.com/baggage/elibelinde%20pomegranate%20bag.htm</a>",
+        "source": "commons-desc-page"
+      },
+      "Artist": {
+        "value": "Unknown author<span style=\"display: none;\">Unknown author</span>",
+        "source": "commons-desc-page"
+      },
+      "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+      },
+      "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+      }
+    },
+    "sourceText": "== {{int:filedesc}} ==\n{{Information\n|Description={{de|Einige Beispiele für Eibelinden}}\n|Source=http://www.historicalbaggage.com/baggage/elibelinde%20pomegranate%20bag.htm\n|Date=\n|Author={{unknown|author}}\n|Permission=\n|other_versions={{Image extracted|Elibelinde1.svg|Elibelinde2.svg|Elibelinde3.svg|Elibelinde4.svg}}\n}}\n{{Convert to SVG|diagram}}\n== {{int:license-header}} ==\n{{PD-ineligible}}\n\n[[Category:Iconography]]\n[[Category:Women in art]]\n[[Category:Location not applicable]]\n[[Category:Kilim motifs]]"
+  },
+  {
+    "id": 46506303,
+    "name": "commons-46506303.jpg",
+    "title": "File:Fertility Kilim Motif.jpg",
+    "region": "anadolu",
+    "source": "https://commons.wikimedia.org/wiki/File:Fertility_Kilim_Motif.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/4/46/Fertility_Kilim_Motif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC BY-SA 4.0",
+    "metadata": {
+      "DateTime": {
+        "value": "2016-01-27 09:20:14",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Fertility Kilim Motif",
+        "source": "mediawiki-metadata"
+      },
+      "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+      },
+      "Categories": {
+        "value": "Weaving patterns|Self-published work|Kilim motifs",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "ImageDescription": {
+        "value": "Fertility kilim motif (3 examples) (Turkish: Bereket). The motif combines the hands-on-hips (Elibelinde) and ram's horn motifs, for the union of the masculine and feminine principles.",
+        "source": "commons-desc-page"
+      },
+      "DateTimeOriginal": {
+        "value": "2016-01-20",
+        "source": "commons-desc-page"
+      },
+      "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+      },
+      "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:Chiswick_Chap\" title=\"User:Chiswick Chap\">Chiswick Chap</a>",
+        "source": "commons-desc-page"
+      },
+      "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "commons-desc-page"
+      },
+      "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "commons-desc-page"
+      },
+      "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "License": {
+        "value": "cc-by-sa-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+      }
+    },
+    "sourceText": "=={{int:filedesc}}==\n{{Information\n|description={{en|1=Fertility kilim motif (3 examples) (Turkish: Bereket). The motif combines the hands-on-hips (Elibelinde) and ram's horn motifs, for the union of the masculine and feminine principles.}}\n|date=2016-01-20\n|source={{own}}\n|author=[[User:Chiswick Chap|Chiswick Chap]]\n|permission=\n|other versions=\n}}\n\n=={{int:license-header}}==\n{{self|cc-by-sa-4.0}}\n\n[[Category:Weaving patterns]]\n[[Category:Kilim motifs]]"
+  },
+  {
+    "id": 56574051,
+    "name": "commons-56574051.jpg",
+    "title": "File:Korhan Halı elibelinde.jpg",
+    "region": "anadolu",
+    "source": "https://commons.wikimedia.org/wiki/File:Korhan_Hal%C4%B1_elibelinde.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Korhan_Hal%C4%B1_elibelinde.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC BY-SA 4.0",
+    "metadata": {
+      "DateTime": {
+        "value": "2017-02-24 14:59:43",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Korhan Halı elibelinde",
+        "source": "mediawiki-metadata"
+      },
+      "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+      },
+      "Categories": {
+        "value": "Minimalism|Self-published work|Turkish kilims",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "ImageDescription": {
+        "value": "Korhan Halı Kilim Koleksiyonu Eli Belinde motifi",
+        "source": "commons-desc-page"
+      },
+      "DateTimeOriginal": {
+        "value": "2016-11-27 16:05:04",
+        "source": "commons-desc-page"
+      },
+      "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+      },
+      "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Canweigl&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Canweigl (page does not exist)\">Canweigl</a>",
+        "source": "commons-desc-page"
+      },
+      "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "commons-desc-page"
+      },
+      "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "commons-desc-page"
+      },
+      "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "License": {
+        "value": "cc-by-sa-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+      }
+    },
+    "sourceText": "=={{int:filedesc}}==\n{{Information\n|description={{tr|1=Korhan Halı Kilim Koleksiyonu Eli Belinde motifi}}\n|date=2016-11-27 16:05:04\n|source={{own}}\n|author=[[User:Canweigl|Canweigl]]\n|permission=\n|other versions=\n}}\n\n=={{int:license-header}}==\n{{self|cc-by-sa-4.0}}\n\n[[Category:Turkish kilims]]\n[[Category:Minimalism]]"
+  },
+  {
+    "id": 46631044,
+    "name": "commons-46631044.jpg",
+    "title": "File:Burdock Kilim Motifs.jpg",
+    "region": "anadolu",
+    "source": "https://commons.wikimedia.org/wiki/File:Burdock_Kilim_Motifs.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/1/17/Burdock_Kilim_Motifs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC BY-SA 4.0",
+    "metadata": {
+      "DateTime": {
+        "value": "2016-01-27 11:22:45",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Burdock Kilim Motifs",
+        "source": "mediawiki-metadata"
+      },
+      "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+      },
+      "Categories": {
+        "value": "Weaving patterns|Self-published work|Kilim motifs",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "ImageDescription": {
+        "value": "Burdock Kilim Motifs (Turkish: Pitrak). The plant is used to ward off the Evil Eye, and, having many flowers, is a symbol of abundance.",
+        "source": "commons-desc-page"
+      },
+      "DateTimeOriginal": {
+        "value": "2016-01-27",
+        "source": "commons-desc-page"
+      },
+      "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+      },
+      "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:Chiswick_Chap\" title=\"User:Chiswick Chap\">Chiswick Chap</a>",
+        "source": "commons-desc-page"
+      },
+      "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "commons-desc-page"
+      },
+      "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "commons-desc-page"
+      },
+      "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "License": {
+        "value": "cc-by-sa-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+      }
+    },
+    "sourceText": "=={{int:filedesc}}==\n{{Information\n|description={{en|1=Burdock Kilim Motifs (Turkish: Pitrak). The plant is used to ward off the Evil Eye, and, having many flowers, is a symbol of abundance.}}\n|date=2016-01-27\n|source={{own}}\n|author=[[User:Chiswick Chap|Chiswick Chap]]\n|permission=\n|other versions=\n}}\n\n=={{int:license-header}}==\n{{self|cc-by-sa-4.0}}\n\n[[Category:Kilim motifs]]\n[[Category:Weaving patterns]]"
+  },
+  {
+    "id": 46506040,
+    "name": "commons-46506040.jpg",
+    "title": "File:Fetter Kilim Motif.jpg",
+    "region": "anadolu",
+    "source": "https://commons.wikimedia.org/wiki/File:Fetter_Kilim_Motif.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/2/23/Fetter_Kilim_Motif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC BY-SA 4.0",
+    "metadata": {
+      "DateTime": {
+        "value": "2016-01-20 16:08:01",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Fetter Kilim Motif",
+        "source": "mediawiki-metadata"
+      },
+      "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+      },
+      "Categories": {
+        "value": "Geometric patterns|Weaving patterns|Self-published work|Black arrows|Two-headed arrows|Kilim motifs|Horizontally and vertically symmetric symbols",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "ImageDescription": {
+        "value": "Fetter Kilim Motif, to tie family or lovers together",
+        "source": "commons-desc-page"
+      },
+      "DateTimeOriginal": {
+        "value": "2016-01-20",
+        "source": "commons-desc-page"
+      },
+      "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+      },
+      "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:Chiswick_Chap\" title=\"User:Chiswick Chap\">Chiswick Chap</a>",
+        "source": "commons-desc-page"
+      },
+      "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "commons-desc-page"
+      },
+      "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "commons-desc-page"
+      },
+      "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "License": {
+        "value": "cc-by-sa-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+      }
+    },
+    "sourceText": "=={{int:filedesc}}==\n{{Information\n|description={{en|1=Fetter Kilim Motif, to tie family or lovers together}}\n|date=2016-01-20\n|source={{own}}\n|author=[[User:Chiswick Chap|Chiswick Chap]]\n|permission=\n|other versions=\n}}\n\n=={{int:license-header}}==\n{{self|cc-by-sa-4.0}}\n\n[[Category:Weaving patterns]]\n[[Category:Kilim motifs]]\n[[Category:Geometric patterns]]\n[[Category:Two-headed arrows]]\n[[Category:Horizontally and vertically symmetric symbols]]\n[[Category:Black arrows]]"
+  },
+  {
+    "id": 46506046,
+    "name": "commons-46506046.jpg",
+    "title": "File:Eye Kilim Motif.jpg",
+    "region": "anadolu",
+    "source": "https://commons.wikimedia.org/wiki/File:Eye_Kilim_Motif.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Eye_Kilim_Motif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC BY-SA 4.0",
+    "metadata": {
+      "DateTime": {
+        "value": "2016-01-27 09:29:23",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Eye Kilim Motif",
+        "source": "mediawiki-metadata"
+      },
+      "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+      },
+      "Categories": {
+        "value": "Weaving patterns|Symbol images that should use vector graphics|Self-published work|JPG images that should use vector graphics|Kilim motifs",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "ImageDescription": {
+        "value": "Eye Kilim Motif, to ward off the evil eye",
+        "source": "commons-desc-page"
+      },
+      "DateTimeOriginal": {
+        "value": "2016-01-20",
+        "source": "commons-desc-page"
+      },
+      "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+      },
+      "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:Chiswick_Chap\" title=\"User:Chiswick Chap\">Chiswick Chap</a>",
+        "source": "commons-desc-page"
+      },
+      "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "commons-desc-page"
+      },
+      "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "commons-desc-page"
+      },
+      "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "License": {
+        "value": "cc-by-sa-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+      }
+    },
+    "sourceText": "{{Convert to SVG|symbol}}\n\n=={{int:filedesc}}==\n{{Information\n|description={{en|1=Eye Kilim Motif, to ward off the evil eye}}\n|date=2016-01-20\n|source={{own}}\n|author=[[User:Chiswick Chap|Chiswick Chap]]\n|permission=\n|other versions=\n}}\n\n=={{int:license-header}}==\n{{self|cc-by-sa-4.0}}\n\n[[Category:Kilim motifs]]\n[[Category:Weaving patterns]]"
+  },
+  {
+    "id": 46506050,
+    "name": "commons-46506050.jpg",
+    "title": "File:Bird Kilim Motif, for luck and happiness, etc.jpg",
+    "region": "anadolu",
+    "source": "https://commons.wikimedia.org/wiki/File:Bird_Kilim_Motif,_for_luck_and_happiness,_etc.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Bird_Kilim_Motif%2C_for_luck_and_happiness%2C_etc.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC BY-SA 4.0",
+    "metadata": {
+      "DateTime": {
+        "value": "2016-01-26 14:51:08",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Bird Kilim Motif, for luck and happiness, etc",
+        "source": "mediawiki-metadata"
+      },
+      "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+      },
+      "Categories": {
+        "value": "Weaving patterns|Self-published work|Kilim motifs",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "ImageDescription": {
+        "value": "Bird Kilim Motif",
+        "source": "commons-desc-page"
+      },
+      "DateTimeOriginal": {
+        "value": "2016-01-20",
+        "source": "commons-desc-page"
+      },
+      "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+      },
+      "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:Chiswick_Chap\" title=\"User:Chiswick Chap\">Chiswick Chap</a>",
+        "source": "commons-desc-page"
+      },
+      "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "commons-desc-page"
+      },
+      "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "commons-desc-page"
+      },
+      "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "License": {
+        "value": "cc-by-sa-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+      }
+    },
+    "sourceText": "=={{int:filedesc}}==\n{{Information\n|description={{en|1=Bird Kilim Motif}}\n|date=2016-01-20\n|source={{own}}\n|author=[[User:Chiswick Chap|Chiswick Chap]]\n|permission=\n|other versions=\n}}\n\n=={{int:license-header}}==\n{{self|cc-by-sa-4.0}}\n\n[[Category:Weaving patterns]]\n[[Category:Kilim motifs]]"
+  },
+  {
+    "id": 62614273,
+    "name": "commons-62614273.jpg",
+    "title": "File:Antique Caucasian Karabagh Rug Symbology Dragon.jpg",
+    "region": "kafkasya",
+    "source": "https://commons.wikimedia.org/wiki/File:Antique_Caucasian_Karabagh_Rug_Symbology_Dragon.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/6/68/Antique_Caucasian_Karabagh_Rug_Symbology_Dragon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC BY-SA 4.0",
+    "metadata": {
+      "DateTime": {
+        "value": "2017-09-21 00:39:56",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Antique Caucasian Karabagh Rug Symbology Dragon",
+        "source": "mediawiki-metadata"
+      },
+      "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+      },
+      "Categories": {
+        "value": "Karabakh carpet school|Self-published work|Dragons in textile art",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "ImageDescription": {
+        "value": "Antique Caucasian Karabagh Rug Symbology Dragon",
+        "source": "commons-desc-page"
+      },
+      "DateTimeOriginal": {
+        "value": "2017-09-20",
+        "source": "commons-desc-page"
+      },
+      "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+      },
+      "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Rug_Connoisseur&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Rug Connoisseur (page does not exist)\">Rug Connoisseur</a>",
+        "source": "commons-desc-page"
+      },
+      "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "commons-desc-page"
+      },
+      "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "commons-desc-page"
+      },
+      "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "License": {
+        "value": "cc-by-sa-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+      }
+    },
+    "sourceText": "== {{int:filedesc}} ==\n{{Information\n|description={{en|1=Antique Caucasian Karabagh Rug Symbology Dragon}}\n|date=2017-09-20\n|source={{own}}\n|author=[[User:Rug Connoisseur|Rug Connoisseur]]\n}}\n\n== {{int:license-header}} ==\n{{self|cc-by-sa-4.0}}\n\n[[Category:Karabakh carpet school]]\n[[Category:Dragons in textile art]]"
+  }
+]
