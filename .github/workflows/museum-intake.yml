@@ -2,6 +2,9 @@ name: Open museum photo intake
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/acquire-motif-references.mjs]
 
 permissions:
   contents: write
@@ -26,6 +29,8 @@ jobs:
           node /tmp/acquire-cma.mjs
           git show "${GITHUB_SHA}:scripts/acquire-commons.mjs" > /tmp/acquire-commons.mjs
           node /tmp/acquire-commons.mjs
+          git show "${GITHUB_SHA}:scripts/acquire-motif-references.mjs" > /tmp/acquire-motif-references.mjs
+          node /tmp/acquire-motif-references.mjs
           git add museum-source/
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Stage credited open-access museum and Commons photographs'

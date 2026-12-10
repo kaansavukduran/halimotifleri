@@ -1,17 +1,17 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 
-const target = 'museum-source/commons-chronology-techniques';
+const target = 'museum-source/commons-motifs';
 const api = 'https://commons.wikimedia.org/w/api.php';
 const userAgent = 'HaliMotifleri/1.0 (https://github.com/kaansavukduran/halimotifleri; educational museum catalog)';
 const searches = [
-  ['orta-asya', 'shyrdak Kyrgyz felt'],
-  ['orta-asya', 'ala kiyiz Kyrgyz felt'],
-  ['avrupa', 'incategory:"Aubusson carpets"'],
-  ['avrupa', 'intitle:Axminster'],
-  ['kuzey-afrika', 'boucherouite rug'],
-  ['guney-asya', 'contemporary Nepal carpet'],
-  ['amerika', 'hooked rug American museum'],
-  ['amerika', 'intitle:Chimayó weaving'],
+  ['anadolu', 'elibelinde kilim'],
+  ['anadolu', 'kilim motifs Turkey'],
+  ['anadolu', 'incategory:"Kilim motifs"'],
+  ['anadolu', 'Anatolian kilim ram horn'],
+  ['anadolu', 'Anatolian kilim tree of life'],
+  ['anadolu', 'Anatolian kilim eye motif'],
+  ['kafkasya', 'Caucasian carpet Karabakh dragon'],
+  ['dogu-asya', 'Chinese carpet bats lotus'],
 ];
 const files = new Map();
 await mkdir(target, { recursive: true });
