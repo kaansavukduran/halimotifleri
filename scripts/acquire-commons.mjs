@@ -1,30 +1,21 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 
-const target = 'museum-source/commons-chronology';
+const target = 'museum-source/commons-chronology-broad';
 const api = 'https://commons.wikimedia.org/w/api.php';
 const userAgent = 'HaliMotifleri/1.0 (https://github.com/kaansavukduran/halimotifleri; educational museum catalog)';
 const searches = [
-  ['anadolu', 'intitle:Holbein intitle:carpet'],
-  ['anadolu', 'intitle:Konya intitle:Seljuk carpet'],
-  ['anadolu', 'intitle:Hereke intitle:carpet'],
-  ['iran', 'intitle:Ardabil intitle:carpet'],
-  ['iran', 'intitle:Wagner intitle:garden carpet'],
-  ['iran', 'intitle:Qashqai intitle:rug'],
-  ['kafkasya', 'intitle:dragon intitle:Caucasian carpet'],
-  ['kafkasya', 'intitle:Karabagh intitle:rug'],
-  ['orta-asya', 'intitle:Tekke intitle:carpet'],
-  ['orta-asya', 'intitle:Turkmen intitle:carpet'],
-  ['guney-asya', 'intitle:dhurrie'],
-  ['guney-asya', 'intitle:Mughal intitle:carpet'],
-  ['dogu-asya', 'intitle:Tibetan intitle:tiger rug'],
-  ['dogu-asya', 'intitle:Ningxia intitle:carpet'],
-  ['kuzey-afrika', 'intitle:Kairouan intitle:rug'],
-  ['kuzey-afrika', 'intitle:Moroccan intitle:Boucherouite'],
-  ['kuzey-afrika', 'intitle:Berber intitle:carpet'],
-  ['avrupa', 'intitle:Axminster intitle:carpet'],
-  ['avrupa', 'intitle:Aubusson intitle:carpet'],
-  ['amerika', 'intitle:Navajo intitle:Eye-Dazzler'],
-  ['amerika', 'intitle:Chimayo intitle:rug'],
+  ['anadolu', 'incategory:"Hereke carpets"'],
+  ['kafkasya', 'incategory:"Rugs and carpets of Armenia"'],
+  ['orta-asya', 'incategory:"Rugs and carpets of Turkmenistan"'],
+  ['guney-asya', 'incategory:"Rugs and carpets of India"'],
+  ['guney-asya', 'dhurrie weaving'],
+  ['dogu-asya', 'incategory:"Rugs and carpets of Tibet"'],
+  ['dogu-asya', 'incategory:"Rugs and carpets of China"'],
+  ['kuzey-afrika', 'boucherouite Moroccan rug'],
+  ['avrupa', 'Axminster rug English museum'],
+  ['avrupa', 'Aubusson rug French museum'],
+  ['amerika', 'incategory:"Navajo rugs"'],
+  ['amerika', 'Zapotec rug Oaxaca'],
 ];
 const files = new Map();
 await mkdir(target, { recursive: true });
