@@ -1,16 +1,21 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 
-const target = 'museum-source/commons-africa';
+const target = 'museum-source/commons-types';
 const api = 'https://commons.wikimedia.org/w/api.php';
 const userAgent = 'HaliMotifleri/1.0 (https://github.com/kaansavukduran/halimotifleri; educational museum catalog)';
 const searches = [
-  ['kuzey-afrika', 'intitle:Mamluk carpet'],
-  ['kuzey-afrika', 'incategory:"Mamluk carpets"'],
-  ['kuzey-afrika', 'intitle:Mamluk intitle:rug'],
-  ['kuzey-afrika', 'intitle:Zemmour rug OR carpet'],
-  ['kuzey-afrika', 'intitle:Moroccan intitle:carpet'],
-  ['kuzey-afrika', 'incategory:"Rugs and carpets of Morocco"'],
-  ['kuzey-afrika', 'incategory:"Rugs and carpets of Tunisia"'],
+  ['avrupa', 'intitle:rya carpet OR rug'],
+  ['avrupa', 'intitle:ryijy'],
+  ['amerika', 'intitle:Zapotec rug OR carpet'],
+  ['amerika', 'intitle:Mexican intitle:rug'],
+  ['amerika', 'intitle:Peruvian intitle:carpet OR intitle:rug'],
+  ['kuzey-afrika', 'intitle:Rabat intitle:carpet'],
+  ['kuzey-afrika', 'intitle:Beni intitle:Ourain rug'],
+  ['kuzey-afrika', 'intitle:Kairouan carpet'],
+  ['orta-asya', 'intitle:Tekke rug OR carpet'],
+  ['orta-asya', 'intitle:Pazyryk carpet'],
+  ['kafkasya', 'intitle:Shirvan intitle:kilim'],
+  ['guney-asya', 'intitle:dhurrie rug'],
 ];
 const files = new Map();
 await mkdir(target, { recursive: true });
@@ -41,7 +46,7 @@ for (const [region, search] of searches) {
         const name = `commons-${page.pageid}.${info.mime === 'image/png' ? 'png' : 'jpg'}`;
         await writeFile(`${target}/${name}`, bytes);
         files.set(page.pageid, { id: page.pageid, name, title: page.title, region, source: info.descriptionurl, original: info.url, license, metadata: meta });
-        if (++count === 8) break;
+        if (++count === 4) break;
       } catch {
         continue;
       }
