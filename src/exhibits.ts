@@ -124,7 +124,7 @@ function renderContext(notes: typeof contextNotes) {
   return `<section class="catalog-context"><h2>Kültürel bağlam</h2><div class="context-grid">${notes.map(note => {
     const record = getRecord(note.artifact)!;
     const region = regions.find(item => item.id === record.region);
-    return `<article><p class="kicker">${region?.title ?? museumName(record)}</p><h3>${note.heading}</h3><p>${note.text}</p><p class="text-link">${sourceLink(record.source, 'Müze yorumu')}</p></article>`;
+    return `<article><p class="kicker">${region?.title ?? museumName(record)}</p><h3>${note.heading}</h3><p>${note.text}</p><p class="text-link">${sourceLink(note.source ?? record.source, note.source ? 'Yorumun kaynağı' : 'Müze yorumu')}</p></article>`;
   }).join('')}</div></section>`;
 }
 
@@ -138,7 +138,7 @@ export function renderArtifact(record: RecordView) {
     <aside class="artifact-notes">
       <h2>Eser kaydı</h2>
       <div id="object-facts">${artifactFacts(record)}</div>
-      <p class="text-link">${sourceLink(record.source, 'Müze koleksiyonunda aç')}</p>
+      <p class="text-link">${sourceLink(record.source, record.id.startsWith('commons-') ? 'Kaynak kaydını aç' : 'Müze koleksiyonunda aç')}</p>
       <a class="button secondary" href="#/karsilastir?sol=${record.id}">Karşılaştır ${arrow}</a>
       ${linked.length ? `<h3>Deseni oku</h3><div class="atlas-links">${linked.map(motif => `<a href="#/motif/${motif.id}" class="chip">${motif.title}</a>`).join('')}</div>` : ''}
       <hr>
@@ -182,7 +182,7 @@ export function bindArtifact(root: HTMLElement, id: string) {
         ${view === 'front' ? marks.map((mark, index) => `<button class="photo-mark" type="button" data-mark="${index}" aria-label="${escape(mark.label)}" aria-pressed="${index === selected}" style="left:${mark.x * 100}%;top:${mark.y * 100}%">${index + 1}</button>`).join('') : ''}
       </div></div>`}
       ${markOptions ? `<div class="atlas-links" id="mark-options">${markOptions}</div><p id="mark-info" class="part-info" aria-live="polite"></p>` : ''}
-      <p class="photo-credit">${escape(image.credit)} · ${sourceLink('https://creativecommons.org/publicdomain/zero/1.0/', image.rights)}${image.source ? ' · ' + sourceLink(image.source, 'Özgün fotoğraf') : ''}</p>`;
+      <p class="photo-credit">${escape(image.credit)} · ${sourceLink(image.licenseUrl ?? 'https://creativecommons.org/publicdomain/zero/1.0/', image.rights)}${image.source ? ' · ' + sourceLink(image.source, 'Özgün fotoğraf') : ''}${image.rights.startsWith('CC BY') ? ' · WebP’ye dönüştürüldü ve ölçeklendi' : ''}</p>`;
     bindImageErrors(media);
     media.querySelectorAll<HTMLButtonElement>('[data-object-view]').forEach(button => {
       button.addEventListener('click', () => {

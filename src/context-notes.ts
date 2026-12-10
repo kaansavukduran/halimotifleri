@@ -3,9 +3,40 @@ interface ContextNote {
   motif: string;
   heading: string;
   text: string;
+  source?: string;
 }
 
 export const contextNotes: ContextNote[] = [
+  {
+    artifact: 'commons-57854928', motif: 'madalyon', heading: 'Memlük halısında merkez düzeni',
+    text: 'Met’in açık erişim kaydı bu halıyı Memlük dönemi örneği olarak tanımlar. Küçük geometrik birimler merkez çevresinde katmanlar kurar. Eser kaydı bu madalyona belirli bir simgesel anlam atfetmez.',
+    source: 'https://commons.wikimedia.org/wiki/File:Mamluk_Carpet_MET_AR107.jpg',
+  },
+  {
+    artifact: 'commons-22938653', motif: 'madalyon', heading: 'Berlin’deki Memlük seccadesi',
+    text: 'Koleksiyon fotoğrafının kaydı eseri seccade olarak tanımlar. Bu ad kullanım bağlamını verir. Ortadaki sekiz uçlu motifin bu esere özgü simgesel anlamı kaynakta belirtilmez.',
+    source: 'https://commons.wikimedia.org/wiki/File:Mamluk_Prayer_Rug_-_Google_Art_Project.jpg',
+  },
+  {
+    artifact: 'commons-24773279', motif: 'madalyon', heading: 'Fas örneğinde fotoğrafın belgelediği ayrıntılar',
+    text: 'Fotoğrafçı dokumayı Fas halısı olarak tanımlar. Görselde merkez madalyonu ve çevre kuşakları seçilebilir. Kayıt, dokuma tarihini, atölyeyi veya motiflerin anlamını belirtmez.',
+    source: 'https://commons.wikimedia.org/wiki/File:Moroccan_carpet_(2845992204).jpg',
+  },
+  {
+    artifact: 'commons-8445078', motif: 'ejderha', heading: 'Qing tapınağı için sütun halısı',
+    text: 'Victoria and Albert Museum’a ait nesnenin fotoğraf kaydı bu ejderhalı halının tapınak sütunlarına sarılmak için kullanıldığını belirtir. Ejderhanın uzayan gövdesi, figürü yuvarlak yüzey çevresinde izlemeyi sağlar.',
+    source: 'https://commons.wikimedia.org/wiki/File:WLA_vanda_Pillar_carpet_Qing_Dynasty.jpg',
+  },
+  {
+    artifact: 'commons-43152960', motif: 'hayvan', heading: 'Çin saray halısında Kral Mu’nun atları',
+    text: 'Fotoğraf kaydı, atları Kral Mu’nun Sekiz Atı olarak tanımlar. Bu adlandırma, at figürlerinin bu eserde belirli bir anlatıya bağlandığını gösterir.',
+    source: 'https://commons.wikimedia.org/wiki/File:Hamburg_MKG_Imperial_Chinese_carpet_01.JPG',
+  },
+  {
+    artifact: 'commons-6669677', motif: 'gau', heading: 'Tibet halısında Gau adı',
+    text: 'Fotoğrafçı, koleksiyonundaki bu yün halının tekrarlanan desenini “Gau” (muska) olarak tanımlar. Yorum bu fotoğraf kaydındaki adlandırmaya dayanır.',
+    source: 'https://commons.wikimedia.org/wiki/File:Tibetan_wool_rug_with_Gau_(amulet)_design,_woven_about_1900.jpg',
+  },
   {
     artifact: 'cma-172571', motif: 'yaprak', heading: 'Uşak’ta ve Avrupa’da Lotto deseni',
     text: 'Cleveland Museum of Art, Uşak halısındaki bitkisel desenleri İslam bağlamında cenneti çağrıştıran bir bezeme olarak yorumlar. Müze ayrıca bu halıların Avrupa’da masaya serildiğini ve zenginlik göstergesi olarak resmedildiğini belirtir.',

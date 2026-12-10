@@ -116,3 +116,23 @@ test('catalog combines regions, technique and material and links to sourced moti
   await page.getByRole('link', { name: 'Moki şeritleri', exact: true }).click();
   await expect(page.getByText(/Moki’nin kökeni belirsizdir/)).toBeVisible();
 });
+
+test('East Asian and North African photographs have selectable motifs and attributable sources', async ({ page }) => {
+  await page.route('https://api.artic.edu/**', route => route.abort());
+  const cases = [
+    { region: 'dogu-asya', title: 'Qing dönemi ejderhalı sütun halısı', marker: 'Kıvrılan ejderha', heading: 'Qing tapınağı için sütun halısı', license: 'CC BY 2.5', href: 'https://creativecommons.org/licenses/by/2.5' },
+    { region: 'kuzey-afrika', title: 'Memlük madalyonlu halısı', marker: 'İç içe merkez madalyonu', heading: 'Memlük halısında merkez düzeni', license: 'CC0', href: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en' },
+  ];
+  for (const item of cases) {
+    await page.goto(`./#/eserler?bolge=${item.region}`);
+    await page.getByRole('link', { name: new RegExp(item.title) }).click();
+    const photo = page.locator('.photo-scale img');
+    await expect.poll(() => photo.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    const shape = page.getByRole('button', { name: item.marker, exact: true }).first();
+    await shape.press('Enter');
+    await expect(page.locator('#mark-info')).toContainText(item.marker);
+    await expect(page.getByRole('heading', { name: item.heading })).toBeVisible();
+    await expect(page.getByRole('link', { name: item.license, exact: true })).toHaveAttribute('href', item.href);
+    await expect(page.getByRole('link', { name: 'Yorumun kaynağı' })).toHaveAttribute('href', /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+  }
+});

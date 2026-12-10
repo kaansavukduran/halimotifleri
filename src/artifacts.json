@@ -1588,5 +1588,305 @@
         "source": "https://clevelandart.org/art/1921.564"
       }
     ]
+  },
+  {
+    "id": "commons-8445078",
+    "museumId": 8445078,
+    "museum": "Victoria and Albert Museum",
+    "title": "Qing dönemi ejderhalı sütun halısı",
+    "sourceTitle": "Pillar carpet with curling dragon",
+    "accession": "T.238-1928",
+    "region": "dogu-asya",
+    "motifs": [
+      "ejderha",
+      "bordur"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:WLA_vanda_Pillar_carpet_Qing_Dynasty.jpg",
+    "details": {
+      "date": "1885",
+      "start": 1885,
+      "end": 1885,
+      "place": "Çin, Qing Hanedanı",
+      "medium": "Pamuk çözgü üzerine düğümlü yün hav",
+      "dimensions": ""
+    },
+    "image": {
+      "url": "media/museum/commons-8445078.webp",
+      "width": 967,
+      "height": 1450,
+      "alt": "Qing dönemi ejderhalı sütun halısı koleksiyon fotoğrafı",
+      "rights": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "credit": "the wee pixie (UK_FGR) / Wikipedia Loves Art",
+      "source": "https://commons.wikimedia.org/wiki/File:WLA_vanda_Pillar_carpet_Qing_Dynasty.jpg"
+    },
+    "marks": [
+      {
+        "motif": "ejderha",
+        "x": 0.54,
+        "y": 0.273,
+        "label": "Kıvrılan ejderha",
+        "note": "Koyu renkli başı, pul desenli gövdesi ve pençesi sütun çevresinde uzanan figürü tanımaya yardım ediyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:WLA_vanda_Pillar_carpet_Qing_Dynasty.jpg"
+      },
+      {
+        "motif": "bordur",
+        "x": 0.55,
+        "y": 0.058,
+        "label": "Üst bordür",
+        "note": "Sütun halısının en üstündeki dar kuşakta köşeli motifler yan yana tekrarlanıyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:WLA_vanda_Pillar_carpet_Qing_Dynasty.jpg"
+      }
+    ]
+  },
+  {
+    "id": "commons-43152960",
+    "museumId": 43152960,
+    "museum": "Museum für Kunst und Gewerbe Hamburg",
+    "title": "Kral Mu’nun sekiz atını betimleyen Çin halısı",
+    "sourceTitle": "Imperial Chinese carpet depicting the eight horses of King Mu",
+    "accession": "Commons 43152960",
+    "region": "dogu-asya",
+    "motifs": [
+      "hayvan",
+      "bordur"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Hamburg_MKG_Imperial_Chinese_carpet_01.JPG",
+    "details": {
+      "date": "19. yüzyıl",
+      "start": 1801,
+      "end": 1900,
+      "place": "Çin, saray üretimi",
+      "medium": "",
+      "dimensions": ""
+    },
+    "image": {
+      "url": "media/museum/commons-43152960.webp",
+      "width": 960,
+      "height": 1280,
+      "alt": "Kral Mu’nun sekiz atını betimleyen Çin halısı koleksiyon fotoğrafı",
+      "rights": "Kamu malı",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Museum für Kunst und Gewerbe Hamburg; Wikimedia Commons kaydı",
+      "source": "https://commons.wikimedia.org/wiki/File:Hamburg_MKG_Imperial_Chinese_carpet_01.JPG"
+    },
+    "marks": [
+      {
+        "motif": "hayvan",
+        "x": 0.267,
+        "y": 0.633,
+        "label": "At figürü",
+        "note": "Turuncu at figürü, iç alandaki bitki ve kaya betimlemelerinin arasına yerleştirilmiş.",
+        "source": "https://commons.wikimedia.org/wiki/File:Hamburg_MKG_Imperial_Chinese_carpet_01.JPG"
+      },
+      {
+        "motif": "bordur",
+        "x": 0.69,
+        "y": 0.136,
+        "label": "Bitkisel bordür",
+        "note": "Sarı kuşakta kıvrımlı bitkisel öğeler ve küçük bezeme birimleri birbirini izliyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Hamburg_MKG_Imperial_Chinese_carpet_01.JPG"
+      }
+    ]
+  },
+  {
+    "id": "commons-6669677",
+    "museumId": 6669677,
+    "museum": "Fotoğrafçının koleksiyonu",
+    "title": "Gau desenli Tibet yün halısı",
+    "sourceTitle": "Tibetan wool rug with Gau (amulet) design",
+    "accession": "Commons 6669677",
+    "region": "dogu-asya",
+    "motifs": [
+      "gau",
+      "bordur"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Tibetan_wool_rug_with_Gau_(amulet)_design,_woven_about_1900.jpg",
+    "details": {
+      "date": "Yaklaşık 1900",
+      "start": null,
+      "end": null,
+      "place": "Tibet",
+      "medium": "Yün",
+      "dimensions": ""
+    },
+    "image": {
+      "url": "media/museum/commons-6669677.webp",
+      "width": 400,
+      "height": 385,
+      "alt": "Gau desenli Tibet yün halısı koleksiyon fotoğrafı",
+      "rights": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "Teregath / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Tibetan_wool_rug_with_Gau_(amulet)_design,_woven_about_1900.jpg"
+    },
+    "marks": [
+      {
+        "motif": "gau",
+        "x": 0.5,
+        "y": 0.6,
+        "label": "Gau olarak tanımlanan birim",
+        "note": "Basamaklı kırmızı birim, yeşil zemin üzerinde komşularıyla çapraz bir sıra kuruyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Tibetan_wool_rug_with_Gau_(amulet)_design,_woven_about_1900.jpg"
+      },
+      {
+        "motif": "bordur",
+        "x": 0.66,
+        "y": 0.91,
+        "label": "Alt kuşak",
+        "note": "İç çerçevenin dışında renkli birimler ayrı bir bantta tekrar ediyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Tibetan_wool_rug_with_Gau_(amulet)_design,_woven_about_1900.jpg"
+      }
+    ]
+  },
+  {
+    "id": "commons-57854928",
+    "museumId": 57854928,
+    "museum": "The Metropolitan Museum of Art",
+    "title": "Memlük madalyonlu halısı",
+    "sourceTitle": "Mamluk Carpet",
+    "accession": "22.100.52",
+    "region": "kuzey-afrika",
+    "motifs": [
+      "madalyon",
+      "bordur"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Mamluk_Carpet_MET_AR107.jpg",
+    "details": {
+      "date": "16. yüzyıl başı",
+      "start": null,
+      "end": null,
+      "place": "Memlük dönemi; Mısır halı geleneği",
+      "medium": "",
+      "dimensions": ""
+    },
+    "image": {
+      "url": "media/museum/commons-57854928.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Memlük madalyonlu halısı gerçek halı fotoğrafı",
+      "rights": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "credit": "The Metropolitan Museum of Art / Open Access",
+      "source": "https://commons.wikimedia.org/wiki/File:Mamluk_Carpet_MET_AR107.jpg"
+    },
+    "marks": [
+      {
+        "motif": "madalyon",
+        "x": 0.497,
+        "y": 0.376,
+        "label": "İç içe merkez madalyonu",
+        "note": "Ortadaki daire, koyu mavi çok köşeli kuşakla çevreleniyor. Daha büyük geometrik katmanlar aynı merkezi paylaşıyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Mamluk_Carpet_MET_AR107.jpg"
+      },
+      {
+        "motif": "bordur",
+        "x": 0.856,
+        "y": 0.438,
+        "label": "Kartuşlu dış kuşak",
+        "note": "Dar dış kuşakta oval kartuşlar ile daha küçük yuvarlak öğeler sırayla yer alıyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Mamluk_Carpet_MET_AR107.jpg"
+      }
+    ]
+  },
+  {
+    "id": "commons-22938653",
+    "museumId": 22938653,
+    "museum": "Museum für Islamische Kunst, Berlin",
+    "title": "Berlin koleksiyonundaki Memlük seccadesi",
+    "sourceTitle": "Mamluk Prayer Rug",
+    "accession": "Commons 22938653",
+    "region": "kuzey-afrika",
+    "motifs": [
+      "madalyon",
+      "bordur"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Mamluk_Prayer_Rug_-_Google_Art_Project.jpg",
+    "details": {
+      "date": "Yaklaşık 1500",
+      "start": null,
+      "end": null,
+      "place": "Memlük dönemi; kesin dokuma yeri bu kayıtta belirtilmiyor",
+      "medium": "",
+      "dimensions": ""
+    },
+    "image": {
+      "url": "media/museum/commons-22938653.webp",
+      "width": 1195,
+      "height": 1450,
+      "alt": "Berlin koleksiyonundaki Memlük seccadesi gerçek halı fotoğrafı",
+      "rights": "Kamu malı",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Staatliche Museen zu Berlin / Google Arts & Culture",
+      "source": "https://commons.wikimedia.org/wiki/File:Mamluk_Prayer_Rug_-_Google_Art_Project.jpg"
+    },
+    "marks": [
+      {
+        "motif": "madalyon",
+        "x": 0.495,
+        "y": 0.48,
+        "label": "Merkezdeki sekiz uçlu madalyon",
+        "note": "Soluk mavi geometrik merkez, daha geniş ve aşınmış desen halkasından ayrılıyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Mamluk_Prayer_Rug_-_Google_Art_Project.jpg"
+      },
+      {
+        "motif": "bordur",
+        "x": 0.278,
+        "y": 0.117,
+        "label": "Üst kuşakta tekrarlanan bölmeler",
+        "note": "Üst bordürde dikdörtgen bölmeler ve onların içinde küçük geometrik öğeler görülüyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Mamluk_Prayer_Rug_-_Google_Art_Project.jpg"
+      }
+    ]
+  },
+  {
+    "id": "commons-24773279",
+    "museumId": 24773279,
+    "museum": "Wikimedia Commons fotoğraf kaydı",
+    "title": "Marakeş’te fotoğraflanan Fas halısı",
+    "sourceTitle": "Moroccan carpet",
+    "accession": "Commons 24773279",
+    "region": "kuzey-afrika",
+    "motifs": [
+      "madalyon",
+      "baklava"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Moroccan_carpet_(2845992204).jpg",
+    "details": {
+      "date": "Dokuma tarihi bilinmiyor",
+      "start": null,
+      "end": null,
+      "place": "Fas; fotoğraf yeri Marakeş",
+      "medium": "",
+      "dimensions": ""
+    },
+    "image": {
+      "url": "media/museum/commons-24773279.webp",
+      "width": 1450,
+      "height": 1088,
+      "alt": "Marakeş’te fotoğraflanan Fas halısı gerçek halı fotoğrafı",
+      "rights": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "credit": "mwanasimba / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Moroccan_carpet_(2845992204).jpg"
+    },
+    "marks": [
+      {
+        "motif": "madalyon",
+        "x": 0.394,
+        "y": 0.464,
+        "label": "Merkez madalyonu",
+        "note": "Açık renkli zeminin ortasındaki çokgen çerçeve, içindeki koyu renkli yıldız biçimini çevreliyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Moroccan_carpet_(2845992204).jpg"
+      },
+      {
+        "motif": "baklava",
+        "x": 0.385,
+        "y": 0.063,
+        "label": "Üst kuşaktaki baklava",
+        "note": "Üst kuşakta ince çizgili baklava ile daha koyu, uzamış birimler dönüşümlü olarak tekrarlanıyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Moroccan_carpet_(2845992204).jpg"
+      }
+    ]
   }
 ]

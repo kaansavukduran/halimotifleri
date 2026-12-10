@@ -28,3 +28,5 @@ Sabit envanter, [Art Institute of Chicago](https://github.com/art-institute-of-c
 Depo ayarlarında **Pages → Source → GitHub Actions** etkin olduğunda, `main` dalına yapılan gönderimler testlerden geçen üretim derlemesini [GitHub Pages](https://kaansavukduran.github.io/halimotifleri/) sitesine yayımlar.
 
 Cleveland Museum of Art eserlerinin CC0 fotoğrafları `public/media/museum` altında saklanır. Kaynak görsel, lisans, tarih ve görsel üzerinde incelenerek işaretlenen motifler `src/artifacts.json` dosyasındadır. Fotoğraflar kırpılmadan WebP biçimine dönüştürülmüştür. [Cleveland Museum of Art Open Access](https://github.com/ClevelandMuseumArt/openaccess)
+
+The East Asian and North African photos from Wikimedia Commons retain their individual CC0, Public Domain Mark, CC BY, or CC BY-SA designation and attribution. The source file page and license are linked from each artifact. The locally served WebP files preserve the original framing.

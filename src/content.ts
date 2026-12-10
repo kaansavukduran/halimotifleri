@@ -2,6 +2,7 @@ import data from './artifacts.json';
 
 export const sources = {
   artic: { title: 'Art Institute of Chicago · Koleksiyon verisi', url: 'https://github.com/art-institute-of-chicago/api-data' },
+  gau: { title: 'Wikimedia Commons · Gau desenli Tibet halısı', url: 'https://commons.wikimedia.org/wiki/File:Tibetan_wool_rug_with_Gau_(amulet)_design,_woven_about_1900.jpg' },
   cma: { title: 'Cleveland Museum of Art · Açık koleksiyon ve CC0', url: 'https://github.com/ClevelandMuseumArt/openaccess' },
   rights: { title: 'Art Institute of Chicago · Açık erişim ilkesi', url: 'https://www.artic.edu/open-access' },
   met: { title: 'The Met · Islamic Carpets', url: 'https://www.metmuseum.org/essays/islamic-carpets' },
@@ -58,7 +59,8 @@ export interface Photo {
   width: number;
   height: number;
   alt: string;
-  rights: 'CC0';
+  rights: 'CC0' | 'Kamu malı' | `CC BY ${string}` | `CC BY-SA ${string}`;
+  licenseUrl?: string;
   credit: string;
   source?: string;
 }
@@ -106,6 +108,8 @@ export const motifs: Motif[] = [
   { id: 'arma', title: 'Arma', form: 'Bir hanedan, kurum veya kişiyi temsil eden işaretlerin düzeni.', note: 'Fransız Savonnerie halısında arma, sipariş sahibine ve saray bağlamına ilişkin bir ipucu verir.', source: 'cma', drawing: 'M24 34H76V63Q72 78 50 88 28 78 24 63Z M26 24 30 12 42 20 50 10 58 20 70 12 74 24Z' },
   { id: 'moki', title: 'Moki şeritleri', form: 'Diné ve Güneybatı dokumalarında kataloglanan ince paralel çizgiler.', note: 'Kökeni kesinleşmiş değildir. Müze kayıtlarında Pueblo ve İspanyol etkisi ayrı olasılıklar olarak anılır.', source: 'cma', drawing: 'M12 15V85 M22 15V85 M36 15V85 M44 15V85 M55 15V85 M69 15V85 M77 15V85 M88 15V85' },
   { id: 'serit', title: 'Şerit', form: 'Yüzey boyunca kesintisiz uzanan ve tekrarlanabilen renk kuşağı.', note: 'Genişliği ve aralığı değişen şeritler düz dokumada desenin ritmini kurabilir.', source: 'cma', drawing: 'M10 16H90 M10 25H90 M10 40H90 M10 58H90 M10 68H90 M10 83H90' },
+  { id: 'ejderha', title: 'Ejderha', form: 'Pullarla, pençelerle ve uzayan kıvrımlı gövdeyle tanınan figür.', note: 'Qing sütun halısında ejderhanın gövdesi, halının sarıldığı sütun boyunca kıvrılır.', source: 'pillars', drawing: 'M25 78Q78 80 72 54T33 50 37 22L46 17 58 25 67 20M37 22 29 13 21 22M58 75 66 85M57 58 49 66' },
+  { id: 'gau', title: 'Gau', form: 'Bazı Tibet halılarında muska kutusuna benzetilerek adlandırılan geometrik biçim.', note: 'Ad, fotoğraf kaydında bu örneğin desenini tanımlamak için kullanılır.', source: 'gau', drawing: 'M50 10 65 25H75V35L90 50 75 65V75H65L50 90 35 75H25V65L10 50 25 35V25H35Z M50 34 66 50 50 66 34 50Z' },
   { id: 'madalyon', title: 'Madalyon', form: 'Zeminin ortasında ölçü ve yön duygusu veren büyük merkez biçimi.', note: 'Erdebil halısındaki büyük madalyon, çevresindeki asılı kandil biçimleriyle birlikte bir kompozisyon oluşturur.', source: 'vam', drawing: 'M50 7 59 26 75 24 74 40 93 50 74 60 75 76 59 74 50 93 41 74 25 76 26 60 7 50 26 40 25 24 41 26Z M50 33 67 50 50 67 33 50Z' },
   { id: 'yildiz', title: 'Yıldız', form: 'Uçları bir merkez çevresinde düzenlenen köşeli tekrar birimi.', note: 'AIC koleksiyonundaki yıldız kuşaklı kilimin katalog adı, yıldızın kuşak boyunca tekrar eden bir motif olduğunu belirtir.', source: 'artic', drawing: 'M50 8 60 35 84 19 71 44 94 50 71 56 84 81 60 65 50 92 40 65 16 81 29 56 6 50 29 44 16 19 40 35Z' },
   { id: 'mihrab', title: 'Mihrap ve niş', form: 'Bir uca yönelen kemer veya basamaklı çerçeve.', note: 'Niş, seccade düzeninde yönü vurgulayabilir. Çift mihraplı örnekte iki uç birbirine bakar.', source: 'artic', drawing: 'M20 91V49L50 15 80 49V91Z M31 79V53L50 32 69 53V79' },
