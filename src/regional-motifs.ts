@@ -2,6 +2,75 @@ import type { Motif } from './content';
 
 export const regionalMotifs: Motif[] = [
   {
+    id: 'basamakli-nis', title: 'Basamaklı niş', regions: ['anadolu'], related: ['mihrab'],
+    form: 'Dik açılı adımlarla yukarı doğru daralan niş düzeni.',
+    note: 'Nişli Anadolu kiliminde kenar çizgisinin her kademesinde aynı yatay ve düşey hareketi izle. Tekrarlanan küçük bezemeler kırmızı alanın içinde kalır.',
+    source: 'anatolianKilim', drawing: 'M15 88V52H24V41H33V31H42V21H58V31H67V41H76V52H85V88 M32 88V58H41V49H59V58H68V88',
+  },
+  {
+    id: 'holbein-sekizgeni', title: 'Holbein düzeninde sekizgen', regions: ['anadolu'], related: ['sekizgen-icinde-yildiz', 'madalyon'],
+    form: 'Zeminde tekrar eden veya merkezde büyütülen sekiz kenarlı birim.',
+    note: 'Küçük desenli halıda sekizgenler sıralar kurar. Ezine fotoğrafında ise ortadaki büyük sekizgeni iki uçta daha küçük ikişer birim karşılar.',
+    source: 'ezineHolbein', drawing: 'M34 24H66L82 36V64L66 76H34L18 64V36Z M41 37H59L67 43V57L59 63H41L33 57V43Z M50 43 57 50 50 57 43 50Z',
+  },
+  {
+    id: 'hayvan-mucadelesi', title: 'Hayvan mücadelesi', regions: ['iran'], related: ['hayvan', 'bulut'],
+    form: 'Birbirine yönelen veya birbirine dolanan hayvanların oluşturduğu figür grubu.',
+    note: 'Viyana’daki örneğin kırmızı zemininde açık renkli hayvan grubunu bul. Karşı tarafa geçtiğinde yansıtılmış ikinci grubu, aralarında da bitkisel biçimleri görebilirsin.',
+    source: 'iranCombat', drawing: 'M8 54 23 45 35 48 46 42 57 45 61 55 47 61H32L23 74H15L19 62 8 60Z M92 41 77 32 65 35 54 29 43 32 39 42 53 48H68L77 61H85L81 49 92 47Z',
+  },
+  {
+    id: 'yazili-bordur', title: 'Yazılı bordür', aliases: ['Kitabeli bordür'], regions: ['iran'], related: ['cin-yazi-kusagi'],
+    form: 'Zemini kuşatan şeritlerden birinde harflerin motif olarak dokunduğu bezeme.',
+    note: 'MAK halısında iç bordürdeki dar yazı hattını, hemen dışındaki bitkisel kuşakla karşılaştır. Öğretim çizgileri yazının bordürdeki konumunu gösterir.',
+    meaning: 'Müze bu kuşakta nestalik yazıyla dokunmuş, sevgi, doğa ve hükümdarı öven bir Zahîr-i Fâryâbî şiiri tanımlar.',
+    source: 'iranCombat', drawing: 'M7 30H93V70H7Z M14 39H86V61H14Z M22 54Q29 60 34 50L37 44 M43 55H56Q64 55 63 47 M70 50Q74 57 81 50 M46 46H48 M75 45H77',
+  },
+  {
+    id: 'karabag-kivrimi', title: 'Karabağ halısında kıvrımlı şerit', aliases: ['Bulut bantlı Karabağ'], regions: ['kafkasya'], related: ['bulut'],
+    form: 'Koyu madalyonun içinde açılı dönüşler ve yuvarlak uçlar yapan açık renkli şerit.',
+    note: '1880 ve 1892 tarihleriyle kaydedilen iki halıda, madalyonları çevreleyen çizgiyi ve içlerindeki kıvrımları ayrı ayrı takip et.',
+    meaning: 'Fotoğrafların kaynağı bu grubu ejderhalı halı ve bulut bantlı Kazak adlarıyla sınıflandırır.',
+    source: 'karabaghCloud', drawing: 'M19 67Q8 65 14 54 20 45 33 49L45 66Q55 74 65 62L78 44Q85 33 92 43 M11 75Q21 79 32 70L49 52Q55 46 64 52L81 65',
+  },
+  {
+    id: 'codice-figuru', title: 'Códice tapetesinde figür', aliases: ['Codice'], regions: ['amerika'], related: ['zapotek-baklavasi'],
+    form: 'Açık bir zemin üzerinde yan yana yerleştirilmiş insan ve hayvan biçimleri.',
+    note: 'Isaac Vásquez García’nın soldaki tapetesinde figürlerin dış hatlarını izle. Sağdaki dokumada ise zemin, tekrar eden baklavalara bölünür.',
+    source: 'oaxacaCodice', drawing: 'M15 70 22 50 20 33 28 26 38 30 41 41 34 46 38 57 47 55 49 61 36 67 29 82 18 83Z M65 35 70 24 87 29 90 39 77 45 74 54 82 70 91 79 M73 55 59 65 52 57 M74 33 57 26 M76 28 64 19',
+  },
+  {
+    id: 'cicek-buketi', title: 'Çiçek buketi', regions: ['amerika'], related: ['cicek', 'rozet'],
+    form: 'Sapları ve yaprakları bir noktada toplanan çiçek grubu.',
+    note: 'Edward Sands Frost kaydındaki yün kancalı halıda küçük çiçeklerle serpiştirilmiş açık alanın ortasında büyük bir buket bulunur.',
+    source: 'frostBouquet', drawing: 'M50 86 30 41 M50 86 57 29 M50 86 75 48 M50 86 60 88 M31 40a11 11 0 1 0 .1 0Z M56 28a13 13 0 1 0 .1 0Z M75 47a10 10 0 1 0 .1 0Z M41 65 19 56 24 71 41 65Z M56 66 79 65 68 80 56 66Z',
+  },
+  {
+    id: 'cicekli-dal', title: 'Çiçekli dal', regions: ['guney-asya'], related: ['millefleurs', 'cicek'],
+    form: 'Bir sapın iki yanından çıkan yapraklar ve uçlarına oturan çiçek başları.',
+    note: 'Hindistan’dan halı parçalarında yeşil sapları koyu zeminden ayır. Bazı saplar geniş turuncu bir çiçeğe, bazıları daha küçük yan çiçeklere uzanır.',
+    source: 'mughalFragments', drawing: 'M50 88V38 M50 66 30 52 M50 63 73 48 M50 78 67 72 M50 79 34 72 M26 52 18 48 17 38 26 41 33 35 38 43 35 50Z M42 38 35 29 37 17 47 21 50 12 59 20 67 16 67 30 59 38Z M71 49 67 40 72 32 79 37 86 32 89 43 82 49Z',
+  },
+  {
+    id: 'cin-yazi-kusagi', title: 'Çin sütun halısında yazı kuşağı', regions: ['dogu-asya'], related: ['yazili-bordur', 'ejderha'],
+    form: 'Figürlü alanın üstünde, koyu renkli yazı işaretleri taşıyan açık şerit.',
+    note: 'Qing sütun halısında ejderha başının üstündeki yazı alanını bul. Şeridin üstündeki köşeli tekrar ile altındaki hayvan figürünün arasında ayrı bir katman oluşturur.',
+    source: 'qingPillar', drawing: 'M7 32H93V68H7Z M19 44H81 M19 56H81 M24 39V61 M38 41V59 M52 38V62 M64 41V59 M77 39V61',
+  },
+  {
+    id: 'madalyon-cevresi-dizisi', title: 'Madalyon çevresinde rozet dizisi', regions: ['kuzey-afrika'], related: ['rozet', 'madalyon'],
+    form: 'Büyük merkez biçiminin etrafında ayrı ayrı sıralanan küçük yuvarlak birimler.',
+    note: 'Memlük halısında koyu merkez halkasının dışına bak. Kırmızı rozetler ve daha küçük geometrik öğeler, merkez çevresinde bir dizi oluşturur.',
+    source: 'metMamluk', drawing: 'M50 33 67 50 50 67 33 50Z M50 10a6 6 0 1 0 .1 0Z M78 22a6 6 0 1 0 .1 0Z M90 48a6 6 0 1 0 .1 0Z M78 76a6 6 0 1 0 .1 0Z M50 88a6 6 0 1 0 .1 0Z M22 76a6 6 0 1 0 .1 0Z M10 48a6 6 0 1 0 .1 0Z M22 22a6 6 0 1 0 .1 0Z',
+  },
+  {
+    id: 'kraliyet-kuresi', title: 'Taçlı kraliyet küresi', regions: ['avrupa'], related: ['arma', 'bolluk-boynuzu'],
+    form: 'Üstünde taç bulunan, içi armayla bezeli küre biçimi.',
+    note: 'Savonnerie halısının ortasında mavi küreyi, üstündeki tacı ve iki yana açılan kartal kanatlarını birlikte izle.',
+    meaning: 'Cleveland kaydı küreyi Fransa kraliyet arması olarak tanımlar. Tasarım XV. Louis’nin La Muette şatosundaki yemek salonu için hazırlanmıştır.',
+    source: 'savonnerie', drawing: 'M50 45a21 21 0 1 0 .1 0Z M31 37H69L74 18 62 25 50 13 38 25 26 18Z M30 49 12 35 8 44 17 61 30 62 M70 49 88 35 92 44 83 61 70 62 M50 55V76 M43 66H57',
+  },
+  {
     id: 'bereket', title: 'Bereket', aliases: ['Bereket motifi'], regions: ['anadolu'],
     form: 'Bazı varyantlarda elibelinde ve koçboynuzunun ortak merkezde birleştiği bileşik motif.',
     note: 'Çizimde ortadaki baklavanın iki yanında dışa kıvrılan boynuzları, üst ve alt uçta içe dönen kolları izle. İki parçanın yerleşimi dokumaya göre değişebilir.',

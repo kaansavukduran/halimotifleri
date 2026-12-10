@@ -13,7 +13,7 @@ export const catalogFacets = [
     key: 'teknik', title: 'Teknik',
     groups: [
       { title: 'Düğümlü dokuma', options: [['dugumlu', 'Tüm düğümlü dokumalar'], ['simetrik', 'Simetrik düğüm'], ['asimetrik', 'Asimetrik düğüm'], ['ispanyol', 'İspanyol düğümü'], ['jufti', 'Jufti düğümü']] },
-      { title: 'Diğer dokuma yapıları', options: [['duz', 'Düz dokuma'], ['kadife', 'Kadife']] },
+      { title: 'Diğer halı yapıları', options: [['duz', 'Düz dokuma'], ['kadife', 'Kadife'], ['kece', 'Keçe'], ['kancali', 'Kancalı halı']] },
     ],
   },
   {
@@ -35,9 +35,9 @@ export function classify(record: Artifact): Record<FacetKey, string[]> {
 
   return {
     malzeme: matches(medium, [
-      ['yun', /\b(wool|pashmina)\b/], ['pashmina', /\bpashmina\b/],
-      ['ipek', /\bsilk\b/], ['deve-kili', /camel hair/], ['pamuk', /\bcotton\b/],
-      ['kenevir', /\bhemp\b/], ['keten', /\blinen\b/], ['jut', /\bjute\b/],
+      ['yun', /\b(wool|pashmina)\b|yün/], ['pashmina', /\bpashmina\b|paşmina/],
+      ['ipek', /\bsilk\b|ipek/], ['deve-kili', /camel hair|deve kılı/], ['pamuk', /\bcotton\b|pamuk/],
+      ['kenevir', /\bhemp\b|kenevir/], ['keten', /\blinen\b|keten/], ['jut', /\bjute\b|jüt/],
       ['metal-iplik', /metal(?:lic)?[- ]+(?:thread|yarn)|(?:gold|silver) fil[ée]/],
     ]),
     teknik: matches(medium, [
@@ -47,7 +47,8 @@ export function classify(record: Artifact): Record<FacetKey, string[]> {
       ['ispanyol', /spanish knot/], ['jufti', /jufti knot/],
       ['duz', /tapestry weave|flat[- ]woven|flatweave|slit tapestry/],
       ['kadife', /\bvelvet\b/],
-    ]),
+      ['kece', /\bfelt\b|keçe/],
+    ]).concat(matches(titles, [['kancali', /\bhooked rug\b|kancalı halı/]])),
     kullanim: matches(titles, [
       ['seccade', /prayer (rug|carpet)|seccade/],
       ['saray', /royal (rug|carpet)|saray halısı|kraliyet/],

@@ -48,6 +48,10 @@ export const regionalTypes: Record<string, RegionalType[]> = {
   ],
   iran: [
     {
+      artifact: 'commons-119446841', family: 'Safevî dönemi halıları', name: 'Güney İran’a atfedilen hayvan mücadeleli halı',
+      reading: 'MAK kaydı, hayvan figürlerinin yatay ve dikey eksenlere göre yansıtıldığını ve eşlik eden bordürde nestalik yazıyla şiir bulunduğunu belirtir.',
+    },
+    {
       artifact: 'cma-142301', family: 'Selçuklu dönemi halıları', name: 'İki yüzü desenli halı parçası',
       technique: 'Asimetrik düğüm (Senna)',
       reading: 'Cleveland kaydı, yüzlerden birinde stilize lale, diğerinde iki kanatlı dağkeçisi tanımlar.',
@@ -91,6 +95,10 @@ export const regionalTypes: Record<string, RegionalType[]> = {
   ],
   kafkasya: [
     {
+      artifact: 'commons-27835655', family: 'Karabağ ve çevresi', name: 'Hndzoresk · 1880 tarihli çift madalyonlu örnek',
+      reading: 'Fotoğraf kaydı bu halıyı Vishapagorg adıyla, 1892 tarihli örnekle aynı grup içinde verir. İki fotoğrafta kıvrımların dizilişini karşılaştırabilirsin.',
+    },
+    {
       artifact: 'commons-27835652', family: 'Karabağ ve çevresi', name: 'Hndzoresk · Kıvrımlı çokgen madalyonlar',
       reading: 'Fotoğraf kaydının 1892’ye tarihlediği halıda iki çokgen madalyon ve içlerinde kıvrımlı şeritler görülür.',
     },
@@ -123,6 +131,11 @@ export const regionalTypes: Record<string, RegionalType[]> = {
     },
   ],
   'orta-asya': [
+    {
+      artifact: 'commons-34946843', family: 'Kırgız keçe halıları', name: 'Şırdak · Yurt içinde kullanılan örnekler',
+      technique: 'Parçalı keçe', use: 'Yurt zemini. Fotoğraf dokumaların yan yana kullanımını belgeliyor.',
+      reading: 'Karşılıklı kıvrımlar, açık renkli çizgilerle ayrılan baklava alanlarının içinde tekrarlanır.',
+    },
     {
       artifact: 'commons-7670163', family: 'Kırgız keçe halıları', name: 'Şırdak · Renkli parçalı keçe halı',
       material: 'Keçe', technique: 'Renkli keçe parçalarının kesilip birleştirildiği şırdak geleneği',
@@ -238,6 +251,15 @@ export const regionalTypes: Record<string, RegionalType[]> = {
     },
   ],
   amerika: [
+    {
+      artifact: 'commons-58728103', family: 'ABD kancalı halıları', name: 'Frost · Çiçek buketli kancalı halı',
+      material: 'Yün', technique: 'Kancayla ilmek çekme (hooked rug)',
+      reading: 'Açık renkli oval alanda ortadaki buketi çiçekli ve yapraklı bir kuşak çerçeveler.',
+    },
+    {
+      artifact: 'commons-32955233', family: 'Oaxaca tapeteleri', name: 'Teotitlán del Valle · Códice ve Zapotek baklavası',
+      reading: 'Fotoğrafın solundaki Códice adlı figürlü dokuma ile sağındaki baklavalı dokuma Isaac Vásquez García’ya aittir.',
+    },
     {
       artifact: 'commons-58728114', family: 'ABD kancalı halıları', name: 'Frost · Kartal desenli kancalı halı',
       material: 'Yün ve pamuk', technique: 'Kancayla temel yüzeyden ilmek çekme (hooked rug)',

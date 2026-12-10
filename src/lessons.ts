@@ -1,7 +1,31 @@
-import { lessons, sources } from './content';
+import { lessons, sources, type Photo } from './content';
 import { arrow, escape, readStorage, sourceLink, writeStorage } from './dom';
+import { imageTag } from './exhibits';
 
 type Lesson = typeof lessons[number];
+
+const lessonPhotos: Partial<Record<Lesson['id'], { title: string; text: string; image: Photo }>> = {
+  lif: {
+    title: 'Ravangla’da yün eğirme',
+    text: 'Hindistan’ın Sikkim eyaletindeki Tibet halısı atölyesinde, lif demetinden çekilen yün ipliği eğirme düzeneğine doğru uzanıyor.',
+    image: {
+      url: 'media/lessons/ravangla-yun.webp', width: 815, height: 615,
+      alt: 'Ravangla’daki bir halı atölyesinde, bir elinde yün liflerini tutarak iplik eğiren dokumacı',
+      source: 'https://commons.wikimedia.org/wiki/File:Tibetan_Carpet_Factory_of_Ravangla,_Sikkim.jpg',
+      credit: 'Sukanto Debnath / Wikimedia Commons', rights: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+    },
+  },
+  dugum: {
+    title: 'Agra’da dikey tezgâhta düğüm',
+    text: 'Hindistan’ın Agra kentindeki fotoğrafta beyaz çözgüler yukarı doğru gerilmiş. Yeni düğümler dokumacının ellerinin altındaki renkli sıraya ekleniyor.',
+    image: {
+      url: 'media/lessons/agra-dugum.webp', width: 1000, height: 666,
+      alt: 'Dikey tezgâhın önünde oturarak gergin beyaz çözgülerin alt ucuna düğüm atan halı dokumacısı',
+      source: 'https://commons.wikimedia.org/wiki/File:Carpet_maker-1.jpg',
+      credit: 'David Castor / Wikimedia Commons', rights: 'Kamu malı', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+    },
+  },
+};
 
 export function renderLessons() {
   const stored = readStorage<unknown>('halimotifleri.dersler', []);
@@ -12,6 +36,7 @@ export function renderLessons() {
 
 export function renderLesson(lesson: Lesson) {
   const source = sources[lesson.source];
+  const photo = lessonPhotos[lesson.id];
   return `<a class="back-link" href="#/dersler">← Üretim Dersleri</a>
     <div class="section-heading"><div><h1>${lesson.title}</h1><p>${lesson.intro}</p></div></div>
     <div class="lesson-layout">
@@ -22,6 +47,10 @@ export function renderLesson(lesson: Lesson) {
         ${'technique' in lesson ? `<p><a class="button primary" href="#/atolye?teknik=${lesson.technique}">Tezgâhta uygula ${arrow}</a></p>` : ''}
       </section>
     </div>
+    ${photo ? `<section class="lesson-field-photo" aria-labelledby="lesson-photo-title">
+      <div><h2 id="lesson-photo-title">${photo.title}</h2><p>${photo.text}</p></div>
+      <figure>${imageTag(photo.image, false)}<figcaption class="photo-credit">${escape(photo.image.credit)} · ${sourceLink(photo.image.licenseUrl!, photo.image.rights)} · ${sourceLink(photo.image.source!, 'Özgün fotoğraf')} · WebP’ye dönüştürüldü</figcaption></figure>
+    </section>` : ''}
     <form class="lesson-question" id="lesson-question"><fieldset><legend>${lesson.question}</legend>
       ${lesson.options.map((option, index) => `<label><input type="radio" name="cevap" value="${index}" required>${option}</label>`).join('')}
       </fieldset><button class="button secondary">Kontrol et</button><p role="status" id="lesson-status"></p>

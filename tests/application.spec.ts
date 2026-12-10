@@ -1,6 +1,22 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+test('motif search keeps region and photo filters when opening an example', async ({ page }) => {
+  await page.goto('./#/motifler?bolge=iran');
+  await page.getByRole('searchbox', { name: 'Motif ara' }).fill('kitabeli bordur');
+  await page.getByRole('checkbox', { name: 'Fotoğrafta işaretli olanlar' }).check();
+  await expect(page.locator('#motif-state')).toHaveText('İran · 1 motif');
+  await page.getByRole('link', { name: /^Yazılı bordür/ }).click();
+  await expect(page.getByRole('heading', { name: 'Yazılı bordür', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: /MAK Viyana/ })).toHaveAttribute('href', /collect-98329/);
+  await page.getByRole('link', { name: '← Motif Atlası' }).click();
+  await expect(page.getByRole('searchbox', { name: 'Motif ara' })).toHaveValue('kitabeli bordur');
+  await expect(page.getByRole('checkbox', { name: 'Fotoğrafta işaretli olanlar' })).toBeChecked();
+  await page.getByRole('link', { name: /^Yazılı bordür/ }).click();
+  await page.getByRole('link', { name: /Hayvan mücadeleli İran halısı/ }).click();
+  await expect(page.locator('.photo-mark[aria-label="İç bordürde şiir kuşağı"]')).toHaveAttribute('aria-pressed', 'true');
+});
+
 test('regional motif atlas shows sourced variants and opens the new kilim at its marker', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./#/atlas?bolge=anadolu');

@@ -268,7 +268,8 @@
     "region": "anadolu",
     "motifs": [
       "mihrab",
-      "baklava"
+      "baklava",
+      "basamakli-nis"
     ],
     "source": "https://clevelandart.org/art/1961.388",
     "details": {
@@ -290,7 +291,7 @@
     },
     "marks": [
       {
-        "motif": "mihrab",
+        "motif": "basamakli-nis",
         "x": 0.5,
         "y": 0.37,
         "label": "Basamaklı niş",
@@ -525,7 +526,8 @@
     "motifs": [
       "arma",
       "cicek",
-      "bolluk-boynuzu"
+      "bolluk-boynuzu",
+      "kraliyet-kuresi"
     ],
     "source": "https://clevelandart.org/art/1950.8",
     "details": {
@@ -568,6 +570,14 @@
         "y": 0.225,
         "label": "Köşedeki bolluk boynuzu",
         "note": "Kıvrık uç, köşedeki meyve ve yaprak bezemesine açılıyor. Cleveland kaydı köşe parçalarından çıkan bu biçimleri bolluk boynuzu olarak tanımlar.",
+        "source": "https://clevelandart.org/art/1950.8"
+      },
+      {
+        "motif": "kraliyet-kuresi",
+        "x": 0.5,
+        "y": 0.445,
+        "label": "Kürenin üzerindeki taç",
+        "note": "Mavi kürenin üstündeki taç, açık renkli kartal kanatlarının arasında yer alıyor.",
         "source": "https://clevelandart.org/art/1950.8"
       }
     ]
@@ -868,7 +878,8 @@
     "region": "guney-asya",
     "motifs": [
       "cicek",
-      "baklava"
+      "baklava",
+      "cicekli-dal"
     ],
     "source": "https://clevelandart.org/art/1928.205",
     "details": {
@@ -903,6 +914,14 @@
         "y": 0.76,
         "label": "Turuncu baklavamsı çiçek",
         "note": "Geniş turuncu biçimin köşeleri yukarıya ve yanlara yöneliyor.",
+        "source": "https://clevelandart.org/art/1928.205"
+      },
+      {
+        "motif": "cicekli-dal",
+        "x": 0.69,
+        "y": 0.76,
+        "label": "Yeşil yapraklı dal",
+        "note": "Yeşil ana sap, üstteki çiçeğe uzanırken iki yanındaki yapraklar ayrı renk alanları oluşturuyor.",
         "source": "https://clevelandart.org/art/1928.205"
       }
     ]
@@ -1649,7 +1668,8 @@
     "motifs": [
       "ejderha",
       "bordur",
-      "meander"
+      "meander",
+      "cin-yazi-kusagi"
     ],
     "source": "https://commons.wikimedia.org/wiki/File:WLA_vanda_Pillar_carpet_Qing_Dynasty.jpg",
     "details": {
@@ -1685,6 +1705,14 @@
         "y": 0.058,
         "label": "Üst bordür",
         "note": "Sütun halısının en üstündeki dar kuşakta köşeli motifler yan yana tekrarlanıyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:WLA_vanda_Pillar_carpet_Qing_Dynasty.jpg"
+      },
+      {
+        "motif": "cin-yazi-kusagi",
+        "x": 0.535,
+        "y": 0.162,
+        "label": "Ejderhanın üstündeki yazı kuşağı",
+        "note": "Açık zemin üzerindeki yazı işaretlerine, üstteki köşeli şerit ile ejderha başı arasında bak.",
         "source": "https://commons.wikimedia.org/wiki/File:WLA_vanda_Pillar_carpet_Qing_Dynasty.jpg"
       }
     ]
@@ -1802,7 +1830,8 @@
     "motifs": [
       "madalyon",
       "bordur",
-      "kartus"
+      "kartus",
+      "madalyon-cevresi-dizisi"
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Mamluk_Carpet_MET_AR107.jpg",
     "details": {
@@ -1839,6 +1868,14 @@
         "y": 0.438,
         "label": "Kartuşlu dış kuşak",
         "note": "Dar dış kuşakta oval kartuşlar ile daha küçük yuvarlak öğeler sırayla yer alıyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Mamluk_Carpet_MET_AR107.jpg"
+      },
+      {
+        "motif": "madalyon-cevresi-dizisi",
+        "x": 0.324,
+        "y": 0.287,
+        "label": "Merkez çevresindeki kırmızı rozet",
+        "note": "Koyu mavi merkez halkasından dışa doğru ilerleyince kırmızı, yuvarlak küçük birimlerin sırasına ulaşılıyor.",
         "source": "https://commons.wikimedia.org/wiki/File:Mamluk_Carpet_MET_AR107.jpg"
       }
     ]
@@ -2165,7 +2202,8 @@
     "region": "anadolu",
     "motifs": [
       "madalyon",
-      "bordur"
+      "bordur",
+      "holbein-sekizgeni"
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Small_pattern_Holbein_carpet_Anatolia_16th_century.jpg",
     "details": {
@@ -2188,7 +2226,7 @@
     },
     "marks": [
       {
-        "motif": "madalyon",
+        "motif": "holbein-sekizgeni",
         "x": 0.51,
         "y": 0.49,
         "label": "Sıralanan küçük birimler",
@@ -2215,7 +2253,8 @@
     "region": "anadolu",
     "motifs": [
       "madalyon",
-      "yildiz"
+      "yildiz",
+      "holbein-sekizgeni"
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Holbein_Ezine_Carpet_MET_204477.jpg",
     "details": {
@@ -2238,7 +2277,7 @@
     },
     "marks": [
       {
-        "motif": "madalyon",
+        "motif": "holbein-sekizgeni",
         "x": 0.49,
         "y": 0.51,
         "label": "Ortadaki geniş çokgen",
@@ -2367,7 +2406,8 @@
     "region": "kafkasya",
     "motifs": [
       "madalyon",
-      "bulut"
+      "bulut",
+      "karabag-kivrimi"
     ],
     "source": "https://commons.wikimedia.org/wiki/File:Armenian_Dragon_Rug_Vishapagorg_Kazak_193x122_1892_Chondoresk_Karabagh_Kar994.jpg",
     "details": {
@@ -2398,7 +2438,7 @@
         "source": "https://commons.wikimedia.org/wiki/File:Armenian_Dragon_Rug_Vishapagorg_Kazak_193x122_1892_Chondoresk_Karabagh_Kar994.jpg"
       },
       {
-        "motif": "bulut",
+        "motif": "karabag-kivrimi",
         "x": 0.66,
         "y": 0.68,
         "label": "Kıvrımlı bezeme",
@@ -2709,6 +2749,266 @@
         "label": "Turuncu elibelinde figürü",
         "note": "Fotoğrafta figür yana dönük. Soldaki baş bölümünden sağa doğru gövdeye, oradan bele dönen kolları gösteren iki çıkıntıya bak.",
         "source": "https://commons.wikimedia.org/wiki/File:Korhan_Hal%C4%B1_elibelinde.jpg"
+      }
+    ]
+  },
+  {
+    "id": "commons-119446841",
+    "museumId": 119446841,
+    "museum": "MAK Viyana",
+    "title": "Hayvan mücadeleli İran halısı",
+    "sourceTitle": "Animal combat carpet",
+    "accession": "T 8334",
+    "region": "iran",
+    "motifs": [
+      "hayvan-mucadelesi",
+      "yazili-bordur",
+      "bordur"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Animal_combat_carpet_(Museum_f%C3%BCr_angewandte_Kunst_T_8334).jpg",
+    "details": {
+      "date": "16. yüzyıl ortası",
+      "start": null,
+      "end": null,
+      "place": "Güney İran’a atfedilir",
+      "medium": "",
+      "dimensions": "",
+      "sortYear": 1550
+    },
+    "image": {
+      "url": "media/museum/commons-119446841.webp",
+      "width": 687,
+      "height": 1440,
+      "alt": "Kırmızı zemininde hayvan ve çiçek biçimleri, koyu yeşil bordüründe kıvrımlı dallar bulunan halı",
+      "rights": "Kamu malı",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "MAK Viyana / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Animal_combat_carpet_(Museum_f%C3%BCr_angewandte_Kunst_T_8334).jpg"
+    },
+    "marks": [
+      {
+        "motif": "hayvan-mucadelesi",
+        "x": 0.288,
+        "y": 0.341,
+        "label": "Açık renkli hayvan grubu",
+        "note": "Kırmızı alanın solundaki hayvan grubunu bul, ardından sağda onun yansımasını ara.",
+        "source": "https://sammlung.mak.at/sammlung_online?id=collect-98329"
+      },
+      {
+        "motif": "yazili-bordur",
+        "x": 0.787,
+        "y": 0.38,
+        "label": "İç bordürde şiir kuşağı",
+        "note": "MAK kaydı, bitkisel dış bordürün iç tarafındaki eşlik eden kuşakta nestalik yazıyla bir şiir tanımlar.",
+        "source": "https://sammlung.mak.at/sammlung_online?id=collect-98329"
+      },
+      {
+        "motif": "bordur",
+        "x": 0.852,
+        "y": 0.37,
+        "label": "Yeşil bitkisel kuşak",
+        "note": "Dış kuşakta kıvrımlı dallar farklı ölçeklerde üst üste yerleştirilmiş.",
+        "source": "https://sammlung.mak.at/sammlung_online?id=collect-98329"
+      }
+    ]
+  },
+  {
+    "id": "commons-27835655",
+    "museumId": 27835655,
+    "museum": "Persian Carpet Guide / Wikimedia Commons",
+    "title": "1880 tarihli Karabağ ejderhalı halısı",
+    "sourceTitle": "Armenian Dragon Rug, Vishapagorg, Kar997",
+    "accession": "Kar997",
+    "region": "kafkasya",
+    "motifs": [
+      "karabag-kivrimi",
+      "madalyon"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Armenian_Dragon_Rug_Vishapagorg_Kazak_242x138_1880_Chondoresk_Karabagh_Kar997.jpg",
+    "details": {
+      "date": "1880 (fotoğraf kaydındaki eser tarihi)",
+      "start": 1880,
+      "end": 1880,
+      "place": "Hndzoresk, Karabağ (kaynak atfı)",
+      "medium": "",
+      "dimensions": "242 × 138 cm"
+    },
+    "image": {
+      "url": "media/museum/commons-27835655.webp",
+      "width": 888,
+      "height": 1440,
+      "alt": "Kırmızı zeminde iki lacivert madalyon ve içlerinde açık renkli kıvrımlar",
+      "rights": "Kamu malı",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Persian Carpet Guide / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Armenian_Dragon_Rug_Vishapagorg_Kazak_242x138_1880_Chondoresk_Karabagh_Kar997.jpg"
+    },
+    "marks": [
+      {
+        "motif": "karabag-kivrimi",
+        "x": 0.588,
+        "y": 0.397,
+        "label": "Üst madalyonda açık renkli kıvrım",
+        "note": "Koyu madalyondaki açık renkli şerit yön değiştirip yuvarlak bir uçla kapanıyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Armenian_Dragon_Rug_Vishapagorg_Kazak_242x138_1880_Chondoresk_Karabagh_Kar997.jpg"
+      },
+      {
+        "motif": "madalyon",
+        "x": 0.485,
+        "y": 0.665,
+        "label": "Alttaki madalyon",
+        "note": "Koyu çokgenin çerçevesini izle. Üstteki çokgen aynı eksende tekrarlanıyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Armenian_Dragon_Rug_Vishapagorg_Kazak_242x138_1880_Chondoresk_Karabagh_Kar997.jpg"
+      }
+    ]
+  },
+  {
+    "id": "commons-34946843",
+    "museumId": 34946843,
+    "museum": "Wikimedia Commons",
+    "title": "Kırgız yurdunda şırdaklar",
+    "sourceTitle": "Traditional felt rugs (shyrdaks) in a Kyrgyz yurt",
+    "accession": "Commons 34946843",
+    "region": "orta-asya",
+    "motifs": [
+      "sirali-kece-kivrimlari",
+      "baklava"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Kyrgyz_design_felt_rugs.jpg",
+    "details": {
+      "date": "Fotoğraf 2009; üretim tarihi bilinmiyor",
+      "start": null,
+      "end": null,
+      "place": "Kırgız yurdu (fotoğrafın bağlamı)",
+      "medium": "Keçe",
+      "dimensions": ""
+    },
+    "image": {
+      "url": "media/museum/commons-34946843.webp",
+      "width": 1440,
+      "height": 1080,
+      "alt": "Bir yurdun zeminine yan yana serilmiş, içleri kırmızı ve turkuaz kıvrımlarla dolu keçe halılar",
+      "rights": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "credit": "pbarry / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Kyrgyz_design_felt_rugs.jpg"
+    },
+    "marks": [
+      {
+        "motif": "sirali-kece-kivrimlari",
+        "x": 0.726,
+        "y": 0.586,
+        "label": "Baklava içindeki keçe kıvrımları",
+        "note": "Koyu zeminde kırmızı ve turkuaz kıvrımların birbirinin içine girdiği sınırı izle.",
+        "source": "https://commons.wikimedia.org/wiki/File:Kyrgyz_design_felt_rugs.jpg"
+      },
+      {
+        "motif": "baklava",
+        "x": 0.269,
+        "y": 0.345,
+        "label": "Keçe baklava alanı",
+        "note": "Açık kenar çizgisi, içindeki kırmızı kıvrımları köşeli bir alanda topluyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Kyrgyz_design_felt_rugs.jpg"
+      }
+    ]
+  },
+  {
+    "id": "commons-58728103",
+    "museumId": 58728103,
+    "museum": "The Metropolitan Museum of Art",
+    "title": "Edward Sands Frost’un çiçek buketli kancalı halısı",
+    "sourceTitle": "Hooked Rug",
+    "accession": "30.120.110",
+    "region": "amerika",
+    "motifs": [
+      "cicek-buketi",
+      "bordur"
+    ],
+    "source": "https://www.metmuseum.org/art/collection/search/13950",
+    "details": {
+      "date": "1850–1900",
+      "start": 1850,
+      "end": 1900,
+      "place": "ABD",
+      "medium": "Yün",
+      "dimensions": "132,1 × 69,9 cm"
+    },
+    "image": {
+      "url": "media/museum/commons-58728103.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Açık renkli oval alanının merkezinde kırmızı ve pembe bir çiçek buketi bulunan dikdörtgen halı",
+      "rights": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0",
+      "credit": "The Metropolitan Museum of Art, The Sylmaris Collection, Gift of George Coe Graves, 1930",
+      "source": "https://commons.wikimedia.org/wiki/File:Hooked_Rug_MET_AR253.jpg"
+    },
+    "marks": [
+      {
+        "motif": "cicek-buketi",
+        "x": 0.526,
+        "y": 0.502,
+        "label": "Merkezdeki çiçek buketi",
+        "note": "Birbirine yaklaşan sapların çevresinde pembe ve kırmızı çiçek başları toplanmış.",
+        "source": "https://www.metmuseum.org/art/collection/search/13950"
+      },
+      {
+        "motif": "bordur",
+        "x": 0.852,
+        "y": 0.724,
+        "label": "Oval kenar bezemesi",
+        "note": "Açık oval alan ile köşe bezemelerini birbirinden ayıran sınırı izle.",
+        "source": "https://www.metmuseum.org/art/collection/search/13950"
+      }
+    ]
+  },
+  {
+    "id": "commons-32955233",
+    "museumId": 32955233,
+    "museum": "Friends of Oaxacan Folk Art",
+    "title": "Isaac Vásquez García’nın Códice ve Zapotek baklavalı tapeteleri",
+    "sourceTitle": "Codice and Zapotec Diamond tapetes by Isaac Vásquez García, Teotitlan del Valle",
+    "accession": "Commons 32955233",
+    "region": "amerika",
+    "motifs": [
+      "codice-figuru",
+      "zapotek-baklavasi"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Codice_and_Zapotec_Diamond_tapetes_by_Isaac_V%C3%A1squez_Garc%C3%ADa,_Teotitlan_del_Valle.jpg",
+    "details": {
+      "date": "Fotoğraf 2014; üretim tarihleri belirtilmemiş",
+      "start": null,
+      "end": null,
+      "place": "Teotitlán del Valle, Oaxaca, Meksika",
+      "medium": "",
+      "dimensions": ""
+    },
+    "image": {
+      "url": "media/museum/commons-32955233.webp",
+      "width": 1440,
+      "height": 992,
+      "alt": "Solda insan ve hayvan figürlü, sağda kırmızı ve sarı baklavalı iki tapete",
+      "rights": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "Friends of Oaxacan Folk Art / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Codice_and_Zapotec_Diamond_tapetes_by_Isaac_V%C3%A1squez_Garc%C3%ADa,_Teotitlan_del_Valle.jpg"
+    },
+    "marks": [
+      {
+        "motif": "codice-figuru",
+        "x": 0.285,
+        "y": 0.561,
+        "label": "Soldaki Códice figürleri",
+        "note": "Açık zemin üzerinde soldaki benekli hayvan ile sağındaki insan biçiminin birbirine dönük duruşunu izle.",
+        "source": "https://commons.wikimedia.org/wiki/File:Codice_and_Zapotec_Diamond_tapetes_by_Isaac_V%C3%A1squez_Garc%C3%ADa,_Teotitlan_del_Valle.jpg"
+      },
+      {
+        "motif": "zapotek-baklavasi",
+        "x": 0.781,
+        "y": 0.518,
+        "label": "Sağdaki Zapotek baklavası",
+        "note": "Çapraz ağın sarı ve kırmızı alanları farklı yönlere bakan kıvrımlarla doldurulmuş.",
+        "source": "https://commons.wikimedia.org/wiki/File:Codice_and_Zapotec_Diamond_tapetes_by_Isaac_V%C3%A1squez_Garc%C3%ADa,_Teotitlan_del_Valle.jpg"
       }
     ]
   }

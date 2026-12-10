@@ -41,6 +41,15 @@ try {
   await page.getByRole('link', { name: /Elibelinde motifli kilim/ }).click();
   await page.waitForFunction(() => document.querySelector('.photo-scale img')?.naturalWidth > 0);
   assert.equal(await page.locator('.photo-mark[aria-label="Turuncu elibelinde figürü"]').getAttribute('aria-pressed'), 'true');
+  await page.goto(new URL('#/motifler?bolge=iran&ara=kitabeli+bordur&isaretli=1', url).href);
+  await page.getByRole('link', { name: /^Yazılı bordür/ }).click();
+  await page.getByRole('link', { name: /Hayvan mücadeleli İran halısı/ }).click();
+  await page.locator('.photo-scale img').evaluate(img => img.decode());
+  assert.equal(await page.locator('.photo-mark[aria-label="İç bordürde şiir kuşağı"]').getAttribute('aria-pressed'), 'true');
+  await page.goto(new URL('#/ders/lif', url).href);
+  const workshopPhoto = page.getByRole('img', { name: /yün liflerini tutarak/ });
+  await workshopPhoto.scrollIntoViewIfNeeded();
+  await workshopPhoto.evaluate(img => img.decode());
   console.log('Published atlas, artifact, and workshop flows passed.');
 } finally {
   await browser.close();

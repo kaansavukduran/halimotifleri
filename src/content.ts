@@ -2,6 +2,14 @@ import { regionalMotifs } from './regional-motifs';
 import data from './artifacts.json';
 
 export const sources = {
+  iranCombat: { title: 'MAK Viyana · Hayvan mücadeleli halı, T 8334', url: 'https://sammlung.mak.at/sammlung_online?id=collect-98329' },
+  karabaghCloud: { title: 'Karabağ · 1880 tarihli Vishapagorg halısının fotoğraf kaydı', url: 'https://commons.wikimedia.org/wiki/File:Armenian_Dragon_Rug_Vishapagorg_Kazak_242x138_1880_Chondoresk_Karabagh_Kar997.jpg' },
+  oaxacaCodice: { title: 'Friends of Oaxacan Folk Art · Isaac Vásquez García’nın tapeteleri', url: 'https://commons.wikimedia.org/wiki/File:Codice_and_Zapotec_Diamond_tapetes_by_Isaac_V%C3%A1squez_Garc%C3%ADa,_Teotitlan_del_Valle.jpg' },
+  frostBouquet: { title: 'The Met · Edward Sands Frost, Hooked Rug, 30.120.110', url: 'https://www.metmuseum.org/art/collection/search/13950' },
+  ezineHolbein: { title: 'The Met · Holbein Ezine halısının arşiv fotoğrafı', url: 'https://commons.wikimedia.org/wiki/File:Holbein_Ezine_Carpet_MET_204477.jpg' },
+  anatolianKilim: { title: 'Cleveland Museum of Art · Anadolu nişli kilimi', url: 'https://clevelandart.org/art/1961.388' },
+  mughalFragments: { title: 'Cleveland Museum of Art · Hindistan’dan halı parçaları, 1928.205', url: 'https://clevelandart.org/art/1928.205' },
+  metMamluk: { title: 'The Met · Memlük halısının açık erişimli fotoğrafı', url: 'https://commons.wikimedia.org/wiki/File:Mamluk_Carpet_MET_AR107.jpg' },
   kilimMotifs: { title: 'Kilim Motifs · Anadolu kilim motifleri ve kaynakçası', url: 'https://en.wikipedia.org/wiki/Kilim_motifs' },
   hullKilim: { title: 'Alastair Hull ve José Luczyc-Wyhowska · Kilim: The Complete Guide', url: 'https://openlibrary.org/isbn/9780811803595' },
   shyrdak: { title: 'UNESCO · Kırgız ala-kiyiz ve şırdak geleneği', url: 'https://ich.unesco.org/en/USL/ala-kiyiz-and-shyrdak-art-of-kyrgyz-traditional-felt-carpets-00693' },

@@ -5,7 +5,7 @@ import './style.css';
 import { bindAtlas, renderAtlas } from './atlas';
 import { lessons, motifs, sources } from './content';
 import { arrow, asset, sourceLink } from './dom';
-import { bindArtifact, bindCompare, bindGallery, bindMotif, galleryCard, hero, motifIcon, renderArtifact, renderCompare, renderGallery, renderMotif, renderMotifs } from './exhibits';
+import { bindArtifact, bindCompare, bindGallery, bindMotif, bindMotifList, galleryCard, hero, motifIcon, renderArtifact, renderCompare, renderGallery, renderMotif, renderMotifs } from './exhibits';
 import { bindLesson, renderLesson, renderLessons } from './lessons';
 import { featuredRecords, getRecord, hasChicagoDetails, loadCatalog } from './museum';
 
@@ -121,10 +121,11 @@ function render() {
       break;
     case 'motifler':
       root.innerHTML = renderMotifs(query);
+      bindMotifList(root, query);
       break;
     case 'motif': {
       const motif = motifs.find(value => value.id === id);
-      root.innerHTML = motif ? renderMotif(motif, query.get('bolge')) : notFound();
+      root.innerHTML = motif ? renderMotif(motif, query) : notFound();
       if (motif) bindMotif(root, id);
       break;
     }

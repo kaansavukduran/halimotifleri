@@ -6,6 +6,10 @@ import { motifs, periods, regions, sources, type Motif, type Photo } from './con
 import { arrow, asset, escape, sourceLink } from './dom';
 import { catalog, getRecord, hasChicagoDetails, loadCatalog, museumName, museumPhoto, type RecordView } from './museum';
 
+function normalizeSearch(text: string) {
+  return text.toLocaleLowerCase('tr').normalize('NFD').replace(/\p{Diacritic}/gu, '').replaceAll('ı', 'i');
+}
+
 export function motifIcon(motif: Motif) {
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${motif.drawing}" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>`;
 }
@@ -52,12 +56,11 @@ export function bindGallery(root: HTMLElement) {
   const results = root.querySelector<HTMLElement>('#gallery-results')!;
   const status = root.querySelector<HTMLElement>('#catalog-state')!;
   let sourceStatus = '';
-  const normalize = (text: string) => text.toLocaleLowerCase('tr').normalize('NFD').replace(/\p{Diacritic}/gu, '').replaceAll('ı', 'i');
 
   function update(syncURL = false) {
     const filters = new URLSearchParams();
     new FormData(form).forEach((value, key) => { if (typeof value === 'string' && value.trim()) filters.set(key, value.trim()); });
-    const search = normalize(filters.get('ara') ?? '');
+    const search = normalizeSearch(filters.get('ara') ?? '');
     const region = filters.get('bolge');
     const period = periods.find(item => item.id === filters.get('donem'));
     const list = catalog().sort(region ? compareByDate : (a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image))).filter(record => {
@@ -74,7 +77,7 @@ export function bindGallery(root: HTMLElement) {
       })) return false;
       if (!search) return true;
       const terms = motifs.filter(item => record.motifs.includes(item.id)).map(item => item.title).join(' ');
-      const tokens = normalize([record.title, record.sourceTitle, record.accession, terms].join(' ')).split(/[^a-z0-9.]+/);
+      const tokens = normalizeSearch([record.title, record.sourceTitle, record.accession, terms].join(' ')).split(/[^a-z0-9.]+/);
       return search.split(/\s+/).every(word => tokens.some(token => token.startsWith(word)));
     });
     status.textContent = `${list.length} eser${sourceStatus}`;
@@ -282,14 +285,56 @@ function motifRegions(motif: Motif) {
 
 export function renderMotifs(query: URLSearchParams) {
   const selected = regions.find(region => region.id === query.get('bolge'));
-  const visible = selected ? motifs.filter(motif => motifRegions(motif).some(region => region.id === selected.id)) : motifs;
   return `<div class="section-heading"><div><p class="kicker">BİÇİMLER VE ANLAMLAR</p><h1>Motif Atlası</h1><p>Bir bölge seç ve dokumalardaki biçimleri, yorumları ve gerçek eser örneklerini incele.</p></div></div>
   <nav class="atlas-links motif-regions" aria-label="Motif bölgeleri">
-    <a class="chip" href="#/motifler" ${selected ? '' : 'aria-current="true"'}>Tüm bölgeler</a>
-    ${regions.map(region => `<a class="chip" href="#/motifler?bolge=${region.id}" ${selected?.id === region.id ? 'aria-current="true"' : ''}>${region.title}</a>`).join('')}
+    <a class="chip" data-motif-region="" href="#/motifler" ${selected ? '' : 'aria-current="true"'}>Tüm bölgeler</a>
+    ${regions.map(region => `<a class="chip" data-motif-region="${region.id}" href="#/motifler?bolge=${region.id}" ${selected?.id === region.id ? 'aria-current="true"' : ''}>${region.title}</a>`).join('')}
   </nav>
-  <p class="muted">${selected ? escape(selected.title) + ' · ' : ''}${visible.length} motif</p>
-  <div class="motif-grid">${visible.map(motif => `<a class="motif-card" href="#/motif/${motif.id}${selected ? '?bolge=' + selected.id : ''}"><div class="motif-sample">${motifIcon(motif)}</div><div><h2>${motif.title} ${arrow}</h2><p>${motif.form}</p></div></a>`).join('')}</div>`;
+  <form class="motif-filters" id="motif-filters">
+    <label for="motif-search">Motif ara<input id="motif-search" type="search" name="ara" value="${escape(query.get('ara') ?? '')}"></label>
+    <label for="motif-marked"><input id="motif-marked" type="checkbox" name="isaretli" value="1" ${query.get('isaretli') === '1' ? 'checked' : ''}> Fotoğrafta işaretli olanlar</label>
+  </form>
+  <p id="motif-state" class="muted" role="status"></p><div id="motif-results" class="motif-grid"></div>`;
+}
+
+function motifQuery(region?: string | null, term?: string, marked?: boolean) {
+  const query = new URLSearchParams();
+  if (region) query.set('bolge', region);
+  if (term) query.set('ara', term);
+  if (marked) query.set('isaretli', '1');
+  return query.size ? '?' + query.toString() : '';
+}
+
+export function bindMotifList(root: HTMLElement, query: URLSearchParams) {
+  const selected = regions.find(region => region.id === query.get('bolge'));
+  const form = root.querySelector<HTMLFormElement>('#motif-filters')!;
+  const input = root.querySelector<HTMLInputElement>('#motif-search')!;
+  const marked = root.querySelector<HTMLInputElement>('#motif-marked')!;
+  const status = root.querySelector<HTMLElement>('#motif-state')!;
+  const results = root.querySelector<HTMLElement>('#motif-results')!;
+  const regionLinks = root.querySelectorAll<HTMLAnchorElement>('[data-motif-region]');
+
+  function update(syncURL = false) {
+    const term = input.value.trim();
+    const words = normalizeSearch(term).split(/\s+/).filter(Boolean);
+    const positioned = new Set(catalog().filter(record => !selected || record.region === selected.id).flatMap(record => record.marks?.map(mark => mark.motif) ?? []));
+    const visible = motifs.filter(motif => {
+      if (selected && !motifRegions(motif).includes(selected)) return false;
+      if (marked.checked && !positioned.has(motif.id)) return false;
+      const terms = normalizeSearch([motif.title, motif.form, ...(motif.aliases ?? [])].join(' '));
+      return words.every(word => terms.includes(word));
+    });
+    const suffix = motifQuery(selected?.id, term, marked.checked);
+    const summary = `${selected ? selected.title + ' · ' : ''}${visible.length} motif`;
+    status.textContent = visible.length ? summary : summary + ' · Aramayı veya filtreleri değiştirerek tekrar dene.';
+    results.innerHTML = visible.map(motif => `<a class="motif-card" href="#/motif/${motif.id}${escape(suffix)}"><div class="motif-sample">${motifIcon(motif)}</div><div><h2>${motif.title} ${arrow}</h2><p>${motif.form}</p></div></a>`).join('');
+    for (const link of regionLinks) link.href = '#/motifler' + motifQuery(link.dataset.motifRegion, term, marked.checked);
+    if (syncURL) history.replaceState(null, '', '#/motifler' + suffix);
+  }
+
+  form.addEventListener('submit', event => { event.preventDefault(); update(true); });
+  form.addEventListener('input', () => update(true));
+  update();
 }
 
 function motifExamples(id: string) {
@@ -297,14 +342,15 @@ function motifExamples(id: string) {
     .sort(compareByDate);
 }
 
-export function renderMotif(motif: Motif, origin?: string | null) {
+export function renderMotif(motif: Motif, query: URLSearchParams) {
   const records = motifExamples(motif.id);
   const source = sources[motif.source];
   const locations = motifRegions(motif);
-  const validOrigin = locations.find(region => region.id === origin);
+  const validOrigin = locations.find(region => region.id === query.get('bolge'));
+  const backQuery = motifQuery(validOrigin?.id, query.get('ara')?.trim(), query.get('isaretli') === '1');
   const drawing = motif.referenceDrawing;
   const related = motifs.filter(item => motif.related?.includes(item.id));
-  return `<a class="back-link" href="#/motifler${validOrigin ? '?bolge=' + validOrigin.id : ''}">← Motif Atlası</a>
+  return `<a class="back-link" href="#/motifler${escape(backQuery)}">← Motif Atlası</a>
     <div class="section-heading"><div><h1>${motif.title}</h1><p>${motif.form}</p>${motif.aliases?.length ? `<p class="muted">Diğer adları: ${motif.aliases.join(', ')}</p>` : ''}</div></div>
     ${locations.length ? `<nav class="atlas-links" aria-label="Motifin bölgeleri">${locations.map(region => `<a class="chip" href="#/motifler?bolge=${region.id}">${region.title}</a>`).join('')}</nav>` : ''}
     <section class="motif-feature"><div class="motif-sample">${motifIcon(motif)}<span>Öğretim çizimi</span></div><div><h2>Dokumada nasıl okunur?</h2><p>${motif.note}</p>

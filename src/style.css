@@ -133,6 +133,11 @@ input[type="range"] { width: 100%; accent-color: var(--rust); }
 .history-detail { display: flex; justify-content: space-between; align-items: start; gap: 20px; padding: 19px; background: var(--canvas); border: 1px solid var(--line); margin-top: 12px; }
 .history-detail p:last-child { margin-bottom: 0; }
 .motif-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.motif-filters { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem 1.2rem; margin-bottom: 14px; }
+.motif-filters label { display: flex; align-items: center; gap: 7px; font-size: .88rem; font-weight: 680; }
+.motif-filters label:first-child { display: grid; width: min(22rem, 100%); }
+.motif-filters label:last-child { min-height: 44px; }
+.motif-filters input[type="checkbox"] { width: 1.05rem; height: 1.05rem; accent-color: var(--rust); }
 .motif-card { display: grid; grid-template-columns: 105px 1fr; min-height: 118px; gap: 12px; align-items: center; background: var(--canvas); border: 1px solid var(--line); padding: 10px; text-decoration: none; }
 .motif-card:hover { background: #f1e4d6; }
 .motif-card h2 { font-size: 1.3rem; margin-bottom: 5px; }
@@ -201,6 +206,10 @@ input[type="range"] { width: 100%; accent-color: var(--rust); }
 .lesson-copy h2 { margin-bottom: 10px; }
 .lesson-control { display: flex; align-items: center; gap: 12px; padding: 14px; border-top: 1px solid var(--line); background: var(--canvas); }
 .lesson-control label { min-width: max-content; }
+.lesson-field-photo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: start; gap: 20px; margin-top: 24px; }
+.lesson-field-photo h2 { margin-bottom: 10px; }
+.lesson-field-photo figure { margin: 0; background: var(--canvas); border: 1px solid var(--line); }
+.lesson-field-photo img { display: block; width: 100%; height: auto; }
 .lesson-question { margin-top: 24px; padding: 15px; border: 1px solid var(--line); background: var(--canvas); }
 .lesson-question label { display: flex; gap: 8px; align-items: center; min-height: 29px; }
 .lesson-question input { accent-color: var(--rust); }
@@ -261,7 +270,7 @@ dialog h2 { margin-bottom: 10px; font-size: 1.75rem; }
   .hero-visual { min-height: 275px; height: min(66vw, 430px); }
   .hero-visual img { object-position: 64% 42%; }
   .home-content, .page { padding-top: 34px; }
-  .explore-grid, .lesson-layout, .workshop-layout, .artifact-detail, .atlas-board { grid-template-columns: 1fr; }
+  .explore-grid, .lesson-layout, .workshop-layout, .artifact-detail, .atlas-board, .lesson-field-photo { grid-template-columns: 1fr; }
   .explore-card { min-height: 86px; }
   .artifact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
   .artifact-preview { min-height: 100px; }
