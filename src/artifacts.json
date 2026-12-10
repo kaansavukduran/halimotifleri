@@ -788,7 +788,7 @@
     "accession": "2006.201",
     "region": "orta-asya",
     "motifs": [
-      "baklava"
+      "gol"
     ],
     "source": "https://clevelandart.org/art/2006.201",
     "details": {
@@ -810,11 +810,11 @@
     },
     "marks": [
       {
-        "motif": "baklava",
+        "motif": "gol",
         "x": 0.51,
         "y": 0.5,
-        "label": "Tekrarlanan köşeli birimler",
-        "note": "Küçük, çok renkli köşeli birimler kırmızı zemin boyunca düzenli aralıklarla tekrarlanıyor.",
+        "label": "Dilimli göl birimleri",
+        "note": "Müzenin göl olarak tanımladığı tekrar birimleri kırmızı zemin boyunca düzenli aralıklarla sıralanıyor.",
         "source": "https://clevelandart.org/art/2006.201"
       }
     ]
@@ -1886,6 +1886,206 @@
         "label": "Üst kuşaktaki baklava",
         "note": "Üst kuşakta ince çizgili baklava ile daha koyu, uzamış birimler dönüşümlü olarak tekrarlanıyor.",
         "source": "https://commons.wikimedia.org/wiki/File:Moroccan_carpet_(2845992204).jpg"
+      }
+    ]
+  },
+  {
+    "id": "commons-187844428",
+    "museumId": 187844428,
+    "museum": "Lappeenranta Museums",
+    "title": "Fin ryijy kızak örtüsü",
+    "sourceTitle": "Ryijy; Schlittenteppich",
+    "accession": "DB72BDCA-F067-44E0-A068-AE3D54A19387",
+    "region": "avrupa",
+    "motifs": [
+      "yaprak",
+      "serit"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Ryijy_DB72BDCA-F067-44E0-A068-AE3D54A19387.jpg",
+    "details": {
+      "date": "Yaklaşık 1900",
+      "start": 1890,
+      "end": 1910,
+      "place": "Finlandiya; Anna-Maria Ingholm",
+      "medium": "Havlı dokuma; bir kısım hav ipliği kesilmemiş",
+      "dimensions": ""
+    },
+    "image": {
+      "url": "media/museum/commons-187844428.webp",
+      "width": 790,
+      "height": 1200,
+      "alt": "Fin ryijy kızak örtüsü gerçek dokuma fotoğrafı",
+      "rights": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "credit": "Lappeenranta Museums / Finna",
+      "source": "https://commons.wikimedia.org/wiki/File:Ryijy_DB72BDCA-F067-44E0-A068-AE3D54A19387.jpg"
+    },
+    "marks": [
+      {
+        "motif": "yaprak",
+        "x": 0.27,
+        "y": 0.23,
+        "label": "Stilize bitkisel bezeme",
+        "note": "Örtünün bir ucunda kırmızı, yeşil ve krem lifler bitkisel bir düzen oluşturuyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Ryijy_DB72BDCA-F067-44E0-A068-AE3D54A19387.jpg"
+      },
+      {
+        "motif": "serit",
+        "x": 0.51,
+        "y": 0.81,
+        "label": "Enine kırmızı kuşak",
+        "note": "Alt kenarı ayıran kırmızı çizginin çevresinde dokumanın uzun havı seçilebiliyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Ryijy_DB72BDCA-F067-44E0-A068-AE3D54A19387.jpg"
+      }
+    ]
+  },
+  {
+    "id": "commons-175486414",
+    "museumId": 175486414,
+    "museum": "Friends of Oaxacan Folk Art fotoğraf kaydı",
+    "title": "Oaxaca’dan Zapotek baklavalı tapete",
+    "sourceTitle": "Zapotec diamond pattern rug by Bulmaro Pérez Mendoza",
+    "accession": "Commons 175486414",
+    "region": "amerika",
+    "motifs": [
+      "baklava",
+      "serit"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Zapotec_banner.jpg",
+    "details": {
+      "date": "Dokuma tarihi fotoğraf kaydında belirtilmemiş",
+      "start": null,
+      "end": null,
+      "place": "Oaxaca, Meksika; dokumacı Bulmaro Pérez Mendoza",
+      "medium": "",
+      "dimensions": ""
+    },
+    "image": {
+      "url": "media/museum/commons-175486414.webp",
+      "width": 819,
+      "height": 117,
+      "alt": "Oaxaca’dan Zapotek baklavalı tapete gerçek dokuma fotoğrafı",
+      "rights": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "Friends of Oaxacan Folk Art / Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Zapotec_banner.jpg"
+    },
+    "marks": [
+      {
+        "motif": "baklava",
+        "x": 0.5,
+        "y": 0.5,
+        "label": "Ortadaki Zapotek baklavası",
+        "note": "Fotoğraf kaydında Zapotek baklavası olarak tanımlanan biçim, yanlardaki baklavalarla birlikte kırmızı, sarı ve koyu ipliklerden oluşan bir tekrar kuruyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Zapotec_banner.jpg"
+      },
+      {
+        "motif": "serit",
+        "x": 0.34,
+        "y": 0.52,
+        "label": "Dar çizgili kuşak",
+        "note": "Düşey kuşaklar büyük baklava alanlarını birbirinden ayırıyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Zapotec_banner.jpg"
+      }
+    ]
+  },
+  {
+    "id": "commons-8747839",
+    "museumId": 8747839,
+    "museum": "Brooklyn Museum",
+    "title": "Rabat düğümlü halısı",
+    "sourceTitle": "Rabat Carpet",
+    "accession": "88.195",
+    "region": "kuzey-afrika",
+    "motifs": [
+      "mihrab",
+      "baklava"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:WLA_brooklynmuseum_Rabat_Carpet_ca_19th_century_2.jpg",
+    "details": {
+      "date": "Yaklaşık 19. yüzyıl",
+      "start": 1801,
+      "end": 1900,
+      "place": "Rabat, Fas",
+      "medium": "Yün temel üzerine yün hav; simetrik düğüm",
+      "dimensions": ""
+    },
+    "image": {
+      "url": "media/museum/commons-8747839.webp",
+      "width": 592,
+      "height": 800,
+      "alt": "Rabat düğümlü halısı gerçek dokuma fotoğrafı",
+      "rights": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "credit": "Trish Mayo / Wikipedia Loves Art",
+      "source": "https://commons.wikimedia.org/wiki/File:WLA_brooklynmuseum_Rabat_Carpet_ca_19th_century_2.jpg"
+    },
+    "marks": [
+      {
+        "motif": "mihrab",
+        "x": 0.465,
+        "y": 0.27,
+        "label": "Basamaklı niş biçimi",
+        "note": "Kırmızı alanın üst çizgisi basamaklarla daralıyor. Fotoğraf kaydı bu biçimin kullanım amacı hakkında bilgi vermiyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:WLA_brooklynmuseum_Rabat_Carpet_ca_19th_century_2.jpg"
+      },
+      {
+        "motif": "baklava",
+        "x": 0.472,
+        "y": 0.649,
+        "label": "Mavi baklava",
+        "note": "Kırmızı zeminin içindeki büyük mavi baklava, daha küçük köşeli biçimlerden ayrılıyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:WLA_brooklynmuseum_Rabat_Carpet_ca_19th_century_2.jpg"
+      }
+    ]
+  },
+  {
+    "id": "commons-3195948",
+    "museumId": 3195948,
+    "museum": "State Hermitage Museum",
+    "title": "Altaylar’da bulunan Pazyryk halısı",
+    "sourceTitle": "Pazyryk carpet",
+    "accession": "Commons 3195948",
+    "region": "orta-asya",
+    "motifs": [
+      "hayvan",
+      "bordur"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Pazyryk_carpet.jpg",
+    "details": {
+      "date": "MÖ 4. yüzyıl (fotoğraf kaydı)",
+      "start": -400,
+      "end": -301,
+      "place": "Altaylar, Pazyryk kurganı (buluntu yeri)",
+      "medium": "Düğümlü hav",
+      "dimensions": ""
+    },
+    "image": {
+      "url": "media/museum/commons-3195948.webp",
+      "width": 600,
+      "height": 564,
+      "alt": "Altaylar’da bulunan Pazyryk halısı gerçek dokuma fotoğrafı",
+      "rights": "Kamu malı",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Wikimedia Commons / Pazyryk-Gesellschaft kaydı",
+      "source": "https://commons.wikimedia.org/wiki/File:Pazyryk_carpet.jpg"
+    },
+    "marks": [
+      {
+        "motif": "hayvan",
+        "x": 0.49,
+        "y": 0.255,
+        "label": "İç kuşakta hayvan dizisi",
+        "note": "Zemini çevreleyen iç kuşakta boynuzlu hayvan figürleri aynı yönde sıralanıyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Pazyryk_carpet.jpg"
+      },
+      {
+        "motif": "bordur",
+        "x": 0.59,
+        "y": 0.1,
+        "label": "Dış figür kuşağı",
+        "note": "Dış kuşakta at ve insan figürleri, içteki hayvan dizisinden ayrı bir sırada ilerliyor.",
+        "source": "https://commons.wikimedia.org/wiki/File:Pazyryk_carpet.jpg"
       }
     ]
   }

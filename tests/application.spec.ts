@@ -136,3 +136,28 @@ test('East Asian and North African photographs have selectable motifs and attrib
     await expect(page.getByRole('link', { name: 'Yorumun kaynağı' })).toHaveAttribute('href', /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
   }
 });
+
+test('all atlas regions expose photographed rug types with sourced technical information', async ({ page }) => {
+  await page.route('https://api.artic.edu/**', route => route.abort());
+  await page.setViewportSize({ width: 390, height: 844 });
+  const regions = ['anadolu', 'iran', 'kafkasya', 'orta-asya', 'guney-asya', 'dogu-asya', 'kuzey-afrika', 'avrupa', 'amerika'];
+  for (const region of regions) {
+    await page.goto(`./#/atlas?bolge=${region}`);
+    const types = page.getByRole('region', { name: 'Bölgenin halı türleri' });
+    await expect(types).toBeVisible();
+    expect(await types.getByRole('heading', { level: 4 }).count()).toBeGreaterThan(1);
+    const first = types.locator('.regional-type').first();
+    await expect(first.getByText('Malzeme', { exact: true })).toBeVisible();
+    await expect(first.getByText('Dokuma tekniği', { exact: true })).toBeVisible();
+    await expect(first.getByText('Kullanım amacı', { exact: true })).toBeVisible();
+    await expect(first.getByRole('link', { name: 'Eserin kaynağı' })).toHaveAttribute('href', /^https:\/\//);
+  }
+  await page.goto('./#/atlas?bolge=guney-asya');
+  const kashmir = page.locator('.regional-type').filter({ hasText: 'Bin çiçekli paşmina' });
+  await kashmir.scrollIntoViewIfNeeded();
+  await expect.poll(() => kashmir.locator('img').evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await expect(kashmir.getByText(/Ebü’l-Fazl/)).toBeVisible();
+  await kashmir.getByRole('link', { name: 'İşaretli fotoğrafı incele' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Bin çiçek bezemeli yün halı' })).toBeVisible();
+  await expect(page.getByText('Paşmina (ince keçi lifi)', { exact: true })).toBeVisible();
+});

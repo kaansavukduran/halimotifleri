@@ -1,3 +1,4 @@
+import { regionalTypes } from '../src/regional-types.ts';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
@@ -44,4 +45,16 @@ for (const record of records) {
     assert.ok(mark.label && mark.note && mark.source.startsWith('https://'), record.id);
   }
 }
+assert.deepEqual(Object.keys(regionalTypes).sort(), Object.keys(map.points).sort());
+const typeArtifacts = new Set();
+for (const [region, types] of Object.entries(regionalTypes)) {
+  assert.ok(types.length >= 2, region);
+  for (const type of types) {
+    const record = records.find(item => item.id === type.artifact);
+    assert.ok(record?.image && record.marks?.length && record.region === region, type.artifact);
+    assert.ok(type.family && type.name && !typeArtifacts.has(type.artifact), type.artifact);
+    typeArtifacts.add(type.artifact);
+  }
+}
+console.log(`Validated ${typeArtifacts.size} sourced regional types.`);
 console.log(`Validated ${records.length} inventory records and ${motifNames.size} motifs.`);

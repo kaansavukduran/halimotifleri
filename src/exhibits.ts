@@ -1,3 +1,4 @@
+import { regionalFacts, typeByArtifact } from './regional-types';
 import { contextNotes } from './context-notes';
 import { catalogFacets, classify } from './catalog-topics';
 import { motifs, periods, regions, sources, type Motif, type Photo } from './content';
@@ -8,7 +9,7 @@ export function motifIcon(motif: Motif) {
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${motif.drawing}" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>`;
 }
 
-function imageTag(photo: Photo, hires: boolean, loading: 'lazy' | 'eager' = 'lazy') {
+export function imageTag(photo: Photo, hires: boolean, loading: 'lazy' | 'eager' = 'lazy') {
   const url = museumPhoto(photo, hires);
   return `<img src="${escape(url)}" width="${photo.width}" height="${photo.height}" alt="${escape(photo.alt)}" loading="${loading}" decoding="async">`;
 }
@@ -91,19 +92,20 @@ export function bindGallery(root: HTMLElement) {
 }
 
 function artifactFacts(record: RecordView) {
+  const type = typeByArtifact.get(record.id);
   const items = [
     ['Kurum', museumName(record)],
     ['Envanter', record.accession],
     ['Tarihleme', record.details?.date],
     ['Üretim yeri', record.details?.place || regions.find(region => region.id === record.region)?.title],
-    ['Malzeme ve teknik', record.details?.medium],
+    ...(type ? [['Alt tür', type.name], ...regionalFacts(type)] : [['Malzeme ve teknik', record.details?.medium]]),
     ['Ölçüler', record.details?.dimensions],
   ];
   const classification = classify(record);
   const links = catalogFacets.flatMap(facet => facet.groups.flatMap(group => group.options
     .filter(([id]) => classification[facet.key].includes(id) && id !== 'dugumlu')
     .map(([id, label]) => `<a class="chip" href="#/eserler?${facet.key}=${id}">${label}</a>`)));
-  return `<dl class="facts">${items.map(([name, value]) => `<div><dt>${name}</dt><dd>${value ? escape(value) : 'Katalog verisi yüklenmedi'}</dd></div>`).join('')}</dl>${links.length ? `<nav aria-label="Eser kategorileri" class="atlas-links">${links.join('')}</nav>` : ''}`;
+  return `<dl class="facts">${items.map(([name, value]) => `<div><dt>${name}</dt><dd>${value ? escape(value) : 'Kaynakta belirtilmemiş veya henüz yüklenmemiş'}</dd></div>`).join('')}</dl>${links.length ? `<nav aria-label="Eser kategorileri" class="atlas-links">${links.join('')}</nav>` : ''}`;
 }
 
 function bindImageErrors(root: HTMLElement) {
@@ -138,6 +140,7 @@ export function renderArtifact(record: RecordView) {
     <aside class="artifact-notes">
       <h2>Eser kaydı</h2>
       <div id="object-facts">${artifactFacts(record)}</div>
+      ${typeByArtifact.has(record.id) && record.region ? `<p class="text-link"><a href="#/atlas?bolge=${record.region}">Bölgedeki tür ve alt türleri incele</a></p>` : ''}
       <p class="text-link">${sourceLink(record.source, record.id.startsWith('commons-') ? 'Kaynak kaydını aç' : 'Müze koleksiyonunda aç')}</p>
       <a class="button secondary" href="#/karsilastir?sol=${record.id}">Karşılaştır ${arrow}</a>
       ${linked.length ? `<h3>Deseni oku</h3><div class="atlas-links">${linked.map(motif => `<a href="#/motif/${motif.id}" class="chip">${motif.title}</a>`).join('')}</div>` : ''}

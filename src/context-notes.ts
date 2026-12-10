@@ -8,6 +8,16 @@ interface ContextNote {
 
 export const contextNotes: ContextNote[] = [
   {
+    artifact: 'commons-187844428', motif: 'yaprak', heading: 'Fin ryijy’sinde kullanım değişikliği',
+    text: 'Lappeenranta Müzelerinin kaydı, Anna-Maria Ingholm’un dokumasının kızak örtüsü olarak yapıldığını ve daha sonra duvara asılacak biçimde düzenlendiğini anlatır. Bir uçtaki bezemeyi stilize bitki olarak tanımlar.',
+    source: 'https://www.finna.fi/Record/lappeenrannanmuseot.DB72BDCA-F067-44E0-A068-AE3D54A19387',
+  },
+  {
+    artifact: 'commons-175486414', motif: 'baklava', heading: 'Oaxaca’da Zapotek baklavası',
+    text: 'Friends of Oaxacan Folk Art fotoğraf kaydında bu tapete, Oaxaca’lı Bulmaro Pérez Mendoza’nın Zapotek baklavalı dokuması olarak tanımlanır. Kayıt, baklavanın yerel adlandırmasını belgeler.',
+    source: 'https://commons.wikimedia.org/wiki/File:Zapotec_banner.jpg',
+  },
+  {
     artifact: 'commons-57854928', motif: 'madalyon', heading: 'Memlük halısında merkez düzeni',
     text: 'Met’in açık erişim kaydı bu halıyı Memlük dönemi örneği olarak tanımlar. Küçük geometrik birimler merkez çevresinde katmanlar kurar. Eser kaydı bu madalyona belirli bir simgesel anlam atfetmez.',
     source: 'https://commons.wikimedia.org/wiki/File:Mamluk_Carpet_MET_AR107.jpg',

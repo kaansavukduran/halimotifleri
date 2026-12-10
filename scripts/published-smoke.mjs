@@ -6,6 +6,15 @@ assert.ok(url && new URL(url).protocol === 'https:', 'Expected the HTTPS Pages d
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
+  await page.goto(new URL('#/atlas?bolge=kuzey-afrika', url).href);
+  const rabat = page.locator('.regional-type').filter({ hasText: 'Rabat · Simetrik düğümlü yün halı' });
+  await rabat.scrollIntoViewIfNeeded();
+  await rabat.locator('img').evaluate(img => img.decode());
+  assert.match(await rabat.innerText(), /Yün temel ve yün hav/);
+  await rabat.getByRole('link', { name: 'İşaretli fotoğrafı incele' }).click();
+  await page.getByRole('heading', { name: 'Rabat düğümlü halısı', level: 1 }).waitFor();
+  await page.getByRole('button', { name: 'Mavi baklava', exact: true }).first().click();
+  assert.match(await page.locator('#mark-info').innerText(), /Mavi baklava/);
   await page.goto(new URL('#/eser/cma-136909', url).href);
   await page.getByRole('heading', { name: 'Anadolu nişli kilimi' }).waitFor();
   const photo = page.getByRole('img', { name: /Anadolu nişli kilimi/ });
