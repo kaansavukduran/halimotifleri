@@ -2,6 +2,7 @@ import data from './artifacts.json';
 
 export const sources = {
   artic: { title: 'Art Institute of Chicago · Koleksiyon verisi', url: 'https://github.com/art-institute-of-chicago/api-data' },
+  cma: { title: 'Cleveland Museum of Art · Açık koleksiyon ve CC0', url: 'https://github.com/ClevelandMuseumArt/openaccess' },
   rights: { title: 'Art Institute of Chicago · Açık erişim ilkesi', url: 'https://www.artic.edu/open-access' },
   met: { title: 'The Met · Islamic Carpets', url: 'https://www.metmuseum.org/essays/islamic-carpets' },
   court: { title: 'The Met · Carpets from the Islamic World, 1600–1800', url: 'https://www.metmuseum.org/essays/carpets-from-the-islamic-world-1600-1800' },
@@ -39,6 +40,7 @@ export const regions: Region[] = [
 export interface Artifact {
   id: string;
   museumId: number;
+  museum?: string;
   title: string;
   sourceTitle: string;
   accession: string;
@@ -58,6 +60,7 @@ export interface Photo {
   alt: string;
   rights: 'CC0';
   credit: string;
+  source?: string;
 }
 
 export interface Mark {
@@ -78,7 +81,7 @@ export interface MuseumDetails {
   dimensions: string;
 }
 
-export const artifacts: Artifact[] = data;
+export const artifacts = data as Artifact[];
 
 export const periods = [
   { id: 'early', start: -600, end: 500, title: 'Erken örnekler', text: 'Altaylardaki Pazyryk buluntusu, korunmuş bir düğümlü halının antik dünyada var olduğunu gösterir.', source: 'pazyryk' },

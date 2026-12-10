@@ -6,7 +6,7 @@ import { lessons, motifs, sources } from './content';
 import { arrow, asset, sourceLink } from './dom';
 import { bindArtifact, bindCompare, bindGallery, bindMotif, galleryCard, hero, motifIcon, renderArtifact, renderCompare, renderGallery, renderMotif, renderMotifs } from './exhibits';
 import { bindLesson, renderLesson, renderLessons } from './lessons';
-import { catalog, getRecord, loadCatalog } from './museum';
+import { featuredRecords, getRecord, hasChicagoDetails, loadCatalog } from './museum';
 
 const main = document.querySelector<HTMLElement>('#content')!;
 const nav = [...document.querySelectorAll<HTMLAnchorElement>('.header-inner nav a')];
@@ -47,7 +47,7 @@ function renderHome() {
       </section>
       <section class="featured" aria-labelledby="featured-title">
         <div class="subheading"><div><p class="kicker">KOLEKSİYON</p><h2 id="featured-title">Müzeden üç eser</h2></div><a href="#/eserler" class="text-link">Tüm eserler ${arrow}</a></div>
-        <div id="home-artifacts" class="artifact-grid">${catalog().slice(0, 3).map(galleryCard).join('')}</div>
+        <div id="home-artifacts" class="artifact-grid">${featuredRecords().map(galleryCard).join('')}</div>
       </section>
       <section class="home-lesson"><div><h2>Bir halı nasıl üretilir?</h2><p>Lifin hazırlanmasından dokumanın tezgâhtan alınmasına kadar her aşamayı incele.</p></div><a class="button secondary" href="#/dersler">Üretim dersleri ${arrow}</a></section>
     </div>`;
@@ -82,7 +82,7 @@ function render() {
       void loadCatalog().then(ok => {
         const target = root.querySelector<HTMLElement>('#home-artifacts');
         if (ok && target?.isConnected) {
-          target.innerHTML = catalog().slice(0, 3).map(galleryCard).join('');
+          target.innerHTML = featuredRecords().map(galleryCard).join('');
           target.querySelectorAll('img').forEach(image => image.addEventListener('error', () => {
             const message = document.createElement('p');
             message.className = 'image-unavailable';
@@ -96,7 +96,7 @@ function render() {
     case 'atlas':
       root.innerHTML = renderAtlas(query);
       bindAtlas(root, query);
-      if (!catalog().some(record => record.details)) void loadCatalog().then(ok => {
+      if (!hasChicagoDetails()) void loadCatalog().then(ok => {
         if (ok && root.isConnected && !root.contains(document.activeElement)) {
           root.innerHTML = renderAtlas(query);
           bindAtlas(root, query);
@@ -145,7 +145,7 @@ function render() {
       break;
     case 'kaynaklar':
       root.innerHTML = `<div class="section-heading"><div><h1>Kaynaklar ve görsel hakları</h1><p>Eser kaydı, görsel lisansı ve öğretim çiziminin dayanağı.</p></div></div>
-      <div class="reference-copy"><h2>Koleksiyon</h2><p>Eser adları ve envanter numaraları Art Institute of Chicago’nun yayımladığı açık veri kümesinden alınmıştır. Türkçe adlar uygulama için çevrilmiştir. Eser tarihleri, ölçüleri ve malzemeleri canlı katalog kaydından gösterilir. Bir bilgi yüklenemezse özgün kurum kaydına bağlantı sunulur.</p>
+      <div class="reference-copy"><h2>Koleksiyon</h2><p>Eser adları, envanter numaraları ve tarihler Art Institute of Chicago ve Cleveland Museum of Art kayıtlarına dayanır. Türkçe adlar uygulama için çevrilmiştir. Bir bilgi yüklenemezse özgün kurum kaydına bağlantı sunulur.</p>
       <p>Yalnızca kurumun kamu malı olarak işaretlediği eser fotoğrafları gösterilir. Yakınlaştırma ve 3B gösterim, aynı ön yüz fotoğrafını kullanır. Kapak deseni, motif çizimleri ve dokuma modelleri eğitim için hazırlanmıştır.</p>
       <h2>Kaynakça</h2><ul class="source-list">${Object.values(sources).map(source => `<li>${sourceLink(source.url, source.title)}</li>`).join('')}</ul></div>`;
       break;

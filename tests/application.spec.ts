@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 test('catalog, motif and artifact comparison use real records at the Pages base path', async ({ page }) => {
   await page.route('https://api.artic.edu/**', route => route.abort());
   await page.goto('./#/eserler?ara=Uşak');
-  await expect(page.locator('.artifact-card')).toHaveCount(2);
+  await expect(page.locator('.artifact-card')).toHaveCount(3);
   await page.getByRole('link', { name: /Çift mihraplı Uşak/ }).click();
   await expect(page.getByRole('heading', { name: 'Çift mihraplı Uşak halısı' })).toBeVisible();
   await expect(page.getByText('1964.994', { exact: true }).first()).toBeVisible();
@@ -86,4 +86,20 @@ test('static catalog renders an eligible photo and keeps a restricted record ima
   await expect(page.locator('.photo-scale')).toHaveCSS('--zoom', '1.25');
   await page.goto('./#/eser/aic-65990');
   await expect(page.locator('#object-media img')).toHaveCount(0);
+});
+
+test('a licensed Cleveland photograph displays its annotated motif at every zoom', async ({ page }) => {
+  await page.route('https://api.artic.edu/**', route => route.abort());
+  await page.goto('./#/eser/cma-136909');
+  const image = page.getByRole('img', { name: /Anadolu nişli kilimi/ });
+  await expect.poll(() => image.evaluate(element => (element as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  const marker = page.getByRole('button', { name: 'Basamaklı niş', exact: true }).first();
+  await marker.press('Enter');
+  await expect(marker).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#mark-info')).toContainText('Kırmızı alanın yukarıda daralarak sivrildiği hattı izle.');
+  await page.getByRole('slider', { name: 'Yakınlaştır' }).press('ArrowRight');
+  await expect(marker).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.photo-scale')).toHaveCSS('--zoom', '1.25');
+  await expect(page.getByRole('link', { name: 'CC0' })).toHaveAttribute('href', 'https://creativecommons.org/publicdomain/zero/1.0/');
+  await expect(page.getByRole('link', { name: /Özgün fotoğraf/ })).toHaveAttribute('href', /^https:\/\/openaccess-cdn\.clevelandart\.org\//);
 });

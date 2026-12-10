@@ -3,7 +3,7 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const output = process.argv[2] ?? 'dist';
-const records = JSON.parse(await readFile(new URL('../src/artifacts.json', import.meta.url), 'utf8'));
+const records = JSON.parse(await readFile(new URL('../src/artifacts.json', import.meta.url), 'utf8')).filter(record => record.id.startsWith('aic-'));
 const ids = records.map(record => record.museumId).join(',');
 const fields = 'id,main_reference_number,date_display,date_start,date_end,place_of_origin,medium_display,dimensions,image_id,is_public_domain,thumbnail,credit_line';
 const response = await fetch(`https://api.artic.edu/api/v1/artworks?ids=${ids}&limit=100&fields=${fields}`, { signal: AbortSignal.timeout(20000) });

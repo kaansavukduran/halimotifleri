@@ -2,11 +2,6 @@ name: Cleveland Museum photo intake
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - scripts/acquire-cma.mjs
-      - .github/workflows/museum-intake.yml
 
 permissions:
   contents: write
@@ -19,7 +14,6 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - run: node scripts/acquire-cma.mjs
       - name: Stage CC0 assets for visual review
         run: |
           if git ls-remote --exit-code --heads origin refs/heads/museum-photo-sources; then
@@ -28,6 +22,7 @@ jobs:
           else
             git switch -c museum-photo-sources
           fi
+          node scripts/acquire-cma.mjs
           git add museum-source/
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import credited CC0 Cleveland Museum photographs'

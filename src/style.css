@@ -159,7 +159,22 @@ input[type="range"] { width: 100%; accent-color: var(--rust); }
 .photo-scroll { overflow: auto; max-height: 640px; min-height: 250px; background: #e3d2ba; }
 .photo-scale { position: relative; width: calc(100% * var(--zoom, 1)); }
 .photo-scale img { width: 100%; height: auto; }
-.photo-mark { position: absolute; border-radius: 50%; width: 26px; height: 26px; border: 2px solid white; background: var(--rust); transform: translate(-50%, -50%); }
+.photo-mark {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: var(--rust);
+  color: white;
+  font-size: .78rem;
+  font-weight: 780;
+  box-shadow: 0 1px 5px #24130c80;
+  transform: translate(-50%, -50%);
+}
 .photo-mark[aria-pressed="true"] { box-shadow: 0 0 0 4px #3d6580; }
 .photo-credit, .object-media > .muted { margin: 0; color: var(--muted); font-size: .82rem; padding: 12px; }
 .object-media .atlas-links { padding-inline: 12px; }

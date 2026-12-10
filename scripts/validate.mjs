@@ -6,12 +6,18 @@ const map = JSON.parse(await readFile(new URL('../src/map.json', import.meta.url
 const ids = new Set();
 const context = await readFile(new URL('../src/content.ts', import.meta.url), 'utf8');
 const motifNames = new Set([...context.matchAll(/\{ id: '([^']+)', title: '[^']+', form:/g)].map(match => match[1]));
-assert.equal(records.length, 24);
+assert.equal(records.filter(record => record.id.startsWith('aic-')).length, 24);
 assert.equal(motifNames.size, 12);
 assert.equal(Object.keys(map.points).length, 9);
 for (const record of records) {
-  assert.equal(record.id, `aic-${record.museumId}`);
-  assert.equal(record.source, `https://www.artic.edu/artworks/${record.museumId}`);
+  if (record.id.startsWith('cma-')) {
+    assert.equal(record.id, `cma-${record.museumId}`);
+    assert.equal(record.source, `https://clevelandart.org/art/${record.accession}`);
+    assert.ok(record.museum && record.image && record.details && record.marks?.length, record.id);
+  } else {
+    assert.equal(record.id, `aic-${record.museumId}`);
+    assert.equal(record.source, `https://www.artic.edu/artworks/${record.museumId}`);
+  }
   assert.ok(record.title && record.sourceTitle && record.accession);
   assert.ok(!ids.has(record.id), `Duplicate record: ${record.id}`);
   ids.add(record.id);
@@ -20,7 +26,11 @@ for (const record of records) {
   for (const image of [record.image, record.back].filter(Boolean)) {
     assert.equal(image.rights, 'CC0', record.id);
     assert.ok(image.credit && image.alt && image.width > 0 && image.height > 0, record.id);
-    assert.ok(/^https:\/\/www\.artic\.edu\/iiif\/2\//.test(image.url) || /^media\/[a-zA-Z0-9._-]+$/.test(image.url), record.id);
+    if (image.url.startsWith('media/')) {
+      const bytes = await readFile(new URL('../public/' + image.url, import.meta.url));
+      assert.ok(bytes.length > 1000, record.id);
+    }
+    assert.ok(/^https:\/\/www\.artic\.edu\/iiif\/2\//.test(image.url) || /^media\/(?:museum\/)?[a-zA-Z0-9._-]+$/.test(image.url), record.id);
   }
   for (const mark of record.marks ?? []) {
     assert.ok(record.image, record.id);

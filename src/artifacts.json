@@ -257,5 +257,1127 @@
       "hayvan"
     ],
     "source": "https://www.artic.edu/artworks/71710"
+  },
+  {
+    "id": "cma-136909",
+    "museumId": 136909,
+    "museum": "Cleveland Museum of Art",
+    "title": "Anadolu nişli kilimi",
+    "sourceTitle": "Carpet (Kilim)",
+    "accession": "1961.388",
+    "region": "anadolu",
+    "motifs": [
+      "mihrab",
+      "baklava"
+    ],
+    "source": "https://clevelandart.org/art/1961.388",
+    "details": {
+      "date": "19. yüzyıl sonu–20. yüzyıl başı",
+      "start": 1880,
+      "end": 1920,
+      "place": "Turkey, Anatolia",
+      "medium": "tapestry weave: wool and cotton",
+      "dimensions": "Average: 197 x 137.2 cm (77 9/16 x 54 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-136909.webp",
+      "width": 641,
+      "height": 900,
+      "alt": "Anadolu nişli kilimi, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Florence and Charles Abel Oriental Rug Collection",
+      "source": "https://openaccess-cdn.clevelandart.org/1961.388/1961.388_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "mihrab",
+        "x": 0.5,
+        "y": 0.37,
+        "label": "Basamaklı niş",
+        "note": "Kırmızı alanın yukarıda daralarak sivrildiği hattı izle. Açık zemin, nişin iki yanını görünür kılıyor.",
+        "source": "https://clevelandart.org/art/1961.388"
+      },
+      {
+        "motif": "baklava",
+        "x": 0.77,
+        "y": 0.52,
+        "label": "Bordürde baklava",
+        "note": "Nişi çevreleyen kırmızı kuşakta baklava biçimleri düşey bir sıra oluşturuyor.",
+        "source": "https://clevelandart.org/art/1961.388"
+      }
+    ]
+  },
+  {
+    "id": "cma-172571",
+    "museumId": 172571,
+    "museum": "Cleveland Museum of Art",
+    "title": "Lotto desenli Uşak halısı",
+    "sourceTitle": "Classical Turkish Carpet with the Lotto Pattern",
+    "accession": "2015.61",
+    "region": "anadolu",
+    "motifs": [
+      "kanca",
+      "bordur"
+    ],
+    "source": "https://clevelandart.org/art/2015.61",
+    "details": {
+      "date": "1600–1650",
+      "start": 1600,
+      "end": 1650,
+      "place": "Turkey, Ushak, Ottoman period",
+      "medium": "wool: symmetrical rug knot",
+      "dimensions": "Overall: 172.1 x 104.1 cm (67 3/4 x 41 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-172571.webp",
+      "width": 565,
+      "height": 900,
+      "alt": "Lotto desenli Uşak halısı, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Purchase from the J. H. Wade Fund",
+      "source": "https://openaccess-cdn.clevelandart.org/2015.61/2015.61_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "kanca",
+        "x": 0.45,
+        "y": 0.47,
+        "label": "Kıvrımlı zemin deseni",
+        "note": "Kırmızı zemin üzerindeki sarı kollar basamaklı kıvrımlarla birbirine bağlanıyor. Müze bu düzeni Lotto deseni olarak adlandırıyor.",
+        "source": "https://clevelandart.org/art/2015.61"
+      },
+      {
+        "motif": "bordur",
+        "x": 0.8,
+        "y": 0.59,
+        "label": "Koyu bordür",
+        "note": "Kırmızı zeminden ayrı okunan koyu kuşakta renkli birimler yukarıdan aşağıya tekrarlanıyor.",
+        "source": "https://clevelandart.org/art/2015.61"
+      }
+    ]
+  },
+  {
+    "id": "cma-154908",
+    "museumId": 154908,
+    "museum": "Cleveland Museum of Art",
+    "title": "Kazak bölgesinden halı",
+    "sourceTitle": "Carpet",
+    "accession": "1989.473",
+    "region": "kafkasya",
+    "motifs": [
+      "madalyon",
+      "bordur"
+    ],
+    "source": "https://clevelandart.org/art/1989.473",
+    "details": {
+      "date": "1800–1850",
+      "start": 1800,
+      "end": 1850,
+      "place": "The Caucasus, Kazakh region",
+      "medium": "Undyed wool: ground warp; dark brown wool: ground weft; dyed wool (polychrome): Ghiordes knotted pile",
+      "dimensions": "Overall: 219.4 x 154.9 cm (86 3/8 x 61 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-154908.webp",
+      "width": 614,
+      "height": 900,
+      "alt": "Kazak bölgesinden halı, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Gift of Charles and Irma Wilkinson in honor of Evan and Brenda Turner",
+      "source": "https://openaccess-cdn.clevelandart.org/1989.473/1989.473_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "madalyon",
+        "x": 0.5,
+        "y": 0.32,
+        "label": "Üst madalyon",
+        "note": "Kırmızı merkezden açık renkli kollar dışa uzanıyor. Aynı düzen zemin boyunca ikinci kez görülüyor.",
+        "source": "https://clevelandart.org/art/1989.473"
+      },
+      {
+        "motif": "bordur",
+        "x": 0.83,
+        "y": 0.61,
+        "label": "Dış kuşak",
+        "note": "Zemindeki büyük biçimlerin çevresinde daha küçük geometrik birimler tekrarlanıyor.",
+        "source": "https://clevelandart.org/art/1989.473"
+      }
+    ]
+  },
+  {
+    "id": "cma-108857",
+    "museumId": 108857,
+    "museum": "Cleveland Museum of Art",
+    "title": "İpek ve metal iplikli saray halısı",
+    "sourceTitle": "Royal Carpet with Silk and Metal Thread",
+    "accession": "1926.533",
+    "region": "iran",
+    "motifs": [
+      "madalyon",
+      "bordur"
+    ],
+    "source": "https://clevelandart.org/art/1926.533",
+    "details": {
+      "date": "1600–1625",
+      "start": 1600,
+      "end": 1625,
+      "place": "Iran, Isfahan, Safavid period (1501-1722)",
+      "medium": "Cotton: warp; cotton and silk: wefts; silk: pile, asymmetrical knot; gilt- and silver-metal thread: brocaded",
+      "dimensions": "Overall: 236.2 x 143.5 cm (93 x 56 1/2 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-108857.webp",
+      "width": 588,
+      "height": 893,
+      "alt": "İpek ve metal iplikli saray halısı, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Purchase from the J. H. Wade Fund",
+      "source": "https://openaccess-cdn.clevelandart.org/1926.533/1926.533_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "madalyon",
+        "x": 0.52,
+        "y": 0.34,
+        "label": "Üst merkez biçimi",
+        "note": "Ortadaki küçük mavi vurgu, geniş ve dilimli biçimin merkezini bulmaya yardım ediyor.",
+        "source": "https://clevelandart.org/art/1926.533"
+      },
+      {
+        "motif": "bordur",
+        "x": 0.81,
+        "y": 0.55,
+        "label": "Dış kuşak",
+        "note": "Dilimli merkez biçimlerini çevreleyen kuşakta ayrı bir bitkisel tekrar izlenebiliyor.",
+        "source": "https://clevelandart.org/art/1926.533"
+      }
+    ]
+  },
+  {
+    "id": "cma-115383",
+    "museumId": 115383,
+    "museum": "Cleveland Museum of Art",
+    "title": "Bin çiçek bezemeli yün halı",
+    "sourceTitle": "Woolen carpet with millefleurs decoration",
+    "accession": "1936.17",
+    "region": "guney-asya",
+    "motifs": [
+      "cicek",
+      "bordur"
+    ],
+    "source": "https://clevelandart.org/art/1936.17",
+    "details": {
+      "date": "17. yüzyıl başı",
+      "start": 1600,
+      "end": 1620,
+      "place": "India, Kashmir",
+      "medium": "Pashmina (wool): asymmetrical knot",
+      "dimensions": "Average: 292.7 x 248.9 cm (115 1/4 x 98 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-115383.webp",
+      "width": 780,
+      "height": 900,
+      "alt": "Bin çiçek bezemeli yün halı, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Dudley P. Allen Fund",
+      "source": "https://openaccess-cdn.clevelandart.org/1936.17/1936.17_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "cicek",
+        "x": 0.51,
+        "y": 0.43,
+        "label": "Küçük çiçek tekrarı",
+        "note": "Koyu kırmızı zemin küçük çiçeklerle dolu. Bir örneği yakınlaştırıp çevresindeki benzer renkleri izle.",
+        "source": "https://clevelandart.org/art/1936.17"
+      },
+      {
+        "motif": "bordur",
+        "x": 0.91,
+        "y": 0.55,
+        "label": "Dış kenar",
+        "note": "Zeminden daha dar bir kuşak dış kenarı izliyor.",
+        "source": "https://clevelandart.org/art/1936.17"
+      }
+    ]
+  },
+  {
+    "id": "cma-128056",
+    "museumId": 128056,
+    "museum": "Cleveland Museum of Art",
+    "title": "XV. Louis armalarını taşıyan Savonnerie halısı",
+    "sourceTitle": "Louis XV Savonnerie Carpet with Royal Arms",
+    "accession": "1950.8",
+    "region": "avrupa",
+    "motifs": [
+      "madalyon",
+      "cicek"
+    ],
+    "source": "https://clevelandart.org/art/1950.8",
+    "details": {
+      "date": "Yaklaşık 1740–1750",
+      "start": 1735,
+      "end": 1755,
+      "place": "France",
+      "medium": "Savonnerie knotted pile (symmetrical ruf knot), wool, hemp",
+      "dimensions": "Overall: 546 x 615.6 cm (214 15/16 x 242 3/8 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-128056.webp",
+      "width": 1212,
+      "height": 893,
+      "alt": "XV. Louis armalarını taşıyan Savonnerie halısı, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · John L. Severance Fund",
+      "source": "https://openaccess-cdn.clevelandart.org/1950.8/1950.8_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "madalyon",
+        "x": 0.5,
+        "y": 0.55,
+        "label": "Merkezdeki kraliyet arması",
+        "note": "Koyu mavi oval, açık renkli çevresiyle geniş kompozisyonun merkezini oluşturuyor.",
+        "source": "https://clevelandart.org/art/1950.8"
+      },
+      {
+        "motif": "cicek",
+        "x": 0.78,
+        "y": 0.71,
+        "label": "Çiçekli bezeme",
+        "note": "Merkez çevresindeki çiçekli alan, kıvrımlı sarı çizgilerle birlikte köşeye uzanıyor.",
+        "source": "https://clevelandart.org/art/1950.8"
+      }
+    ]
+  },
+  {
+    "id": "cma-137340",
+    "museumId": 137340,
+    "museum": "Cleveland Museum of Art",
+    "title": "Herat halısı",
+    "sourceTitle": "Carpet",
+    "accession": "1962.263",
+    "region": "iran",
+    "motifs": [
+      "bordur",
+      "cicek"
+    ],
+    "source": "https://clevelandart.org/art/1962.263",
+    "details": {
+      "date": "16. yüzyıl",
+      "start": 1500,
+      "end": 1599,
+      "place": "Iran, Herat, 16th century",
+      "medium": "wool and cotton: Senna knot",
+      "dimensions": "Average: 771.7 x 307.3 cm (303 13/16 x 121 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-137340.webp",
+      "width": 1263,
+      "height": 529,
+      "alt": "Herat halısı, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Florence and Charles Abel Oriental Rug Collection by exchange",
+      "source": "https://openaccess-cdn.clevelandart.org/1962.263/1962.263_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "bordur",
+        "x": 0.48,
+        "y": 0.1,
+        "label": "Üst bordür",
+        "note": "Fotoğrafın üstündeki koyu kuşak boyunca yuvarlak bezemeler sıralanıyor.",
+        "source": "https://clevelandart.org/art/1962.263"
+      },
+      {
+        "motif": "cicek",
+        "x": 0.49,
+        "y": 0.48,
+        "label": "Çiçekli zemin",
+        "note": "Yıpranmış renkler arasında çiçek başları ve onları birleştiren çizgiler seçilebiliyor.",
+        "source": "https://clevelandart.org/art/1962.263"
+      }
+    ]
+  },
+  {
+    "id": "cma-130131",
+    "museumId": 130131,
+    "museum": "Cleveland Museum of Art",
+    "title": "Türk desenli İspanyol halısı",
+    "sourceTitle": "Spanish Carpet with a Turkish Pattern",
+    "accession": "1952.511",
+    "region": "avrupa",
+    "motifs": [
+      "madalyon",
+      "bordur"
+    ],
+    "source": "https://clevelandart.org/art/1952.511",
+    "details": {
+      "date": "Yaklaşık 1450–1500",
+      "start": 1450,
+      "end": 1500,
+      "place": "Spain, Alcaraz?, Mudejar, 15th century",
+      "medium": "wool, knotted pile: Spanish knot",
+      "dimensions": "Overall: 418.8 x 236.1 cm (164 7/8 x 92 15/16 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-130131.webp",
+      "width": 1263,
+      "height": 705,
+      "alt": "Türk desenli İspanyol halısı, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Purchase from the J. H. Wade Fund",
+      "source": "https://openaccess-cdn.clevelandart.org/1952.511/1952.511_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "madalyon",
+        "x": 0.47,
+        "y": 0.5,
+        "label": "Sıralanan merkez biçimleri",
+        "note": "Zemin tek bir merkez yerine çok sayıda yuvarlak görünümlü birimle bölümleniyor.",
+        "source": "https://clevelandart.org/art/1952.511"
+      },
+      {
+        "motif": "bordur",
+        "x": 0.93,
+        "y": 0.42,
+        "label": "Sağ kenar kuşağı",
+        "note": "Yuvarlak birimlerin bittiği yerde dar bir dış kuşak başlıyor.",
+        "source": "https://clevelandart.org/art/1952.511"
+      }
+    ]
+  },
+  {
+    "id": "cma-168367",
+    "museumId": 168367,
+    "museum": "Cleveland Museum of Art",
+    "title": "Yomud Türkmen ana halısı",
+    "sourceTitle": "Turkmen Main Carpet",
+    "accession": "2010.190",
+    "region": "orta-asya",
+    "motifs": [
+      "baklava",
+      "bordur"
+    ],
+    "source": "https://clevelandart.org/art/2010.190",
+    "details": {
+      "date": "1850’lerin ortası",
+      "start": 1850,
+      "end": 1860,
+      "place": "Turkmenistan, Yomud tribe, 19th century",
+      "medium": "Wool, knotted pile, 128-136 symmetrical knots per square inch",
+      "dimensions": "Overall: 290 x 160 cm (114 3/16 x 63 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-168367.webp",
+      "width": 900,
+      "height": 497,
+      "alt": "Yomud Türkmen ana halısı, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Gift of E.B. and Joan C. Long",
+      "source": "https://openaccess-cdn.clevelandart.org/2010.190/2010.190_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "baklava",
+        "x": 0.52,
+        "y": 0.49,
+        "label": "Baklavamsı tekrar",
+        "note": "Açık renkli, uzatılmış birimlerin yatay sıralarda nasıl tekrar ettiğini izle.",
+        "source": "https://clevelandart.org/art/2010.190"
+      },
+      {
+        "motif": "bordur",
+        "x": 0.63,
+        "y": 0.08,
+        "label": "Üst kenar kuşağı",
+        "note": "Büyük zemin birimlerinden daha küçük desenler üst kenarda kesintisiz bir sıra oluşturuyor.",
+        "source": "https://clevelandart.org/art/2010.190"
+      }
+    ]
+  },
+  {
+    "id": "cma-154198",
+    "museumId": 154198,
+    "museum": "Cleveland Museum of Art",
+    "title": "Rey halı parçası",
+    "sourceTitle": "Carpet Fragment",
+    "accession": "1988.243",
+    "region": "iran",
+    "motifs": [
+      "hayvan"
+    ],
+    "source": "https://clevelandart.org/art/1988.243",
+    "details": {
+      "date": "19. yüzyıl sonu–20. yüzyıl başı",
+      "start": 1884,
+      "end": 1928,
+      "place": "Iran, Rayy",
+      "medium": "Silk: knotted pile",
+      "dimensions": "Overall: 61 x 37.5 cm (24 x 14 3/4 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-154198.webp",
+      "width": 586,
+      "height": 893,
+      "alt": "Rey halı parçası, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Gift of Milton Girod",
+      "source": "https://openaccess-cdn.clevelandart.org/1988.243/1988.243_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "hayvan",
+        "x": 0.38,
+        "y": 0.2,
+        "label": "Mavi hayvan figürü",
+        "note": "Gövdeden çıkan ayaklar, mavi biçimi çevresindeki geometrik öğelerden ayırıyor.",
+        "source": "https://clevelandart.org/art/1988.243"
+      }
+    ]
+  },
+  {
+    "id": "cma-142301",
+    "museumId": 142301,
+    "museum": "Cleveland Museum of Art",
+    "title": "İki yüzlü Selçuklu halı parçası",
+    "sourceTitle": "Two-faced Carpet Fragment",
+    "accession": "1966.132",
+    "region": "iran",
+    "motifs": [
+      "baklava"
+    ],
+    "source": "https://clevelandart.org/art/1966.132",
+    "details": {
+      "date": "12. yüzyıl",
+      "start": 1100,
+      "end": 1199,
+      "place": "Iran ?, Seljuq period (1037–1194)",
+      "medium": "senna knot",
+      "dimensions": "Overall: 39.3 x 16.2 cm (15 1/2 x 6 3/8 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-142301.webp",
+      "width": 426,
+      "height": 893,
+      "alt": "İki yüzlü Selçuklu halı parçası, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Gift of Mr. and Mrs. Werner Abegg",
+      "source": "https://openaccess-cdn.clevelandart.org/1966.132/1966.132_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "baklava",
+        "x": 0.52,
+        "y": 0.52,
+        "label": "Küçük baklavamsı biçim",
+        "note": "Açık renkli dalların birleştiği yerde koyu, dört köşeli bir ayrıntı görülüyor.",
+        "source": "https://clevelandart.org/art/1966.132"
+      }
+    ]
+  },
+  {
+    "id": "cma-164835",
+    "museumId": 164835,
+    "museum": "Cleveland Museum of Art",
+    "title": "Saryk Türkmen ana halısı",
+    "sourceTitle": "Turkmen Main Carpet",
+    "accession": "2006.201",
+    "region": "orta-asya",
+    "motifs": [
+      "baklava"
+    ],
+    "source": "https://clevelandart.org/art/2006.201",
+    "details": {
+      "date": "1870’ler",
+      "start": 1870,
+      "end": 1879,
+      "place": "Turkmenistan or Afghanistan, Saryk tribe, 19th century",
+      "medium": "Wool, silk; 171 symmetrical (Turkish) knots per square inch",
+      "dimensions": "Overall: 257.7 x 250.2 cm (101 7/16 x 98 1/2 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-164835.webp",
+      "width": 1153,
+      "height": 893,
+      "alt": "Saryk Türkmen ana halısı, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Gift of Arlene C. Cooper",
+      "source": "https://openaccess-cdn.clevelandart.org/2006.201/2006.201_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "baklava",
+        "x": 0.51,
+        "y": 0.5,
+        "label": "Tekrarlanan köşeli birimler",
+        "note": "Küçük, çok renkli köşeli birimler kırmızı zemin boyunca düzenli aralıklarla tekrarlanıyor.",
+        "source": "https://clevelandart.org/art/2006.201"
+      }
+    ]
+  },
+  {
+    "id": "cma-109571",
+    "museumId": 109571,
+    "museum": "Cleveland Museum of Art",
+    "title": "Çiçekli Hint halısından parçalar",
+    "sourceTitle": "Fragments of a Carpet",
+    "accession": "1928.205",
+    "region": "guney-asya",
+    "motifs": [
+      "cicek",
+      "baklava"
+    ],
+    "source": "https://clevelandart.org/art/1928.205",
+    "details": {
+      "date": "1600–1650",
+      "start": 1600,
+      "end": 1650,
+      "place": "India",
+      "medium": "silk and wool",
+      "dimensions": "Average: 85.1 x 21.6 cm (33 1/2 x 8 1/2 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-109571.webp",
+      "width": 900,
+      "height": 518,
+      "alt": "Çiçekli Hint halısından parçalar, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Purchase from the J. H. Wade Fund",
+      "source": "https://openaccess-cdn.clevelandart.org/1928.205/1928.205_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "cicek",
+        "x": 0.53,
+        "y": 0.72,
+        "label": "Çiçek başı ve sap",
+        "note": "Alt parçadaki açık renkli saplar ve çevrelerindeki renkli çiçek biçimleri koyu zeminden ayrılıyor.",
+        "source": "https://clevelandart.org/art/1928.205"
+      },
+      {
+        "motif": "baklava",
+        "x": 0.85,
+        "y": 0.76,
+        "label": "Turuncu baklavamsı çiçek",
+        "note": "Geniş turuncu biçimin köşeleri yukarıya ve yanlara yöneliyor.",
+        "source": "https://clevelandart.org/art/1928.205"
+      }
+    ]
+  },
+  {
+    "id": "cma-104187",
+    "museumId": 104187,
+    "museum": "Cleveland Museum of Art",
+    "title": "Kirman’a atfedilen halı",
+    "sourceTitle": "Carpet",
+    "accession": "1922.349",
+    "region": "iran",
+    "motifs": [
+      "cicek"
+    ],
+    "source": "https://clevelandart.org/art/1922.349",
+    "details": {
+      "date": "17. yüzyıl",
+      "start": 1600,
+      "end": 1699,
+      "place": "Iran, Kerman, 17th century (probably)",
+      "medium": "senna knot: wool and cotton",
+      "dimensions": "Average: 114.3 x 80 cm (45 x 31 1/2 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-104187.webp",
+      "width": 645,
+      "height": 900,
+      "alt": "Kirman’a atfedilen halı, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Gift of M. & R. Stora",
+      "source": "https://openaccess-cdn.clevelandart.org/1922.349/1922.349_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "cicek",
+        "x": 0.51,
+        "y": 0.43,
+        "label": "Orta eksendeki çiçek",
+        "note": "Renkli çiçek başı, koyu zemindeki daha ince dalların arasında yer alıyor.",
+        "source": "https://clevelandart.org/art/1922.349"
+      }
+    ]
+  },
+  {
+    "id": "cma-136904",
+    "museumId": 136904,
+    "museum": "Cleveland Museum of Art",
+    "title": "Ağaç ve hayvan desenli Azerbaycan halısı",
+    "sourceTitle": "Carpet",
+    "accession": "1961.383",
+    "region": "kafkasya",
+    "motifs": [
+      "hayvan",
+      "cicek"
+    ],
+    "source": "https://clevelandart.org/art/1961.383",
+    "details": {
+      "date": "1890",
+      "start": 1890,
+      "end": 1890,
+      "place": "Azerbaijan",
+      "medium": "wool and cotton: Ghiordez knot",
+      "dimensions": "Average: 157.5 x 126.4 cm (62 x 49 3/4 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-136904.webp",
+      "width": 717,
+      "height": 900,
+      "alt": "Ağaç ve hayvan desenli Azerbaycan halısı, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Florence and Charles Abel Oriental Rug Collection",
+      "source": "https://openaccess-cdn.clevelandart.org/1961.383/1961.383_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "hayvan",
+        "x": 0.63,
+        "y": 0.81,
+        "label": "Ağacın yanındaki hayvan",
+        "note": "Açık renkli gövdesi ve ayaklarıyla görülen figürün karşısında benzer bir hayvan daha var.",
+        "source": "https://clevelandart.org/art/1961.383"
+      },
+      {
+        "motif": "cicek",
+        "x": 0.47,
+        "y": 0.35,
+        "label": "Ağacın üzerindeki bitkisel bezeme",
+        "note": "Orta gövdeden iki yana çıkan dallar renkli tomurcuk ve yaprak biçimleri taşıyor.",
+        "source": "https://clevelandart.org/art/1961.383"
+      }
+    ]
+  },
+  {
+    "id": "cma-136906",
+    "museumId": 136906,
+    "museum": "Cleveland Museum of Art",
+    "title": "Meşhed çevresinden Beluç halısı",
+    "sourceTitle": "Carpet",
+    "accession": "1961.385",
+    "region": "iran",
+    "motifs": [
+      "mihrab",
+      "bordur"
+    ],
+    "source": "https://clevelandart.org/art/1961.385",
+    "details": {
+      "date": "20. yüzyıl",
+      "start": 1900,
+      "end": 1960,
+      "place": "Iran, Vicinity of Mashhad (Baluchistan), 20th century",
+      "medium": "senna knot: wool, cotton, and camel hair",
+      "dimensions": "Overall: 116.2 x 69.8 cm (45 3/4 x 27 1/2 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-136906.webp",
+      "width": 573,
+      "height": 900,
+      "alt": "Meşhed çevresinden Beluç halısı, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Florence and Charles Abel Oriental Rug Collection",
+      "source": "https://openaccess-cdn.clevelandart.org/1961.385/1961.385_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "mihrab",
+        "x": 0.49,
+        "y": 0.23,
+        "label": "Basamaklı üst niş",
+        "note": "Açık renkli zemin üst bölümde basamak yaparak daralıyor.",
+        "source": "https://clevelandart.org/art/1961.385"
+      },
+      {
+        "motif": "bordur",
+        "x": 0.81,
+        "y": 0.65,
+        "label": "Sağ bordür",
+        "note": "Koyu renkli, çok sıralı kuşak açık zemin boyunca uzanıyor.",
+        "source": "https://clevelandart.org/art/1961.385"
+      }
+    ]
+  },
+  {
+    "id": "cma-136912",
+    "museumId": 136912,
+    "museum": "Cleveland Museum of Art",
+    "title": "Baklavalı Şirvan halısı",
+    "sourceTitle": "Carpet",
+    "accession": "1961.390",
+    "region": "kafkasya",
+    "motifs": [
+      "baklava",
+      "bordur"
+    ],
+    "source": "https://clevelandart.org/art/1961.390",
+    "details": {
+      "date": "19. yüzyıl–1960",
+      "start": 1800,
+      "end": 1960,
+      "place": "Iran, Shirvan",
+      "medium": "Wool: Ghiordez knot",
+      "dimensions": "Average: 108.6 x 150.5 cm (42 3/4 x 59 1/4 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-136912.webp",
+      "width": 672,
+      "height": 900,
+      "alt": "Baklavalı Şirvan halısı, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Florence and Charles Abel Oriental Rug Collection",
+      "source": "https://openaccess-cdn.clevelandart.org/1961.390/1961.390_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "baklava",
+        "x": 0.54,
+        "y": 0.59,
+        "label": "Büyük kızıl baklava",
+        "note": "Açık zeminde öne çıkan geniş biçimin dört köşesi küçük çevre motiflerinden ayrılıyor.",
+        "source": "https://clevelandart.org/art/1961.390"
+      },
+      {
+        "motif": "bordur",
+        "x": 0.82,
+        "y": 0.41,
+        "label": "Dış tekrar kuşağı",
+        "note": "Zemin çevresinde açık renkli geometrik birimler ardışık olarak yerleştirilmiş.",
+        "source": "https://clevelandart.org/art/1961.390"
+      }
+    ]
+  },
+  {
+    "id": "cma-136914",
+    "museumId": 136914,
+    "museum": "Cleveland Museum of Art",
+    "title": "Nişli Şirvan halısı",
+    "sourceTitle": "Carpet",
+    "accession": "1961.392",
+    "region": "kafkasya",
+    "motifs": [
+      "mihrab",
+      "rozet"
+    ],
+    "source": "https://clevelandart.org/art/1961.392",
+    "details": {
+      "date": "19. yüzyıl–1960",
+      "start": 1800,
+      "end": 1960,
+      "place": "Iran, Shirvan",
+      "medium": "Wool and cotton: Ghiordez knot",
+      "dimensions": "Average: 134.6 x 80 cm (53 x 31 1/2 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-136914.webp",
+      "width": 575,
+      "height": 900,
+      "alt": "Nişli Şirvan halısı, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Florence and Charles Abel Oriental Rug Collection",
+      "source": "https://openaccess-cdn.clevelandart.org/1961.392/1961.392_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "mihrab",
+        "x": 0.51,
+        "y": 0.27,
+        "label": "İç niş",
+        "note": "İç panelin üst çizgisi ortaya doğru basamaklanıyor ve küçük bir niş oluşturuyor.",
+        "source": "https://clevelandart.org/art/1961.392"
+      },
+      {
+        "motif": "rozet",
+        "x": 0.7,
+        "y": 0.88,
+        "label": "Alt kuşaktaki rozet",
+        "note": "Koyu alt şeritte, merkez çevresine yayılan küçük yuvarlak biçimler sıralanıyor.",
+        "source": "https://clevelandart.org/art/1961.392"
+      }
+    ]
+  },
+  {
+    "id": "cma-130363",
+    "museumId": 130363,
+    "museum": "Cleveland Museum of Art",
+    "title": "Kuzeybatı İran’dan halı parçası",
+    "sourceTitle": "Portion of a Carpet",
+    "accession": "1953.128",
+    "region": "iran",
+    "motifs": [
+      "cicek"
+    ],
+    "source": "https://clevelandart.org/art/1953.128",
+    "details": {
+      "date": "17. yüzyıl",
+      "start": 1600,
+      "end": 1699,
+      "place": "Iran, Northwestern, 17th century",
+      "medium": "knotted pile: jufti knot; wool and cotton",
+      "dimensions": "Average: 89 x 185.5 cm (35 1/16 x 73 1/16 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-130363.webp",
+      "width": 900,
+      "height": 465,
+      "alt": "Kuzeybatı İran’dan halı parçası, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Purchase from the J. H. Wade Fund",
+      "source": "https://openaccess-cdn.clevelandart.org/1953.128/1953.128_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "cicek",
+        "x": 0.6,
+        "y": 0.68,
+        "label": "Büyük çiçek başı",
+        "note": "Koyu zeminde dallarla çevrelenen büyük çiçek başları, küçük çiçeklerden belirgin biçimde ayrılıyor.",
+        "source": "https://clevelandart.org/art/1953.128"
+      }
+    ]
+  },
+  {
+    "id": "cma-136915",
+    "museumId": 136915,
+    "museum": "Cleveland Museum of Art",
+    "title": "Dağıstan halısı",
+    "sourceTitle": "Carpet",
+    "accession": "1961.393",
+    "region": "kafkasya",
+    "motifs": [
+      "baklava",
+      "bordur"
+    ],
+    "source": "https://clevelandart.org/art/1961.393",
+    "details": {
+      "date": "19–20. yüzyıl",
+      "start": 1800,
+      "end": 1960,
+      "place": "Dagestan, 19th-20th century",
+      "medium": "Ghiordez knot; wool and cotton",
+      "dimensions": "Average: 151.1 x 106.7 cm (59 1/2 x 42 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-136915.webp",
+      "width": 665,
+      "height": 900,
+      "alt": "Dağıstan halısı, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Florence and Charles Abel Oriental Rug Collection",
+      "source": "https://openaccess-cdn.clevelandart.org/1961.393/1961.393_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "baklava",
+        "x": 0.49,
+        "y": 0.45,
+        "label": "Birbirini izleyen köşeli birimler",
+        "note": "Koyu zemindeki uzun köşeli şekiller yan yana ve alt alta tekrar ediyor.",
+        "source": "https://clevelandart.org/art/1961.393"
+      },
+      {
+        "motif": "bordur",
+        "x": 0.79,
+        "y": 0.64,
+        "label": "Zemini çevreleyen kuşak",
+        "note": "Daha açık renkli dış şerit, koyu renkli tekrar alanını çerçeveliyor.",
+        "source": "https://clevelandart.org/art/1961.393"
+      }
+    ]
+  },
+  {
+    "id": "cma-109572",
+    "museumId": 109572,
+    "museum": "Cleveland Museum of Art",
+    "title": "Çiçekli Hint halısından ikinci parça",
+    "sourceTitle": "Fragments of a Carpet",
+    "accession": "1928.205.a",
+    "region": "guney-asya",
+    "motifs": [
+      "cicek",
+      "baklava"
+    ],
+    "source": "https://clevelandart.org/art/1928.205.a",
+    "details": {
+      "date": "1600–1650",
+      "start": 1600,
+      "end": 1650,
+      "place": "India",
+      "medium": "silk and wool",
+      "dimensions": "Average: 85.1 x 21.6 cm (33 1/2 x 8 1/2 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-109572.webp",
+      "width": 900,
+      "height": 254,
+      "alt": "Çiçekli Hint halısından ikinci parça, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Purchase from the J. H. Wade Fund",
+      "source": "https://openaccess-cdn.clevelandart.org/1928.205.a/1928.205.a_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "cicek",
+        "x": 0.47,
+        "y": 0.52,
+        "label": "Yaprak ve sap",
+        "note": "Açık renkli kıvrımlı sap, koyu zeminde renkli çiçek başlarını birbirine bağlıyor.",
+        "source": "https://clevelandart.org/art/1928.205.a"
+      },
+      {
+        "motif": "baklava",
+        "x": 0.83,
+        "y": 0.57,
+        "label": "Turuncu çiçek biçimi",
+        "note": "Çiçek başının dış çizgisi köşeli bir baklavayı andırıyor.",
+        "source": "https://clevelandart.org/art/1928.205.a"
+      }
+    ]
+  },
+  {
+    "id": "cma-121949",
+    "museumId": 121949,
+    "museum": "Cleveland Museum of Art",
+    "title": "Polonaise adıyla bilinen İran halısı",
+    "sourceTitle": "Carpet, so-called \"Polonaise\"",
+    "accession": "1942.25",
+    "region": "iran",
+    "motifs": [
+      "bordur"
+    ],
+    "source": "https://clevelandart.org/art/1942.25",
+    "details": {
+      "date": "17. yüzyıl",
+      "start": 1600,
+      "end": 1699,
+      "place": "Iran, 17th century",
+      "medium": "senna knot: silk, silver and gold filé brocading",
+      "dimensions": "Average: 398.8 x 165.7 cm (157 x 65 1/4 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-121949.webp",
+      "width": 900,
+      "height": 390,
+      "alt": "Polonaise adıyla bilinen İran halısı, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Gift of Grace Rainey Rogers in memory of her father, William J. Rainey",
+      "source": "https://openaccess-cdn.clevelandart.org/1942.25/1942.25_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "bordur",
+        "x": 0.47,
+        "y": 0.86,
+        "label": "Solmuş dış kuşak",
+        "note": "Renkler birbirine yaklaşsa da dar çevre kuşağı zeminin bittiği sınırı gösteriyor.",
+        "source": "https://clevelandart.org/art/1942.25"
+      }
+    ]
+  },
+  {
+    "id": "cma-111343",
+    "museumId": 111343,
+    "museum": "Cleveland Museum of Art",
+    "title": "Hint halısı bordür parçası",
+    "sourceTitle": "Fragment of a Carpet Border",
+    "accession": "1929.847",
+    "region": "guney-asya",
+    "motifs": [
+      "cicek",
+      "bordur"
+    ],
+    "source": "https://clevelandart.org/art/1929.847",
+    "details": {
+      "date": "16. yüzyıl",
+      "start": 1500,
+      "end": 1599,
+      "place": "India, 16th century",
+      "medium": "velvet (pile weave) with silk and metal thread",
+      "dimensions": "Average: 30.5 x 17.2 cm (12 x 6 3/4 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-111343.webp",
+      "width": 1263,
+      "height": 679,
+      "alt": "Hint halısı bordür parçası, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Purchase from the J. H. Wade Fund",
+      "source": "https://openaccess-cdn.clevelandart.org/1929.847/1929.847_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "cicek",
+        "x": 0.44,
+        "y": 0.49,
+        "label": "Pembe bitkisel tekrar",
+        "note": "Sarı kuşakta pembe biçimler koyu yeşil kıvrımlar ve yapraklarla çevreleniyor.",
+        "source": "https://clevelandart.org/art/1929.847"
+      },
+      {
+        "motif": "bordur",
+        "x": 0.35,
+        "y": 0.24,
+        "label": "Üst şerit",
+        "note": "Geniş bitkisel bordürün üzerinde daha dar bir şerit görülüyor.",
+        "source": "https://clevelandart.org/art/1929.847"
+      }
+    ]
+  },
+  {
+    "id": "cma-109225",
+    "museumId": 109225,
+    "museum": "Cleveland Museum of Art",
+    "title": "Bursa veya İstanbul’a atfedilen halı parçası",
+    "sourceTitle": "Fragment of a Carpet",
+    "accession": "1927.375",
+    "region": "anadolu",
+    "motifs": [
+      "rozet",
+      "bordur"
+    ],
+    "source": "https://clevelandart.org/art/1927.375",
+    "details": {
+      "date": "Muhtemelen 16. yüzyıl",
+      "start": 1500,
+      "end": 1599,
+      "place": "Turkey, Bursa or Istanbul, 16th century (?)",
+      "medium": "senna knot: wool and silk",
+      "dimensions": "Average: 28.6 x 30.5 cm (11 1/4 x 12 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-109225.webp",
+      "width": 844,
+      "height": 893,
+      "alt": "Bursa veya İstanbul’a atfedilen halı parçası, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Purchase from the J. H. Wade Fund",
+      "source": "https://openaccess-cdn.clevelandart.org/1927.375/1927.375_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "rozet",
+        "x": 0.36,
+        "y": 0.63,
+        "label": "Yuvarlak çiçek biçimi",
+        "note": "Koyu kırmızı alandaki yuvarlak biçim, kıvrımlı bitkisel bezemeler arasında seçiliyor.",
+        "source": "https://clevelandart.org/art/1927.375"
+      },
+      {
+        "motif": "bordur",
+        "x": 0.75,
+        "y": 0.53,
+        "label": "Sağdaki bezeme kuşağı",
+        "note": "Yeşil kuşağı çevreleyen ince hatlar zemindeki koyu kırmızı alandan ayrılıyor.",
+        "source": "https://clevelandart.org/art/1927.375"
+      }
+    ]
   }
 ]

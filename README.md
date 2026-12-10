@@ -26,3 +26,5 @@ Sabit envanter, [Art Institute of Chicago](https://github.com/art-institute-of-c
 ## GitHub Pages
 
 Depo ayarlarında **Pages → Source → GitHub Actions** etkin olduğunda, `main` dalına yapılan gönderimler testlerden geçen üretim derlemesini [GitHub Pages](https://kaansavukduran.github.io/halimotifleri/) sitesine yayımlar.
+
+Cleveland Museum of Art eserlerinin CC0 fotoğrafları `public/media/museum` altında saklanır. Kaynak görsel, lisans, tarih ve görsel üzerinde incelenerek işaretlenen motifler `src/artifacts.json` dosyasındadır. Fotoğraflar kırpılmadan WebP biçimine dönüştürülmüştür. [Cleveland Museum of Art Open Access](https://github.com/ClevelandMuseumArt/openaccess)

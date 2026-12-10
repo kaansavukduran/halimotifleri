@@ -22,7 +22,18 @@ interface ObjectRecord {
 }
 
 const fields = 'id,date_display,date_start,date_end,place_of_origin,medium_display,dimensions,image_id,is_public_domain,thumbnail,credit_line';
+const chicagoRecords = artifacts.filter(artifact => artifact.id.startsWith('aic-'));
 const records = new Map<string, RecordView>(artifacts.map(artifact => [artifact.id, artifact]));
+
+export const museumName = (record: RecordView) => record.museum ?? 'Art Institute of Chicago';
+
+export function featuredRecords() {
+  return [...catalog()].sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image))).slice(0, 3);
+}
+
+export function hasChicagoDetails() {
+  return chicagoRecords.some(record => records.get(record.id)?.details);
+}
 let catalogRequest: Promise<boolean> | undefined;
 
 export function getRecord(id: string) {
@@ -80,7 +91,7 @@ async function requestCatalog(url: string, timeout: number) {
     if (!response.ok) return false;
     const body = await response.json() as { data?: ObjectRecord[] };
     if (!Array.isArray(body.data)) return false;
-    for (const artifact of artifacts) {
+    for (const artifact of chicagoRecords) {
       const item = body.data.find(record => record && record.id === artifact.museumId);
       if (item) applyRecord(artifact, item);
     }
@@ -92,7 +103,7 @@ async function requestCatalog(url: string, timeout: number) {
 
 export function loadCatalog(): Promise<boolean> {
   if (!catalogRequest) {
-    const ids = artifacts.map(artifact => artifact.museumId).join(',');
+    const ids = chicagoRecords.map(artifact => artifact.museumId).join(',');
     const official = `https://api.artic.edu/api/v1/artworks?ids=${ids}&limit=100&fields=${fields}`;
     catalogRequest = requestCatalog(asset('museum/catalog.json'), 2500).then(ok => ok || requestCatalog(official, 6500));
   }
@@ -103,5 +114,5 @@ export function museumPhoto(photo: Photo, hires = false) {
   if (photo.url.startsWith('https://www.artic.edu/iiif/2/')) {
     return hires ? photo.url.replace('/843,/', '/1686,/') : photo.url.replace('/843,/', '/400,/');
   }
-  return photo.url;
+  return photo.url.startsWith('media/') ? asset(photo.url) : photo.url;
 }

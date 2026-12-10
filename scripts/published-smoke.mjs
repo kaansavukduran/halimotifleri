@@ -6,9 +6,13 @@ assert.ok(url && new URL(url).protocol === 'https:', 'Expected the HTTPS Pages d
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
-  await page.goto(new URL('#/eser/aic-22030', url).href);
-  await page.getByRole('heading', { name: 'Çift mihraplı Uşak halısı' }).waitFor();
-  await page.getByRole('link', { name: /Müze koleksiyonunda aç/ }).waitFor();
+  await page.goto(new URL('#/eser/cma-136909', url).href);
+  await page.getByRole('heading', { name: 'Anadolu nişli kilimi' }).waitFor();
+  const photo = page.getByRole('img', { name: /Anadolu nişli kilimi/ });
+  await photo.waitFor();
+  await page.waitForFunction(() => document.querySelector('.photo-scale img')?.naturalWidth > 0);
+  await page.getByRole('button', { name: 'Basamaklı niş', exact: true }).first().click();
+  assert.match(await page.locator('#mark-info').innerText(), /Kırmızı alanın yukarıda daralarak/);
   await page.getByRole('link', { name: /Atölyede doku/ }).click();
   await page.getByRole('heading', { name: 'Dokuma Atölyesi' }).waitFor();
   await page.getByRole('button', { name: 'Çivit mavisi', exact: true }).click();

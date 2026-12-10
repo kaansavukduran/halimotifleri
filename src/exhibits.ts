@@ -1,6 +1,6 @@
 import { motifs, periods, regions, sources, type Motif, type Photo } from './content';
 import { arrow, asset, escape, sourceLink } from './dom';
-import { catalog, getRecord, loadCatalog, museumPhoto, type RecordView } from './museum';
+import { catalog, getRecord, hasChicagoDetails, loadCatalog, museumName, museumPhoto, type RecordView } from './museum';
 
 export function motifIcon(motif: Motif) {
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${motif.drawing}" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>`;
@@ -13,14 +13,14 @@ function imageTag(photo: Photo, hires: boolean, loading: 'lazy' | 'eager' = 'laz
 
 export function detailCaption(record: RecordView) {
   const region = regions.find(region => region.id === record.region)?.title;
-  return [record.details?.date || null, region].filter(Boolean).join(' · ') || 'Art Institute of Chicago';
+  return [record.details?.date || null, region].filter(Boolean).join(' · ') || museumName(record);
 }
 
 export function galleryCard(record: RecordView) {
   return `<article class="artifact-card">
     <a href="#/eser/${record.id}">
       <div class="artifact-preview">
-        ${record.image ? imageTag(record.image, false) : `<div class="archive-slip"><span>ART INSTITUTE OF CHICAGO</span><b>${escape(record.accession)}</b><small>Koleksiyon kaydı</small></div>`}
+        ${record.image ? imageTag(record.image, false) : `<div class="archive-slip"><span>${escape(museumName(record).toLocaleUpperCase('en'))}</span><b>${escape(record.accession)}</b><small>Koleksiyon kaydı</small></div>`}
       </div>
       <div class="artifact-card-text"><small>${escape(detailCaption(record))}</small><h2>${escape(record.title)} ${arrow}</h2></div>
     </a>
@@ -54,7 +54,7 @@ export function bindGallery(root: HTMLElement) {
     const search = normalize(filters.get('ara') ?? '');
     const region = filters.get('bolge');
     const period = periods.find(item => item.id === filters.get('donem'));
-    const list = catalog().filter(record => {
+    const list = [...catalog()].sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image))).filter(record => {
       if (region && record.region !== region) return false;
       if (period) {
         const start = record.details?.start;
@@ -84,7 +84,7 @@ export function bindGallery(root: HTMLElement) {
 
 function artifactFacts(record: RecordView) {
   const items = [
-    ['Kurum', 'Art Institute of Chicago'],
+    ['Kurum', museumName(record)],
     ['Envanter', record.accession],
     ['Tarihleme', record.details?.date],
     ['Üretim yeri', record.details?.place || regions.find(region => region.id === record.region)?.title],
@@ -111,7 +111,7 @@ export function renderArtifact(record: RecordView) {
   const linked = motifs.filter(motif => record.motifs.includes(motif.id));
   return `
   <a class="back-link" href="#/eserler">← Eserler</a>
-  <div class="section-heading"><div><p class="kicker">ART INSTITUTE OF CHICAGO · ${escape(record.accession)}</p><h1>${escape(record.title)}</h1><p>${escape(record.sourceTitle)}</p></div></div>
+  <div class="section-heading"><div><p class="kicker">${escape(museumName(record).toLocaleUpperCase('en'))} · ${escape(record.accession)}</p><h1>${escape(record.title)}</h1><p>${escape(record.sourceTitle)}</p></div></div>
   <div class="artifact-detail">
     <section id="object-media" class="object-media" aria-label="Eser görseli"></section>
     <aside class="artifact-notes">
@@ -143,7 +143,7 @@ export function bindArtifact(root: HTMLElement, id: string) {
     stopScene = undefined;
     const image = view === 'back' ? record.back : record.image;
     if (!image) {
-      media.innerHTML = `<div class="empty-image"><div class="archive-slip"><span>ART INSTITUTE OF CHICAGO</span><b>${escape(record.accession)}</b><small>Koleksiyon kaydı</small></div><p>Yayımlanabilir kurum fotoğrafı şu anda görüntülenemiyor.</p><p>${sourceLink(record.source, 'Kurum kaydını aç')}</p></div>`;
+      media.innerHTML = `<div class="empty-image"><div class="archive-slip"><span>${escape(museumName(record).toLocaleUpperCase('en'))}</span><b>${escape(record.accession)}</b><small>Koleksiyon kaydı</small></div><p>Yayımlanabilir kurum fotoğrafı şu anda görüntülenemiyor.</p><p>${sourceLink(record.source, 'Kurum kaydını aç')}</p></div>`;
       return;
     }
     const marks = record.marks ?? [];
@@ -157,10 +157,10 @@ export function bindArtifact(root: HTMLElement, id: string) {
       ${view === '3d' ? '<div class="artifact-3d"></div><p class="muted">Ön yüz fotoğrafıyla oluşturulmuş gösterim.</p>' : `
       <div class="photo-scroll" tabindex="0" aria-label="Eser fotoğrafı. Yakınlaştırınca kaydırılabilir."><div class="photo-scale" style="--zoom:${zoom}">
         ${imageTag(image, true, 'eager')}
-        ${view === 'front' ? marks.map((mark, index) => `<button class="photo-mark" type="button" data-mark="${index}" aria-label="${escape(mark.label)}" aria-pressed="${index === selected}" style="left:${mark.x * 100}%;top:${mark.y * 100}%"></button>`).join('') : ''}
+        ${view === 'front' ? marks.map((mark, index) => `<button class="photo-mark" type="button" data-mark="${index}" aria-label="${escape(mark.label)}" aria-pressed="${index === selected}" style="left:${mark.x * 100}%;top:${mark.y * 100}%">${index + 1}</button>`).join('') : ''}
       </div></div>`}
       ${markOptions ? `<div class="atlas-links" id="mark-options">${markOptions}</div><p id="mark-info" class="part-info" aria-live="polite"></p>` : ''}
-      <p class="photo-credit">${escape(image.credit)} · ${sourceLink(sources.rights.url, image.rights)}</p>`;
+      <p class="photo-credit">${escape(image.credit)} · ${sourceLink('https://creativecommons.org/publicdomain/zero/1.0/', image.rights)}${image.source ? ' · ' + sourceLink(image.source, 'Özgün fotoğraf') : ''}</p>`;
     bindImageErrors(media);
     media.querySelectorAll<HTMLButtonElement>('[data-object-view]').forEach(button => {
       button.addEventListener('click', () => {
@@ -213,7 +213,7 @@ export function bindArtifact(root: HTMLElement, id: string) {
 }
 
 export function renderCompare(query: URLSearchParams) {
-  const list = catalog();
+  const list = [...catalog()].sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)));
   const left = getRecord(query.get('sol') ?? '') ?? list[0];
   const right = getRecord(query.get('sag') ?? '') ?? list.find(record => record !== left)!;
   const side = (name: string, title: string, active: RecordView) => `<section class="compare-object">
@@ -232,9 +232,9 @@ export function bindCompare(root: HTMLElement, query: URLSearchParams) {
     new FormData(form).forEach((value, key) => query.set(key, String(value)));
     location.hash = '#/karsilastir?' + query.toString();
   });
-  if (!catalog().some(record => record.details)) {
+  if (!hasChicagoDetails()) {
     void loadCatalog().then(ok => {
-      if (!ok || !root.isConnected || catalog().every(record => !record.details)) return;
+      if (!ok || !root.isConnected || !hasChicagoDetails()) return;
       root.innerHTML = renderCompare(query);
       const nextForm = root.querySelector<HTMLFormElement>('#object-comparison')!;
       bindImageErrors(root);
