@@ -316,7 +316,7 @@
     "accession": "2015.61",
     "region": "anadolu",
     "motifs": [
-      "kanca",
+      "yaprak",
       "bordur"
     ],
     "source": "https://clevelandart.org/art/2015.61",
@@ -339,10 +339,10 @@
     },
     "marks": [
       {
-        "motif": "kanca",
+        "motif": "yaprak",
         "x": 0.45,
         "y": 0.47,
-        "label": "Kıvrımlı zemin deseni",
+        "label": "Stilize sarı yapraklar",
         "note": "Kırmızı zemin üzerindeki sarı kollar basamaklı kıvrımlarla birbirine bağlanıyor. Müze bu düzeni Lotto deseni olarak adlandırıyor.",
         "source": "https://clevelandart.org/art/2015.61"
       },
@@ -512,7 +512,7 @@
     "accession": "1950.8",
     "region": "avrupa",
     "motifs": [
-      "madalyon",
+      "arma",
       "cicek"
     ],
     "source": "https://clevelandart.org/art/1950.8",
@@ -535,10 +535,10 @@
     },
     "marks": [
       {
-        "motif": "madalyon",
+        "motif": "arma",
         "x": 0.5,
         "y": 0.55,
-        "label": "Merkezdeki kraliyet arması",
+        "label": "Fransa kraliyet arması",
         "note": "Koyu mavi oval, açık renkli çevresiyle geniş kompozisyonun merkezini oluşturuyor.",
         "source": "https://clevelandart.org/art/1950.8"
       },
@@ -610,7 +610,7 @@
     "accession": "1952.511",
     "region": "avrupa",
     "motifs": [
-      "madalyon",
+      "yildiz",
       "bordur"
     ],
     "source": "https://clevelandart.org/art/1952.511",
@@ -633,10 +633,10 @@
     },
     "marks": [
       {
-        "motif": "madalyon",
+        "motif": "yildiz",
         "x": 0.47,
         "y": 0.5,
-        "label": "Sıralanan merkez biçimleri",
+        "label": "Sekizgen içindeki yıldız",
         "note": "Zemin tek bir merkez yerine çok sayıda yuvarlak görünümlü birimle bölümleniyor.",
         "source": "https://clevelandart.org/art/1952.511"
       },
@@ -659,7 +659,7 @@
     "accession": "2010.190",
     "region": "orta-asya",
     "motifs": [
-      "baklava",
+      "gol",
       "bordur"
     ],
     "source": "https://clevelandart.org/art/2010.190",
@@ -682,10 +682,10 @@
     },
     "marks": [
       {
-        "motif": "baklava",
+        "motif": "gol",
         "x": 0.52,
         "y": 0.49,
-        "label": "Baklavamsı tekrar",
+        "label": "Tekrarlanan göl birimleri",
         "note": "Açık renkli, uzatılmış birimlerin yatay sıralarda nasıl tekrar ettiğini izle.",
         "source": "https://clevelandart.org/art/2010.190"
       },
@@ -1377,6 +1377,215 @@
         "label": "Sağdaki bezeme kuşağı",
         "note": "Yeşil kuşağı çevreleyen ince hatlar zemindeki koyu kırmızı alandan ayrılıyor.",
         "source": "https://clevelandart.org/art/1927.375"
+      }
+    ]
+  },
+  {
+    "id": "cma-97991",
+    "museumId": 97991,
+    "museum": "Cleveland Museum of Art",
+    "title": "Moki şeritli Diné halısı",
+    "sourceTitle": "Hubbell Revival-Style Rug with Moki (Moqui) Stripes",
+    "accession": "1917.62",
+    "region": "amerika",
+    "motifs": [
+      "baklava",
+      "moki"
+    ],
+    "source": "https://clevelandart.org/art/1917.62",
+    "details": {
+      "date": "Yaklaşık 1890–1910",
+      "start": 1890,
+      "end": 1910,
+      "place": "America, Native North American, Southwest, Navajo (Dine), female artist",
+      "medium": "Wool (Germantown): tapestry weave",
+      "dimensions": "Overall: 194.8 x 138.4 cm (76 11/16 x 54 1/2 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-97991.webp",
+      "width": 1198,
+      "height": 893,
+      "alt": "Moki şeritli Diné halısı, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Gift of Mrs. L. E. Holden",
+      "source": "https://openaccess-cdn.clevelandart.org/1917.62/1917.62_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "baklava",
+        "x": 0.52,
+        "y": 0.5,
+        "label": "Basamaklı baklava",
+        "note": "Kızıl ve açık renkli çizgiler, kenarı basamaklanan bir baklava çiziyor.",
+        "source": "https://clevelandart.org/art/1917.62"
+      },
+      {
+        "motif": "moki",
+        "x": 0.48,
+        "y": 0.31,
+        "label": "Baklavanın içindeki Moki şeritleri",
+        "note": "Koyu zemini yakınlaştır. İnce, birbirine paralel çizgiler seyrek renkli kenarın içinde devam ediyor.",
+        "source": "https://clevelandart.org/art/1917.62"
+      }
+    ]
+  },
+  {
+    "id": "cma-103850",
+    "museumId": 103850,
+    "museum": "Cleveland Museum of Art",
+    "title": "Kırmızı zeminli Diné omuz örtüsü",
+    "sourceTitle": "Wearing Blanket",
+    "accession": "1921.948",
+    "region": "amerika",
+    "motifs": [
+      "baklava"
+    ],
+    "source": "https://clevelandart.org/art/1921.948",
+    "details": {
+      "date": "19. yüzyıl sonu",
+      "start": 1875,
+      "end": 1900,
+      "place": "Native North American, Southwest, Navajo (Diné), woman artist",
+      "medium": "Wool (handspun): tapestry weave",
+      "dimensions": "Overall: 181 x 134.6 cm (71 1/4 x 53 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-103850.webp",
+      "width": 900,
+      "height": 651,
+      "alt": "Kırmızı zeminli Diné omuz örtüsü, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Gift of Mrs. Harriet E. McBride",
+      "source": "https://openaccess-cdn.clevelandart.org/1921.948/1921.948_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "baklava",
+        "x": 0.5,
+        "y": 0.45,
+        "label": "Birbirine eklenen baklavalar",
+        "note": "Koyu çizgiler, kırmızı alanda art arda bağlanan köşeli şekiller oluşturuyor.",
+        "source": "https://clevelandart.org/art/1921.948"
+      }
+    ]
+  },
+  {
+    "id": "cma-103608",
+    "museumId": 103608,
+    "museum": "Cleveland Museum of Art",
+    "title": "Şeritli Diné omuz örtüsü",
+    "sourceTitle": "Wearing Blanket",
+    "accession": "1921.556",
+    "region": "amerika",
+    "motifs": [
+      "serit"
+    ],
+    "source": "https://clevelandart.org/art/1921.556",
+    "details": {
+      "date": "Yaklaşık 1875–1880",
+      "start": 1870,
+      "end": 1880,
+      "place": "Native North American, Southwest, Navajo (Diné), woman artist",
+      "medium": "Wool (handspun, Germantown, and bayeta): tapestry weave",
+      "dimensions": "Overall: 117.5 x 152.5 cm (46 1/4 x 60 1/16 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-103608.webp",
+      "width": 900,
+      "height": 693,
+      "alt": "Şeritli Diné omuz örtüsü, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Gift of J. H. Wade",
+      "source": "https://openaccess-cdn.clevelandart.org/1921.556/1921.556_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "serit",
+        "x": 0.52,
+        "y": 0.25,
+        "label": "Yatay şeritler",
+        "note": "Açık ve koyu şeritler geniş yüzeyde paralel ilerliyor. Kırmızı kuşaklar aralıklarla bu ritmi kesiyor.",
+        "source": "https://clevelandart.org/art/1921.556"
+      }
+    ]
+  },
+  {
+    "id": "cma-117347",
+    "museumId": 117347,
+    "museum": "Cleveland Museum of Art",
+    "title": "Diné omuz örtüsü üslubunda halı",
+    "sourceTitle": "Fourth-Phase Chief Blanket Style Rug",
+    "accession": "1937.903",
+    "region": "amerika",
+    "motifs": [
+      "baklava"
+    ],
+    "source": "https://clevelandart.org/art/1937.903",
+    "details": {
+      "date": "Yaklaşık 1900",
+      "start": 1890,
+      "end": 1910,
+      "place": "Native North American, Southwest, Navajo (Diné)",
+      "medium": "wool (handspun, Germantown, and bayeta): tapestry weave",
+      "dimensions": "Overall: 178.4 x 151.1 cm (70 1/4 x 59 1/2 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-117347.webp",
+      "width": 750,
+      "height": 642,
+      "alt": "Diné omuz örtüsü üslubunda halı, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Gift of Amelia Elizabeth White",
+      "source": "https://openaccess-cdn.clevelandart.org/1937.903/1937.903_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "baklava",
+        "x": 0.49,
+        "y": 0.5,
+        "label": "Merkez baklavası",
+        "note": "Baklavayı çerçeveleyen açık çizgi, çevredeki yatay şeritlerin ortasında öne çıkıyor.",
+        "source": "https://clevelandart.org/art/1937.903"
+      }
+    ]
+  },
+  {
+    "id": "cma-103617",
+    "museumId": 103617,
+    "museum": "Cleveland Museum of Art",
+    "title": "Moki şeritli omuz örtüsü",
+    "sourceTitle": "Wearing Blanket with Moki (Moqui) Stripes",
+    "accession": "1921.564",
+    "region": "amerika",
+    "motifs": [
+      "moki"
+    ],
+    "source": "https://clevelandart.org/art/1921.564",
+    "details": {
+      "date": "1865–1875",
+      "start": 1860,
+      "end": 1880,
+      "place": "America, Native North American, Southwest, (Dine) Navajo or Zuni Pueblo, female artist",
+      "medium": "Wool (handspun, Germantown, and bayeta): tapestry weave",
+      "dimensions": "Overall: 181 x 131.5 cm (71 1/4 x 51 3/4 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-103617.webp",
+      "width": 1203,
+      "height": 893,
+      "alt": "Moki şeritli omuz örtüsü, Cleveland Museum of Art koleksiyon fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · Gift of J. H. Wade",
+      "source": "https://openaccess-cdn.clevelandart.org/1921.564/1921.564_web.jpg"
+    },
+    "marks": [
+      {
+        "motif": "moki",
+        "x": 0.46,
+        "y": 0.52,
+        "label": "Koyu zemin üzerindeki Moki şeritleri",
+        "note": "Kırmızı kuşaklar arasında ince, birbirine paralel çizgiler görülüyor.",
+        "source": "https://clevelandart.org/art/1921.564"
       }
     ]
   }

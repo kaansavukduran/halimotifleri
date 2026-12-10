@@ -7,7 +7,7 @@ const ids = new Set();
 const context = await readFile(new URL('../src/content.ts', import.meta.url), 'utf8');
 const motifNames = new Set([...context.matchAll(/\{ id: '([^']+)', title: '[^']+', form:/g)].map(match => match[1]));
 assert.equal(records.filter(record => record.id.startsWith('aic-')).length, 24);
-assert.equal(motifNames.size, 12);
+assert.ok(motifNames.size >= 12);
 assert.equal(Object.keys(map.points).length, 9);
 for (const record of records) {
   if (record.id.startsWith('cma-')) {

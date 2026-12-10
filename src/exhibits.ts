@@ -1,3 +1,5 @@
+import { contextNotes } from './context-notes';
+import { catalogFacets, classify } from './catalog-topics';
 import { motifs, periods, regions, sources, type Motif, type Photo } from './content';
 import { arrow, asset, escape, sourceLink } from './dom';
 import { catalog, getRecord, hasChicagoDetails, loadCatalog, museumName, museumPhoto, type RecordView } from './museum';
@@ -36,6 +38,7 @@ export function renderGallery(query: URLSearchParams) {
     <label for="gallery-search">Eser ara<input type="search" id="gallery-search" name="ara" placeholder="Eser, motif veya envanter no." value="${escape(query.get('ara') ?? '')}"></label>
     <label for="gallery-region">Bölge<select id="gallery-region" name="bolge"><option value="">Tüm bölgeler</option>${regions.map(value => `<option value="${value.id}" ${value.id === region ? 'selected' : ''}>${value.title}</option>`).join('')}</select></label>
     <label for="gallery-period">Dönem<select id="gallery-period" name="donem"><option value="">Tüm dönemler</option>${periods.map(value => `<option value="${value.id}" ${value.id === period ? 'selected' : ''}>${value.title}</option>`).join('')}</select></label>
+    ${catalogFacets.map(facet => `<label for="gallery-${facet.key}">${facet.title}<select id="gallery-${facet.key}" name="${facet.key}"><option value="">Tümü</option>${facet.groups.map(group => `<optgroup label="${group.title}">${group.options.map(([id, label]) => `<option value="${id}" ${id === query.get(facet.key) ? 'selected' : ''}>${label}</option>`).join('')}</optgroup>`).join('')}</select></label>`).join('')}
   </form>
   <p id="catalog-state" class="muted" role="status"></p>
   <div id="gallery-results" class="artifact-grid"></div>`;
@@ -61,6 +64,11 @@ export function bindGallery(root: HTMLElement) {
         const end = record.details?.end;
         if (start == null || end == null || start > period.end || end < period.start) return false;
       }
+      const classification = classify(record);
+      if (catalogFacets.some(({ key }) => {
+        const choice = filters.get(key);
+        return choice && !classification[key].includes(choice);
+      })) return false;
       if (!search) return true;
       const terms = motifs.filter(item => record.motifs.includes(item.id)).map(item => item.title).join(' ');
       const tokens = normalize([record.title, record.sourceTitle, record.accession, terms].join(' ')).split(/[^a-z0-9.]+/);
@@ -77,7 +85,7 @@ export function bindGallery(root: HTMLElement) {
   update();
   void loadCatalog().then(ok => {
     if (!root.isConnected) return;
-    sourceStatus = ok ? '' : ' · Kurum fotoğrafları ve ayrıntıları şu anda yüklenemiyor.';
+    sourceStatus = ok ? '' : ' · Chicago kataloğunun ek bilgileri şu anda yüklenemiyor.';
     update();
   });
 }
@@ -91,7 +99,11 @@ function artifactFacts(record: RecordView) {
     ['Malzeme ve teknik', record.details?.medium],
     ['Ölçüler', record.details?.dimensions],
   ];
-  return `<dl class="facts">${items.map(([name, value]) => `<div><dt>${name}</dt><dd>${value ? escape(value) : 'Katalog verisi yüklenmedi'}</dd></div>`).join('')}</dl>`;
+  const classification = classify(record);
+  const links = catalogFacets.flatMap(facet => facet.groups.flatMap(group => group.options
+    .filter(([id]) => classification[facet.key].includes(id) && id !== 'dugumlu')
+    .map(([id, label]) => `<a class="chip" href="#/eserler?${facet.key}=${id}">${label}</a>`)));
+  return `<dl class="facts">${items.map(([name, value]) => `<div><dt>${name}</dt><dd>${value ? escape(value) : 'Katalog verisi yüklenmedi'}</dd></div>`).join('')}</dl>${links.length ? `<nav aria-label="Eser kategorileri" class="atlas-links">${links.join('')}</nav>` : ''}`;
 }
 
 function bindImageErrors(root: HTMLElement) {
@@ -105,6 +117,15 @@ function bindImageErrors(root: HTMLElement) {
     if (image.complete && !image.naturalWidth) fail();
     else image.addEventListener('error', fail, { once: true });
   });
+}
+
+function renderContext(notes: typeof contextNotes) {
+  if (!notes.length) return '';
+  return `<section class="catalog-context"><h2>Kültürel bağlam</h2><div class="context-grid">${notes.map(note => {
+    const record = getRecord(note.artifact)!;
+    const region = regions.find(item => item.id === record.region);
+    return `<article><p class="kicker">${region?.title ?? museumName(record)}</p><h3>${note.heading}</h3><p>${note.text}</p><p class="text-link">${sourceLink(record.source, 'Müze yorumu')}</p></article>`;
+  }).join('')}</div></section>`;
 }
 
 export function renderArtifact(record: RecordView) {
@@ -124,7 +145,8 @@ export function renderArtifact(record: RecordView) {
       <a class="button primary" href="#/atolye?teknik=${linked.some(motif => motif.id === 'yildiz') ? 'flat&desen=stripe' : 'symmetric'}">Atölyede doku ${arrow}</a>
       <p class="muted">Atölyede, katalogdaki dokumadan hareketle basitleştirilmiş bir teknik alıştırması yaparsın.</p>
     </aside>
-  </div>`;
+  </div>
+  ${renderContext(contextNotes.filter(note => note.artifact === record.id))}`;
 }
 
 export function bindArtifact(root: HTMLElement, id: string) {
@@ -247,7 +269,7 @@ export function bindCompare(root: HTMLElement, query: URLSearchParams) {
 }
 
 export function renderMotifs() {
-  return `<div class="section-heading"><div><p class="kicker">BİÇİMLER VE ANLAMLAR</p><h1>Motif Atlası</h1><p>Bir biçimi tanı, dokumadaki yerini bul ve farklı kullanımlarını karşılaştır.</p></div></div>
+  return `<div class="section-heading"><div><p class="kicker">BİÇİMLER VE ANLAMLAR</p><h1>Motif Atlası</h1><p>Bir biçimi tanı ve farklı coğrafyalardaki örnekleri karşılaştır. Müze kaydında yer alan yorumları kültürel bağlam bölümünde bulabilirsin.</p></div></div>
   <div class="motif-grid">${motifs.map(motif => `<a class="motif-card" href="#/motif/${motif.id}"><div class="motif-sample">${motifIcon(motif)}</div><div><h2>${motif.title} ${arrow}</h2><p>${motif.form}</p></div></a>`).join('')}</div>`;
 }
 
@@ -257,6 +279,7 @@ export function renderMotif(motif: Motif) {
   return `<a class="back-link" href="#/motifler">← Motif Atlası</a>
     <div class="section-heading"><div><h1>${motif.title}</h1><p>${motif.form}</p></div></div>
     <section class="motif-feature"><div class="motif-sample">${motifIcon(motif)}<span>Öğretim çizimi</span></div><div><h2>Dokumada nasıl okunur?</h2><p>${motif.note}</p><p class="text-link">${sourceLink(source.url, source.title)}</p><a href="#/atolye" class="button primary">Deseni dene ${arrow}</a></div></section>
+    ${renderContext(contextNotes.filter(note => note.motif === motif.id))}
     ${records.length ? `<div class="subheading"><h2>İlgili eserler</h2></div><div id="motif-records" class="artifact-grid">${records.map(galleryCard).join('')}</div>` : ''}`;
 }
 

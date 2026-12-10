@@ -36,7 +36,7 @@ function renderHome() {
             <div><h3>Gerçek halıları incele</h3><p>Eserleri, dokundukları yerleri ve kaynaklarını keşfet.</p></div>${arrow}
           </a>
           <a href="#/motifler" class="explore-card">
-            <div class="explore-icon motif-mini">${motifIcon(motifs[1])}</div>
+            <div class="explore-icon motif-mini">${motifIcon(motifs.find(motif => motif.id === 'yildiz')!)}</div>
             <div><h3>Motifleri tanı</h3><p>Madalyondan yıldıza, desenlerin yerini ve anlamını oku.</p></div>${arrow}
           </a>
           <a href="#/atolye" class="explore-card">

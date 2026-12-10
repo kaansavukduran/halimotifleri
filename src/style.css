@@ -288,3 +288,9 @@ dialog h2 { margin-bottom: 10px; font-size: 1.75rem; }
 }
 .arrow-icon { display: inline-flex; align-items: center; vertical-align: -.13em; width: .98em; height: .98em; flex: 0 0 auto; }
 .arrow-icon svg { width: 100%; height: 100%; }
+.gallery-filters > label { min-width: 0; }
+.catalog-context { margin-block: 2rem; }
+.context-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin-top: 1rem; }
+.context-grid article { border: 1px solid var(--line); padding: 1rem 1.1rem; background: var(--canvas); }
+.context-grid h3 { margin-bottom: .75rem; }
+.context-grid article > :last-child { margin-bottom: 0; }

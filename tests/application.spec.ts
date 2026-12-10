@@ -103,3 +103,16 @@ test('a licensed Cleveland photograph displays its annotated motif at every zoom
   await expect(page.getByRole('link', { name: 'CC0' })).toHaveAttribute('href', 'https://creativecommons.org/publicdomain/zero/1.0/');
   await expect(page.getByRole('link', { name: /Özgün fotoğraf/ })).toHaveAttribute('href', /^https:\/\/openaccess-cdn\.clevelandart\.org\//);
 });
+
+test('catalog combines regions, technique and material and links to sourced motifs', async ({ page }) => {
+  await page.route('https://api.artic.edu/**', route => route.abort());
+  await page.goto('./#/eserler?bolge=amerika&teknik=duz&malzeme=yun');
+  await expect(page.locator('.artifact-card')).toHaveCount(5);
+  await page.getByLabel('Kullanım ve eser türü').selectOption('ortu');
+  await expect(page.locator('.artifact-card')).toHaveCount(4);
+  await page.getByRole('link', { name: /Moki şeritli omuz örtüsü/ }).click();
+  await expect(page.getByRole('heading', { name: 'Kültürel bağlam' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Müze yorumu' })).toHaveAttribute('href', 'https://clevelandart.org/art/1921.564');
+  await page.getByRole('link', { name: 'Moki şeritleri', exact: true }).click();
+  await expect(page.getByText(/Moki’nin kökeni belirsizdir/)).toBeVisible();
+});

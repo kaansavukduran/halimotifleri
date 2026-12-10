@@ -19,6 +19,7 @@ export function renderAtlas(query: URLSearchParams) {
   const selected = regions.find(region => region.id === filter.region) ?? regions[0];
   const period = periods.find(item => item.id === filter.period) ?? periods[2];
   const material = catalog().filter(record => record.region === selected.id);
+  const photos = material.filter(record => record.image).length;
 
   return `
   <div class="section-heading"><div><p class="kicker">YERLER VE DÖNEMLER</p><h1>Dünya Halı Atlası</h1><p>Bir bölge ya da dönem seçerek dokuma geleneklerini keşfet.</p></div><a href="#/eserler" class="button secondary">Tüm eserler <span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
@@ -36,6 +37,7 @@ export function renderAtlas(query: URLSearchParams) {
     </div>
     <div class="atlas-detail">
       <h2>${selected.title}</h2><p>${selected.description}</p>
+      <p class="muted">${photos ? `Koleksiyonda ${photos} fotoğraflı eser.` : 'Bu bölge için koleksiyona henüz fotoğraf eklenmedi.'}</p>
       <p class="text-link">${sourceLink(sources[selected.source].url, 'Bölgenin kaynağı')}</p>
       ${material.length ? `<a class="button secondary" href="#/eserler?bolge=${selected.id}">Bölgenin ${material.length} eserini gör</a>` : ''}
     </div>
