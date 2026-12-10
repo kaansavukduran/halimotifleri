@@ -1,0 +1,1080 @@
+[
+  {
+    "id": 6643019,
+    "name": "commons-6643019.jpg",
+    "title": "File:Small pattern Holbein carpet Anatolia 16th century.jpg",
+    "region": "anadolu",
+    "source": "https://commons.wikimedia.org/wiki/File:Small_pattern_Holbein_carpet_Anatolia_16th_century.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/5/58/Small_pattern_Holbein_carpet_Anatolia_16th_century.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "metadata": {
+      "DateTime": {
+        "value": "2009-04-27 19:55:30",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Small pattern Holbein carpet Anatolia 16th century",
+        "source": "mediawiki-metadata"
+      },
+      "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+      },
+      "Categories": {
+        "value": "Small Pattern Holbein Carpet in the Museum für Islamische Kunst (Berlin)|Taken with Sony DSC-T10|Files with no machine-readable author|PD-old-100-expired|PD-Art (PD-old-100-expired)|Artworks with Wikidata item|Artworks with known accession number|Template Unknown (artist)|CC-PD-Mark|Artworks with accession number from Wikidata|Artworks with Wikidata item missing genre|PD-Art missing SDC copyright status|PD-old missing SDC copyright status",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "ImageDescription": {
+        "value": "Type I small-pattern Holbein carpet, Anatolia, 16th century <span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"//commons.wikimedia.org/wiki/File:Small_pattern_Holbein_carpet_Anatolia_16th_century.jpg#ooui-php-4\" title=\"Edit this at Structured Data on Commons\"><img alt=\"Edit this at Structured Data on Commons\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>",
+        "source": "commons-desc-page"
+      },
+      "Credit": {
+        "value": "Rosamond Mack \"Bazaar to Plaza\", p.79",
+        "source": "commons-desc-page"
+      },
+      "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+      },
+      "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+      }
+    },
+    "sourceText": "== {{int:filedesc}} ==\n{{Art photo\n|wikidata=Q107632326\n|Description={{en|1=Small_pattern_Holbein_carpet_Anatolia_16th_century}}\n|Source=Rosamond Mack \"Bazaar to Plaza\", p.79\n|Artist={{unknown|artist}}\n|Date=\n|Permission=\n|other_versions=\n}}\n\n== {{int:license-header}} ==\n{{PD-Art|PD-old-100-expired}}\n\n[[Category:Small Pattern Holbein Carpet in the Museum für Islamische Kunst (Berlin)]]\n[[Category:Taken with Sony DSC-T10]]"
+  },
+  {
+    "id": 60894260,
+    "name": "commons-60894260.jpg",
+    "title": "File:Holbein Ezine Carpet MET 204477.jpg",
+    "region": "anadolu",
+    "source": "https://commons.wikimedia.org/wiki/File:Holbein_Ezine_Carpet_MET_204477.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Holbein_Ezine_Carpet_MET_204477.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC0",
+    "metadata": {
+      "DateTime": {
+        "value": "2017-07-11 23:08:34",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "<div class=\"fn\">\nHolbein Ezine Carpet</div>",
+        "source": "commons-desc-page"
+      },
+      "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+      },
+      "Categories": {
+        "value": "CC-Zero|Files with no machine-readable author|Artworks without Wikidata item|Artworks with known accession number|Images from Metropolitan Museum of Art|GWToolset Batch Upload|Holbein carpet - Turkey - MET - Accession Number 1974.149.24",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "ImageDescription": {
+        "value": "<div class=\"description\">\n<dl><dt>Carpet; Textiles-Rugs</dt></dl></div>",
+        "source": "commons-desc-page"
+      },
+      "DateTimeOriginal": {
+        "value": "probably early 19th century",
+        "source": "commons-desc-page"
+      },
+      "Credit": {
+        "value": "This file was donated to Wikimedia Commons as part of a project by the <a href=\"//commons.wikimedia.org/wiki/Commons:Met\" title=\"Commons:Met\">Metropolitan Museum of Art</a>. See the <a rel=\"nofollow\" class=\"external text\" href=\"https://metmuseum.org/about-the-met/policies-and-documents/image-resources\">Image and Data Resources Open Access Policy</a>",
+        "source": "commons-desc-page"
+      },
+      "Permission": {
+        "value": "<table style=\"width:100%; clear:both; text-align:center; margin:0.5em auto; background-color:var(--background-color-neutral-subtle, #f8f9fa); border: 2px solid var(--border-color-subtle, #c8ccd1); padding: 0; border-spacing: 8px; color:var(--color-base, #202122);\" dir=\"ltr\" class=\"layouttemplate licensetpl\" lang=\"en\">\n<tbody><tr>\n<td style=\"width:90px;\" rowspan=\"2\"><span class=\"skin-invert\" typeof=\"mw:File\"><span title=\"Creative Commons\"><img alt=\"Creative Commons\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Cc.logo.circle.svg/40px-Cc.logo.circle.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"28\" height=\"28\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Cc.logo.circle.svg/60px-Cc.logo.circle.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"64\" data-file-height=\"64\"></span></span> <span class=\"skin-invert\" typeof=\"mw:File\"><span title=\"CC-Zero\"><img alt=\"CC-Zero\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Cc-zero.svg/40px-Cc-zero.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"28\" height=\"28\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Cc-zero.svg/60px-Cc-zero.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"64\" data-file-height=\"64\"></span></span>\n</td>\n<td>This file is made available under the <a href=\"https://en.wikipedia.org/wiki/en:Creative_Commons\" class=\"extiw\" title=\"w:en:Creative Commons\">Creative Commons</a> <a href=\"https://creativecommons.org/publicdomain/zero/1.0/deed.en\" class=\"extiw\" title=\"ccorg:publicdomain/zero/1.0/deed.en\">CC0 1.0 Universal Public Domain Dedication</a>.\n</td></tr>\n<tr style=\"text-align:left;\">\n<td>The person who associated a work with this deed has dedicated the work to the <a href=\"https://en.wikipedia.org/wiki/en:public_domain\" class=\"extiw\" title=\"w:en:public domain\">public domain</a> by waiving all of their rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.\n<p><span class=\"licensetpl_link\" style=\"display:none;\">http://creativecommons.org/publicdomain/zero/1.0/deed.en</span><span class=\"licensetpl_short\" style=\"display:none;\">CC0</span><span class=\"licensetpl_long\" style=\"display:none;\">Creative Commons Zero, Public Domain Dedication</span><span class=\"licensetpl_link_req\" style=\"display:none;\">false</span><span class=\"licensetpl_attr_req\" style=\"display:none;\">false</span>\n</p>\n</td></tr></tbody></table>",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "LicenseShortName": {
+        "value": "CC0",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "UsageTerms": {
+        "value": "Creative Commons Zero, Public Domain Dedication",
+        "source": "commons-desc-page"
+      },
+      "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "LicenseUrl": {
+        "value": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "commons-desc-page"
+      },
+      "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "License": {
+        "value": "cc0",
+        "source": "commons-templates",
+        "hidden": ""
+      }
+    },
+    "sourceText": "=={{int:filedesc}}==\n\n{{Artwork\n |artist             = \n |author             = \n |title              = Holbein Ezine Carpet\n |description        = ; Carpet; Textiles-Rugs\n |object type        = \n |date               = probably early 19th century\n |medium             = Wool (warp, weft and pile); symmetrically knotted pile\n |dimensions         = Rug: L. 68 in. (172.7 cm)\n        W. 60 3/4 in. (154.3 cm)\n       Wt. 21 lbs. (9.5 kg) with cradle\n |institution        = {{Institution:Metropolitan Museum of Art}}\n |department         = Islamic Art\n |accession number   = 1974.149.24\n |place of creation  = \n |place of discovery = \n |object history     = \n |exhibition history = \n |credit line        = Bequest of Joseph V. McMullan, 1973\n |inscriptions       = \n |notes              = \n |references         = \n |source             = https://www.metmuseum.org/art/collection/search/452576{{Template:TheMet}}\n |permission         = {{Cc-zero}}\n |other_versions     = \n |wikidata           =  \n |other_fields       = \n}}\n\n\n{{Uploaded with GWToolset\n | gwtoolset-title = Holbein Ezine Carpet MET 204477\n | gwtoolset-url-to-the-media-file = http://images.metmuseum.org/CRDImages/is/original/204477.jpg\n}}\n\n\n\n<!-- <metadata_mapped_json>{\"accession number\":\"1974.149.24\",\"artist\":\"\",\"author\":null,\"credit line\":\"Bequest of Joseph V. McMullan, 1973\",\"date\":\"probably early 19th century\",\"demo\":null,\"department\":\"Islamic Art\",\"description\":\"; Carpet; Textiles-Rugs\",\"dimensions\":\"Rug: L. 68 in. (172.7 cm)\\n        W. 60 3\\/4 in. (154.3 cm)\\n       Wt. 21 lbs. (9.5 kg) with cradle\",\"exhibition history\":null,\"inscriptions\":null,\"institution\":\"Metropolitan Museum of Art, New York, NY\",\"medium\":\"Wool (warp, weft and pile); symmetrically knotted pile\",\"notes\":null,\"object history\":null,\"object type\":null,\"other_fields\":null,\"other_versions\":null,\"permission\":null,\"place of creation\":null,\"place of discovery\":null,\"references\":null,\"source\":\"http:\\/\\/www.metmuseum.org\\/art\\/collection\\/search\\/452576\",\"strict\":null,\"title\":\"Holbein Ezine Carpet\",\"wikidata\":\"\",\"wikidata_cat\":null,\"gwtoolset-title\":\"Holbein Ezine Carpet MET 204477\",\"gwtoolset-url-to-the-media-file\":\"http:\\/\\/images.metmuseum.org\\/CRDImages\\/is\\/original\\/204477.jpg\"}</metadata_mapped_json> -->\n\n<!-- <metadata_raw>\n&lt;row&gt;\n    &lt;City/&gt;\n    &lt;Dimensions&gt;Rug: L. 68 in. (172.7 cm)\n        W. 60 3/4 in. (154.3 cm)\n       Wt. 21 lbs. (9.5 kg) with cradle&lt;/Dimensions&gt;\n    &lt;Title&gt;Holbein Ezine Carpet&lt;/Title&gt;\n    &lt;Artist_Role/&gt;\n    &lt;Object_Number&gt;1974.149.24&lt;/Object_Number&gt;\n    &lt;Object_End_Date&gt;1825&lt;/Object_End_Date&gt;\n    &lt;State/&gt;\n    &lt;Metadata_Date&gt;3/27/2017 8:00:06 AM&lt;/Metadata_Date&gt;\n    &lt;Department&gt;Islamic Art&lt;/Department&gt;\n    &lt;Dynasty/&gt;\n    &lt;Medium&gt;Wool (warp, weft and pile); symmetrically knotted pile&lt;/Medium&gt;\n    &lt;Locale/&gt;\n    &lt;Is_Public_Domain&gt;True&lt;/Is_Public_Domain&gt;\n    &lt;Repository&gt;Metropolitan Museum of Art, New York, NY&lt;/Repository&gt;\n    &lt;Culture/&gt;\n    &lt;Object_Begin_Date&gt;1800&lt;/Object_Begin_Date&gt;\n    &lt;Reign/&gt;\n    &lt;Artist_Prefix/&gt;\n    &lt;Rights_and_Reproduction/&gt;\n    &lt;Object_Name&gt;Carpet&lt;/Object_Name&gt;\n    &lt;Artist_Display_Name/&gt;\n    &lt;Geography_Type&gt;Attributed to&lt;/Geography_Type&gt;\n    &lt;Object_Date&gt;probably early 19th century&lt;/Object_Date&gt;\n    &lt;Country&gt;Northwest Turkey&lt;/Country&gt;\n    &lt;Region/&gt;\n    &lt;Artist_End_Date/&gt;\n    &lt;Artist_Display_Bio/&gt;\n    &lt;Is_Highlight&gt;False&lt;/Is_Highlight&gt;\n    &lt;Artist_Nationality/&gt;\n    &lt;Portfolio/&gt;\n    &lt;River/&gt;\n    &lt;Artist_Alpha_Sort/&gt;\n    &lt;Credit_Line&gt;Bequest of Joseph V. McMullan, 1973&lt;/Credit_Line&gt;\n    &lt;Classification&gt;Textiles-Rugs&lt;/Classification&gt;\n    &lt;Excavation/&gt;\n    &lt;Period/&gt;\n    &lt;Locus/&gt;\n    &lt;County/&gt;\n    &lt;Link_Resource&gt;http://www.metmuseum.org/art/collection/search/452576&lt;/Link_Resource&gt;\n    &lt;Subregion/&gt;\n    &lt;Artist_Begin_Date/&gt;\n    &lt;Object_ID&gt;452576&lt;/Object_ID&gt;\n    &lt;Artist_Suffix/&gt;\n    &lt;Image_Url&gt;http://images.metmuseum.org/CRDImages/is/original/204477.jpg&lt;/Image_Url&gt;\n    &lt;wikidata/&gt;\n    &lt;Filename&gt;Holbein Ezine Carpet MET 204477&lt;/Filename&gt;\n&lt;/row&gt;\n</metadata_raw> -->\n\n\n\n\n[[Category:Holbein carpet - Turkey - MET - Accession Number 1974.149.24]]"
+  },
+  {
+    "id": 60925133,
+    "name": "commons-60925133.jpg",
+    "title": "File:'Holbein' Carpet MET DP329384.jpg",
+    "region": "anadolu",
+    "source": "https://commons.wikimedia.org/wiki/File:%27Holbein%27_Carpet_MET_DP329384.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/2/2c/%27Holbein%27_Carpet_MET_DP329384.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC0",
+    "metadata": {
+      "DateTime": {
+        "value": "2017-07-12 02:56:53",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "<div class=\"fn\">\n'Holbein' Carpet</div>",
+        "source": "commons-desc-page"
+      },
+      "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+      },
+      "Categories": {
+        "value": "CC-Zero|Files with no machine-readable author|Artworks without Wikidata item|Artworks with known accession number|Images from Metropolitan Museum of Art|GWToolset Batch Upload|Holbein carpet - Turkey - MET - Accession Number 2009.458.1",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "ImageDescription": {
+        "value": "<div class=\"description\">\n<dl><dt>Carpet; Textiles-Rugs</dt></dl></div>",
+        "source": "commons-desc-page"
+      },
+      "DateTimeOriginal": {
+        "value": "15th–16th century",
+        "source": "commons-desc-page"
+      },
+      "Credit": {
+        "value": "This file was donated to Wikimedia Commons as part of a project by the <a href=\"//commons.wikimedia.org/wiki/Commons:Met\" title=\"Commons:Met\">Metropolitan Museum of Art</a>. See the <a rel=\"nofollow\" class=\"external text\" href=\"https://metmuseum.org/about-the-met/policies-and-documents/image-resources\">Image and Data Resources Open Access Policy</a>",
+        "source": "commons-desc-page"
+      },
+      "Permission": {
+        "value": "<table style=\"width:100%; clear:both; text-align:center; margin:0.5em auto; background-color:var(--background-color-neutral-subtle, #f8f9fa); border: 2px solid var(--border-color-subtle, #c8ccd1); padding: 0; border-spacing: 8px; color:var(--color-base, #202122);\" dir=\"ltr\" class=\"layouttemplate licensetpl\" lang=\"en\">\n<tbody><tr>\n<td style=\"width:90px;\" rowspan=\"2\"><span class=\"skin-invert\" typeof=\"mw:File\"><span title=\"Creative Commons\"><img alt=\"Creative Commons\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Cc.logo.circle.svg/40px-Cc.logo.circle.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"28\" height=\"28\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Cc.logo.circle.svg/60px-Cc.logo.circle.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"64\" data-file-height=\"64\"></span></span> <span class=\"skin-invert\" typeof=\"mw:File\"><span title=\"CC-Zero\"><img alt=\"CC-Zero\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Cc-zero.svg/40px-Cc-zero.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"28\" height=\"28\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Cc-zero.svg/60px-Cc-zero.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"64\" data-file-height=\"64\"></span></span>\n</td>\n<td>This file is made available under the <a href=\"https://en.wikipedia.org/wiki/en:Creative_Commons\" class=\"extiw\" title=\"w:en:Creative Commons\">Creative Commons</a> <a href=\"https://creativecommons.org/publicdomain/zero/1.0/deed.en\" class=\"extiw\" title=\"ccorg:publicdomain/zero/1.0/deed.en\">CC0 1.0 Universal Public Domain Dedication</a>.\n</td></tr>\n<tr style=\"text-align:left;\">\n<td>The person who associated a work with this deed has dedicated the work to the <a href=\"https://en.wikipedia.org/wiki/en:public_domain\" class=\"extiw\" title=\"w:en:public domain\">public domain</a> by waiving all of their rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.\n<p><span class=\"licensetpl_link\" style=\"display:none;\">http://creativecommons.org/publicdomain/zero/1.0/deed.en</span><span class=\"licensetpl_short\" style=\"display:none;\">CC0</span><span class=\"licensetpl_long\" style=\"display:none;\">Creative Commons Zero, Public Domain Dedication</span><span class=\"licensetpl_link_req\" style=\"display:none;\">false</span><span class=\"licensetpl_attr_req\" style=\"display:none;\">false</span>\n</p>\n</td></tr></tbody></table>",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "LicenseShortName": {
+        "value": "CC0",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "UsageTerms": {
+        "value": "Creative Commons Zero, Public Domain Dedication",
+        "source": "commons-desc-page"
+      },
+      "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "LicenseUrl": {
+        "value": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "commons-desc-page"
+      },
+      "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "License": {
+        "value": "cc0",
+        "source": "commons-templates",
+        "hidden": ""
+      }
+    },
+    "sourceText": "=={{int:filedesc}}==\n\n{{Artwork\n |artist             = \n |author             = \n |title              = &#39;Holbein&#39; Carpet\n |description        = ; Carpet; Textiles-Rugs\n |object type        = \n |date               = 15th–16th century\n |medium             = Wool; symmetrically (?) knotted pile\n |dimensions         = L. 109 in. x W. 80 in.\n |institution        = {{Institution:Metropolitan Museum of Art}}\n |department         = Islamic Art\n |accession number   = 2009.458.1\n |place of creation  = \n |place of discovery = \n |object history     = \n |exhibition history = \n |credit line        = Gift from the Collection of Hillary Black Dumas and Dr. D. Gilbert Dumas, 2009\n |inscriptions       = \n |notes              = \n |references         = \n |source             = https://www.metmuseum.org/art/collection/search/456970{{Template:TheMet}}\n |permission         = {{Cc-zero}}\n |other_versions     = \n |wikidata           =  \n |other_fields       = \n}}\n\n\n{{Uploaded with GWToolset\n | gwtoolset-title = &#39;Holbein&#39; Carpet MET DP329384\n | gwtoolset-url-to-the-media-file = http://images.metmuseum.org/CRDImages/is/original/DP329384.jpg\n}}\n\n\n\n<!-- <metadata_mapped_json>{\"accession number\":\"2009.458.1\",\"artist\":\"\",\"author\":null,\"credit line\":\"Gift from the Collection of Hillary Black Dumas and Dr. D. Gilbert Dumas, 2009\",\"date\":\"15th\\u201316th century\",\"demo\":null,\"department\":\"Islamic Art\",\"description\":\"; Carpet; Textiles-Rugs\",\"dimensions\":\"L. 109 in. x W. 80 in.\",\"exhibition history\":null,\"inscriptions\":null,\"institution\":\"Metropolitan Museum of Art, New York, NY\",\"medium\":\"Wool; symmetrically (?) knotted pile\",\"notes\":null,\"object history\":null,\"object type\":null,\"other_fields\":null,\"other_versions\":null,\"permission\":null,\"place of creation\":null,\"place of discovery\":null,\"references\":null,\"source\":\"http:\\/\\/www.metmuseum.org\\/art\\/collection\\/search\\/456970\",\"strict\":null,\"title\":\"'Holbein' Carpet\",\"wikidata\":\"\",\"wikidata_cat\":null,\"gwtoolset-title\":\"'Holbein' Carpet MET DP329384\",\"gwtoolset-url-to-the-media-file\":\"http:\\/\\/images.metmuseum.org\\/CRDImages\\/is\\/original\\/DP329384.jpg\"}</metadata_mapped_json> -->\n\n<!-- <metadata_raw>\n&lt;row&gt;\n    &lt;City/&gt;\n    &lt;Dimensions&gt;L. 109 in. x W. 80 in.&lt;/Dimensions&gt;\n    &lt;Title&gt;&#039;Holbein&#039; Carpet&lt;/Title&gt;\n    &lt;Artist_Role/&gt;\n    &lt;Object_Number&gt;2009.458.1&lt;/Object_Number&gt;\n    &lt;Object_End_Date&gt;1599&lt;/Object_End_Date&gt;\n    &lt;State/&gt;\n    &lt;Metadata_Date&gt;3/27/2017 8:00:06 AM&lt;/Metadata_Date&gt;\n    &lt;Department&gt;Islamic Art&lt;/Department&gt;\n    &lt;Dynasty/&gt;\n    &lt;Medium&gt;Wool; symmetrically (?) knotted pile&lt;/Medium&gt;\n    &lt;Locale/&gt;\n    &lt;Is_Public_Domain&gt;True&lt;/Is_Public_Domain&gt;\n    &lt;Repository&gt;Metropolitan Museum of Art, New York, NY&lt;/Repository&gt;\n    &lt;Culture/&gt;\n    &lt;Object_Begin_Date&gt;1400&lt;/Object_Begin_Date&gt;\n    &lt;Reign/&gt;\n    &lt;Artist_Prefix/&gt;\n    &lt;Rights_and_Reproduction/&gt;\n    &lt;Object_Name&gt;Carpet&lt;/Object_Name&gt;\n    &lt;Artist_Display_Name/&gt;\n    &lt;Geography_Type&gt;Country of Origin&lt;/Geography_Type&gt;\n    &lt;Object_Date&gt;15th–16th century&lt;/Object_Date&gt;\n    &lt;Country&gt;Turkey&lt;/Country&gt;\n    &lt;Region/&gt;\n    &lt;Artist_End_Date/&gt;\n    &lt;Artist_Display_Bio/&gt;\n    &lt;Is_Highlight&gt;False&lt;/Is_Highlight&gt;\n    &lt;Artist_Nationality/&gt;\n    &lt;Portfolio/&gt;\n    &lt;River/&gt;\n    &lt;Artist_Alpha_Sort/&gt;\n    &lt;Credit_Line&gt;Gift from the Collection of Hillary Black Dumas and Dr. D. Gilbert Dumas, 2009&lt;/Credit_Line&gt;\n    &lt;Classification&gt;Textiles-Rugs&lt;/Classification&gt;\n    &lt;Excavation/&gt;\n    &lt;Period/&gt;\n    &lt;Locus/&gt;\n    &lt;County/&gt;\n    &lt;Link_Resource&gt;http://www.metmuseum.org/art/collection/search/456970&lt;/Link_Resource&gt;\n    &lt;Subregion/&gt;\n    &lt;Artist_Begin_Date/&gt;\n    &lt;Object_ID&gt;456970&lt;/Object_ID&gt;\n    &lt;Artist_Suffix/&gt;\n    &lt;Image_Url&gt;http://images.metmuseum.org/CRDImages/is/original/DP329384.jpg&lt;/Image_Url&gt;\n    &lt;wikidata/&gt;\n    &lt;Filename&gt;&#039;Holbein&#039; Carpet MET DP329384&lt;/Filename&gt;\n&lt;/row&gt;\n</metadata_raw> -->\n\n\n\n\n[[Category:Holbein carpet - Turkey - MET - Accession Number 2009.458.1]]"
+  },
+  {
+    "id": 29446150,
+    "name": "commons-29446150.jpg",
+    "title": "File:Sarre Rug Swastika Konya-Seljuk-Ganzhorn-124.jpg",
+    "region": "anadolu",
+    "source": "https://commons.wikimedia.org/wiki/File:Sarre_Rug_Swastika_Konya-Seljuk-Ganzhorn-124.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Sarre_Rug_Swastika_Konya-Seljuk-Ganzhorn-124.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "metadata": {
+      "DateTime": {
+        "value": "2014-01-19 04:30:05",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Sarre Rug Swastika Konya-Seljuk-Ganzhorn-124",
+        "source": "mediawiki-metadata"
+      },
+      "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+      },
+      "Categories": {
+        "value": "Rugs and carpets|PD-Art (PD-old-100)|CC-PD-Mark|PD-Art missing SDC copyright status|PD-old missing SDC copyright status|Armenian rugs and carpets with Swastikas",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "ImageDescription": {
+        "value": "Sarre Rug Swastika Konya-Seljuk-Ganzhorn-124",
+        "source": "commons-desc-page"
+      },
+      "DateTimeOriginal": {
+        "value": "2013-11-06 13:13:25",
+        "source": "commons-desc-page"
+      },
+      "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://2.bp.blogspot.com/-PbyewKCnW4M/T6qM_TlRl4I/AAAAAAAAAk8/RMX-vdHkE-I/s1600/Seljuk-Ganzhorn-124.jpg\">Seljuk Ganzhorn 124</a>",
+        "source": "commons-desc-page"
+      },
+      "Artist": {
+        "value": "<p>Sarre Friedrich - Mittelalterliche Knüpfteppiche, Kunst und Handwerk. X,1907, pages 503-525.<br>\nSarre Friedrich - Erzeugnisse Islamischer Kunst. Volume 1-2,1907, Teil II, pages 51 and plates 22-25.<br>\n</p>\n<a rel=\"nofollow\" class=\"external text\" href=\"https://www.rugtracker.com/2012_05_01_archive.html\">www.rugtracker.com archive, 2012.05.01</a>",
+        "source": "commons-desc-page"
+      },
+      "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+      },
+      "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+      }
+    },
+    "sourceText": "=={{int:filedesc}}==\n{{Information\n|description={{en|1=Sarre Rug Swastika Konya-Seljuk-Ganzhorn-124}}\n|date=2013-11-06 13:13:25\n|source=[https://2.bp.blogspot.com/-PbyewKCnW4M/T6qM_TlRl4I/AAAAAAAAAk8/RMX-vdHkE-I/s1600/Seljuk-Ganzhorn-124.jpg Seljuk Ganzhorn 124]\n|author=Sarre Friedrich - Mittelalterliche Knüpfteppiche, Kunst und Handwerk. X,1907, pages 503-525.<br>\nSarre Friedrich - Erzeugnisse Islamischer Kunst. Volume 1-2,1907, Teil II, pages 51 and plates 22-25.<br>\n[https://www.rugtracker.com/2012_05_01_archive.html www.rugtracker.com archive, 2012.05.01]\n|permission=\n|other_versions=\n|other_fields=\n}}\n\n=={{int:license-header}}==\n{{PD-Art-100}}\n\n[[Category:Rugs and carpets]]\n[[Category:Armenian rugs and carpets with Swastikas]]"
+  },
+  {
+    "id": 29446151,
+    "name": "commons-29446151.jpg",
+    "title": "File:Sarre Rug Swastika Konya-Seljuk-Ganzhorn-5.jpg",
+    "region": "anadolu",
+    "source": "https://commons.wikimedia.org/wiki/File:Sarre_Rug_Swastika_Konya-Seljuk-Ganzhorn-5.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/2/21/Sarre_Rug_Swastika_Konya-Seljuk-Ganzhorn-5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "metadata": {
+      "DateTime": {
+        "value": "2013-11-06 09:32:17",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Sarre Rug Swastika Konya-Seljuk-Ganzhorn-5",
+        "source": "mediawiki-metadata"
+      },
+      "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+      },
+      "Categories": {
+        "value": "Rugs and carpets|PD-Art (PD-old-100)|CC-PD-Mark|PD-Art missing SDC copyright status|PD-old missing SDC copyright status|Armenian rugs and carpets with Swastikas",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "ImageDescription": {
+        "value": "Sarre Rug Swastika Konya-Seljuk-Ganzhorn-5",
+        "source": "commons-desc-page"
+      },
+      "DateTimeOriginal": {
+        "value": "2013-11-06 13:13:25",
+        "source": "commons-desc-page"
+      },
+      "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://1.bp.blogspot.com/-wUjocwdAlyg/T6lEr79uSII/AAAAAAAAAfE/ly0rg2KZQzM/s1600/konya+5.jpg\">Konya 5, 240x121 cms, Inventory Nr 688</a>",
+        "source": "commons-desc-page"
+      },
+      "Artist": {
+        "value": "<p>Sarre Friedrich - Mittelalterliche Knüpfteppiche, Kunst und Handwerk. X,1907, pages 503-525.<br>\nSarre Friedrich - Erzeugnisse Islamischer Kunst. Volume 1-2,1907, Teil II, pages 51 and plates 22-25.<br>\n</p>\n<a rel=\"nofollow\" class=\"external text\" href=\"https://www.rugtracker.com/2012_05_01_archive.html\">www.rugtracker.com archive, 2012.05.01</a>",
+        "source": "commons-desc-page"
+      },
+      "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+      },
+      "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+      }
+    },
+    "sourceText": "=={{int:filedesc}}==\n{{Information\n|description={{en|1=Sarre Rug Swastika Konya-Seljuk-Ganzhorn-5}}\n|date=2013-11-06 13:13:25\n|source=[https://1.bp.blogspot.com/-wUjocwdAlyg/T6lEr79uSII/AAAAAAAAAfE/ly0rg2KZQzM/s1600/konya+5.jpg Konya 5, 240x121 cms, Inventory Nr 688]\n|author=Sarre Friedrich - Mittelalterliche Knüpfteppiche, Kunst und Handwerk. X,1907, pages 503-525.<br>\nSarre Friedrich - Erzeugnisse Islamischer Kunst. Volume 1-2,1907, Teil II, pages 51 and plates 22-25.<br>\n[https://www.rugtracker.com/2012_05_01_archive.html www.rugtracker.com archive, 2012.05.01]\n|permission=\n|other_versions=\n|other_fields=\n}}\n\n=={{int:license-header}}==\n{{PD-Art-100}}\n\n[[Category:Rugs and carpets]]\n[[Category:Armenian rugs and carpets with Swastikas]]"
+  },
+  {
+    "id": 17243232,
+    "name": "commons-17243232.jpg",
+    "title": "File:Ardabil Carpet.jpg",
+    "region": "iran",
+    "source": "https://commons.wikimedia.org/wiki/File:Ardabil_Carpet.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/71/Ardabil_Carpet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "metadata": {
+      "DateTime": {
+        "value": "2013-12-27 23:51:53",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Ardabil Carpet",
+        "source": "mediawiki-metadata"
+      },
+      "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+      },
+      "Categories": {
+        "value": "Shamsa|Ardabil Carpet|Featured pictures on Wikipedia, English|PD-Art (PD-old-100)|Featured pictures on Wikipedia, Persian|Template Unknown (author)|CC-PD-Mark|Files with Assessments template missing SDC Commons no value quality assessment|Featured pictures on Wikipedia, Arabic",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "ImageDescription": {
+        "value": "Ardabil Carpet",
+        "source": "commons-desc-page"
+      },
+      "DateTimeOriginal": {
+        "value": "Completed in the mid-16th century.",
+        "source": "commons-desc-page"
+      },
+      "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external free\" href=\"http://www.vam.ac.uk/page/a/ardabil-carpet\">http://www.vam.ac.uk/page/a/ardabil-carpet</a>",
+        "source": "commons-desc-page"
+      },
+      "Artist": {
+        "value": "Unknown author<span style=\"display: none;\">Unknown author</span>dhdfhg",
+        "source": "commons-desc-page"
+      },
+      "Permission": {
+        "value": "<table cellspacing=\"8\" cellpadding=\"0\" style=\"clear:both; margin:0.5em auto; background-color: var(--background-color-interactive, #f0f0f0); color: inherit; border: 2px solid var(--border-color-subtle, #e0e0e0); width:100%;\" class=\"layouttemplate\" dir=\"ltr\" lang=\"en\">\n<tbody><tr>\n<td>\n<div class=\"center\">This is a faithful photographic reproduction of a two-dimensional, <a href=\"//commons.wikimedia.org/wiki/Public_domain\" class=\"mw-redirect\" title=\"Public domain\">public domain</a> work of art. The work of art itself is in the public domain for the following reason:</div>\n<div dir=\"auto\">\n<table class=\"licensetpl\" style=\"display:none\">\n<tbody><tr>\n<td><span class=\"licensetpl_short\">Public domain</span><span class=\"licensetpl_long\">Public domain</span><span class=\"licensetpl_link_req\">false</span><span class=\"licensetpl_attr_req\">false</span>\n</td></tr></tbody></table>\n<table style=\"width: 100%; clear: both; margin: 0.5em auto; background-color: var(--background-color-progressive-subtle, #f7f8ff); color: var(--color-base, #202122); border: var(--border-subtle, 2px solid #8888aa); border-spacing: 8px; padding: 0px;\" dir=\"ltr\" class=\"layouttemplate\" lang=\"en\">\n<tbody><tr>\n<td rowspan=\"2\"><span typeof=\"mw:File\"><span title=\"Public domain\"><img alt=\"Public domain\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/120px-PD-icon.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"64\" height=\"64\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/250px-PD-icon.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"196\" data-file-height=\"196\"></span></span>\n</td>\n<td>\n<p>This work is in the <b><a href=\"https://en.wikipedia.org/wiki/public_domain\" class=\"extiw\" title=\"en:public domain\">public domain</a></b> in its country of origin and other countries and areas where the <a href=\"https://en.wikipedia.org/wiki/List_of_countries%27_copyright_lengths\" class=\"extiw\" title=\"w:List of countries' copyright lengths\">copyright term</a> is the author's <b>life plus 100 years or fewer</b>.\n</p>\n<hr><span typeof=\"mw:File\"><span><img src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/40px-Dialog-warning.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"25\" height=\"25\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/60px-Dialog-warning.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"48\" data-file-height=\"48\"></span></span> <small>You must also include a <a href=\"//commons.wikimedia.org/wiki/Commons:Copyright_tags/Country-specific_tags#United_States_of_America\" title=\"Commons:Copyright tags/Country-specific tags\">United States public domain tag</a> to indicate why this work is in the public domain in the United States.<div class=\"navigation-not-searchable\"></div></small>\n</td></tr>\n<tr>\n<td colspan=\"2\" style=\"text-align:center;font-size:x-small;line-height:140%;\"><a href=\"https://creativecommons.org/publicdomain/mark/1.0/deed.en\" class=\"extiw\" title=\"ccorg:publicdomain/mark/1.0/deed.en\">This file has been identified as being free of known restrictions under copyright law, including all related and neighboring rights.</a>\n</td></tr></tbody></table><span class=\"licensetpl_link\" style=\"display:none;\">https://creativecommons.org/publicdomain/mark/1.0/</span><span class=\"licensetpl_short\" style=\"display:none;\">PDM</span><span class=\"licensetpl_long\" style=\"display:none;\">Creative Commons Public Domain Mark 1.0</span><span class=\"licensetpl_link_req\" style=\"display:none;\">false</span><span class=\"licensetpl_attr_req\" style=\"display:none;\">false</span>\n</div>\n<div class=\"center\">The official position taken by the Wikimedia Foundation is that \"<i>faithful reproductions of two-dimensional public domain works of art are public domain</i>\".<br><b>This photographic reproduction is therefore also considered to be in the public domain in the United States.</b> In other jurisdictions, re-use of this content may be restricted; <b>see <a href=\"//commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs\" title=\"Commons:Reuse of PD-Art photographs\">Reuse of PD-Art photographs</a> for details.</b></div> \n</td></tr></tbody></table>",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+      },
+      "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+      }
+    },
+    "sourceText": "{{Information\n|Description=\n{{ar|سجَّاد أعجميَّة أردبيليَّة}}\n{{en|Ardabil Carpet}}\n|Source=http://www.vam.ac.uk/page/a/ardabil-carpet\n|Date=Completed in the mid-16th century.\n|Author={{unknown|author}}dhdfhg\n|Permission={{PD-Art-100}}\n|other_versions= [[File:ShikhSafiAzerbaijanCarpet.jpg]]\n}}\n{{Assessments|fawiki=1|fawiki-nom=Ardabil Carpet.jpg|enwiki=1|enwiki-nom=Ardabil Carpet.jpg|arwiki=1|arwiki-nom=سجادة أعجمية أردبيلية}}\n\n[[Category:Ardabil Carpet]]\n[[Category:Shamsa]]"
+  },
+  {
+    "id": 27305189,
+    "name": "commons-27305189.jpg",
+    "title": "File:Ardabil Carpet LACMA 53.50.2 (1 of 8).jpg",
+    "region": "iran",
+    "source": "https://commons.wikimedia.org/wiki/File:Ardabil_Carpet_LACMA_53.50.2_(1_of_8).jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Ardabil_Carpet_LACMA_53.50.2_%281_of_8%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "metadata": {
+      "DateTime": {
+        "value": "2013-07-18 01:13:56",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "<div class=\"fn\">\nArdabil Carpet (image 1 of 8)</div>",
+        "source": "commons-desc-page"
+      },
+      "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+      },
+      "Categories": {
+        "value": "Taken with Canon EOS 5D Mark II|Files with no machine-readable author|Shamsa|Artworks without Wikidata item|Artworks with known accession number|Images from LACMA uploaded by Fæ|Public domain images from the Los Angeles County Museum of Art|Images from LACMA uploaded by Fæ (check needed)|Textiles in the Los Angeles County Museum of Art|Persian art in the Los Angeles County Museum of Art|Ardabil Carpet, LACMA",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "ImageDescription": {
+        "value": "<br>\n<dl><dd>Iran, Tabriz, Islamic; Safavid, dated 1539-40 (A.H. 946)</dd>\n<dd>Textiles; carpets</dd>\n<dd>Knotted pile in wool on a silk foundation</dd>\n<dd>Gift of J. Paul Getty (53.50.2)</dd>\n<dd><a rel=\"nofollow\" class=\"external text\" href=\"http://www.lacma.org/art/collection/costume-and-textiles\">Costume and Textiles</a></dd></dl>",
+        "source": "commons-desc-page"
+      },
+      "DateTimeOriginal": {
+        "value": "Dated 1539-40 (A.H. 946)",
+        "source": "commons-desc-page"
+      },
+      "Credit": {
+        "value": "<ul><li>Image: <a rel=\"nofollow\" class=\"external free\" href=\"http://collections.lacma.org/sites/default/files/remote_images/piction/ma-31977291-O3.jpg\">http://collections.lacma.org/sites/default/files/remote_images/piction/ma-31977291-O3.jpg</a></li>\n<li>Gallery: <a rel=\"nofollow\" class=\"external free\" href=\"https://collections.lacma.org/node/230372\">https://collections.lacma.org/node/230372</a> <bdi lang=\"en\" dir=\"ltr\" title=\"archived on 18 June 2013 at the Wayback Machine\"><a rel=\"nofollow\" class=\"external text\" href=\"https://web.archive.org/web/20130618082928/http%3A//collections.lacma.org%3A80/node/230372\">archive copy</a> at the <span lang=\"en\" dir=\"ltr\"><a href=\"https://en.wikipedia.org/wiki/Wayback_Machine\" class=\"extiw\" title=\"en:Wayback Machine\"><span lang=\"en\" dir=\"ltr\">Wayback Machine</span></a></span></bdi></li></ul>",
+        "source": "commons-desc-page"
+      },
+      "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+      },
+      "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+      }
+    },
+    "sourceText": "\n=={{int:filedesc}}==\n{{artwork\n|title=Ardabil Carpet (image 1 of 8)\n|description={{en|<br>\n:Iran, Tabriz, Islamic; Safavid, dated 1539-40 (A.H. 946)\n:Textiles; carpets\n:Knotted pile in wool on a silk foundation\n:Gift of J. Paul Getty (53.50.2)\n:[http://www.lacma.org/art/collection/costume-and-textiles Costume and Textiles]\n}}\n|accession number=53.50.2\n|artist=\n|date=Dated 1539-40 (A.H. 946)\n|dimensions=283 x 157 1/2 in. (718.82 x 400.05 cm)\n|source=\n*Image: http://collections.lacma.org/sites/default/files/remote_images/piction/ma-31977291-O3.jpg\n*Gallery: https://collections.lacma.org/node/230372 {{Wayback|url=http%3A//collections.lacma.org%3A80/node/230372|date=20130618082928}}\n|institution={{Institution:Los Angeles County Museum of Art}}\n|permission=\n|other_versions=\n[[File:Ardabil Carpet LACMA 53.50.2 (2 of 8).jpg|220px|left]]\n[[File:Ardabil Carpet LACMA 53.50.2 (3 of 8).jpg|220px|left]]\n[[File:Ardabil Carpet LACMA 53.50.2 (4 of 8).jpg|220px|left]]\n[[File:Ardabil Carpet LACMA 53.50.2 (5 of 8).jpg|220px|left]]\n[[File:Ardabil Carpet LACMA 53.50.2 (6 of 8).jpg|220px|left]]\n[[File:Ardabil Carpet LACMA 53.50.2 (7 of 8).jpg|220px|left]]\n[[File:Ardabil Carpet LACMA 53.50.2 (8 of 8).jpg|220px|left]]\n}}\n\n=={{int:license-header}}==\n{{PD-LACMA}}\n[[Category:Textiles in the Los Angeles County Museum of Art]]\n[[Category:Images from LACMA uploaded by Fæ]]\n[[Category:Images from LACMA uploaded by Fæ (check needed)]]\n[[Category:Ardabil Carpet, LACMA]]\n[[Category:Persian art in the Los Angeles County Museum of Art]]\n[[Category:Shamsa]]\n[[Category:Taken with Canon EOS 5D Mark II]]"
+  },
+  {
+    "id": 52034412,
+    "name": "commons-52034412.jpg",
+    "title": "File:Copy of ardabil carpet.jpg",
+    "region": "iran",
+    "source": "https://commons.wikimedia.org/wiki/File:Copy_of_ardabil_carpet.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/1/15/Copy_of_ardabil_carpet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC BY-SA 4.0",
+    "metadata": {
+      "DateTime": {
+        "value": "2016-10-03 16:52:28",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Copy of ardabil carpet",
+        "source": "mediawiki-metadata"
+      },
+      "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+      },
+      "Categories": {
+        "value": "Sheikh Safi al-Din Khānegāh and Shrine Ensemble|Self-published work|Images from Wiki Loves Monuments 2016|Cultural heritage monuments in Iran with known IDs|Uploaded via Campaign:wlm-ir|Images from Wiki Loves Monuments 2016 in Iran|Images from Wiki Loves Monuments in Ardabil|Iran photographs taken on 2012-02-12",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "ImageDescription": {
+        "value": "This is a photo of a monument in Iran identified by the ID",
+        "source": "commons-desc-page"
+      },
+      "DateTimeOriginal": {
+        "value": "2012-02-12 11:04:48",
+        "source": "commons-desc-page"
+      },
+      "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+      },
+      "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Pilaazak&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Pilaazak (page does not exist)\">Hamidreza Hasani</a>",
+        "source": "commons-desc-page"
+      },
+      "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "commons-desc-page"
+      },
+      "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "commons-desc-page"
+      },
+      "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "License": {
+        "value": "cc-by-sa-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+      }
+    },
+    "sourceText": "=={{int:filedesc}}==\n{{Information\n|description={{fa|1=مقبره شیخ صفی‌الدین و بناهای متعلق آن}}{{Cultural Heritage Iran|64}}\n|date=2012-02-12 11:04:48\n|source={{own}}\n|author=[[User:Pilaazak|Hamidreza Hasani]]\n|permission=\n|other versions=\n}}\n\n=={{int:license-header}}==\n{{self|cc-by-sa-4.0}}\n\n{{Wiki Loves Monuments 2016|ir}}\n\n[[Category:Sheikh Safi al-Din Khānegāh and Shrine Ensemble]]\n[[Category:Uploaded via Campaign:wlm-ir]]\n[[Category:Iran photographs taken on 2012-02-12]]"
+  },
+  {
+    "id": 146044736,
+    "name": "commons-146044736.jpg",
+    "title": "File:Wagner Garden Carpet, Burrell Gollection.jpg",
+    "region": "iran",
+    "source": "https://commons.wikimedia.org/wiki/File:Wagner_Garden_Carpet,_Burrell_Gollection.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Wagner_Garden_Carpet%2C_Burrell_Gollection.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "metadata": {
+      "DateTime": {
+        "value": "2024-03-03 22:56:41",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "<div class=\"fn\">\n<div style=\"font-weight:bold;display:inline-block;\"><div style=\"display:inline-block\" dir=\"ltr\" lang=\"en\"><i>The Wagner Garden Carpet <span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"https://www.wikidata.org/wiki/Q124733912#P1476\" title=\"Edit this at Wikidata\"><img alt=\"Edit this at Wikidata\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span></i></div></div><div style=\"display: none;\">title QS:P1476,en:\"The Wagner Garden Carpet <span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"https://www.wikidata.org/wiki/Q124733912#P1476\" title=\"Edit this at Wikidata\"><img alt=\"Edit this at Wikidata\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>\"</div><div style=\"display: none;\">label QS:Len,\"The Wagner Garden Carpet <span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"https://www.wikidata.org/wiki/Q124733912#P1476\" title=\"Edit this at Wikidata\"><img alt=\"Edit this at Wikidata\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>\"</div></div>",
+        "source": "commons-desc-page"
+      },
+      "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+      },
+      "Categories": {
+        "value": "Safavid art|Files with no machine-readable author|Burrell Collection|Rugs and carpets of Kerman|PD-Art (PD-old-70)|Artworks with Wikidata item|Artworks with known accession number|Pages with complex technique templates|CC-PD-Mark|Artworks with accession number from Wikidata|Artworks with Wikidata item missing genre|Garden carpets",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "DateTimeOriginal": {
+        "value": "17<sup>th</sup> century<div style=\"display: none;\">date QS:P,+1650-00-00T00:00:00Z/7</div> <span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"https://www.wikidata.org/wiki/Q124733912#P571\" title=\"Edit this at Wikidata\"><img alt=\"Edit this at Wikidata\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>",
+        "source": "commons-desc-page"
+      },
+      "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.metmuseum.org/blogs/now-at-the-met/2018/eternal-springtime-wagner-garden-carpet\">Metropolitan Museum of Art</a>",
+        "source": "commons-desc-page"
+      },
+      "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+      },
+      "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+      }
+    },
+    "sourceText": "== {{int:filedesc}} ==\n{{Artwork\n |artist             = \n |author             = \n |title              =\n |description        = \n |date               =\n |medium             =\n |dimensions         = \n |institution        =\n |department         =\n |place of discovery =\n |object history     =\n |exhibition history =\n |credit line        =\n |inscriptions       =\n |notes              =\n |accession number   =\n |place of creation  =\n |source             = [https://www.metmuseum.org/blogs/now-at-the-met/2018/eternal-springtime-wagner-garden-carpet Metropolitan Museum of Art]\n |permission         =\n |other_versions     =\n |references         =\n |wikidata           = Q124733912\n}}\n== {{int:license-header}} ==\n{{PD-Art|PD-old-70}}\n[[Category:Garden carpets]]\n[[Category:Burrell Collection]]\n[[Category:Rugs and carpets of Kerman]]\n[[Category:Safavid art]]"
+  },
+  {
+    "id": 159765510,
+    "name": "commons-159765510.jpg",
+    "title": "File:Wagner Garden Carpet, Burrell collection - geograph.org.uk - 7391426.jpg",
+    "region": "iran",
+    "source": "https://commons.wikimedia.org/wiki/File:Wagner_Garden_Carpet,_Burrell_collection_-_geograph.org.uk_-_7391426.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/76/Wagner_Garden_Carpet%2C_Burrell_collection_-_geograph.org.uk_-_7391426.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC BY-SA 2.0",
+    "metadata": {
+      "DateTime": {
+        "value": "2025-02-14 21:28:02",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Wagner Garden Carpet, Burrell collection - geograph.org.uk - 7391426",
+        "source": "mediawiki-metadata"
+      },
+      "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+      },
+      "Categories": {
+        "value": "Images from Geograph Britain and Ireland|Eastwood (civil parish)",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "GPSLatitude": {
+        "value": "55.831148",
+        "source": "commons-desc-page"
+      },
+      "GPSLongitude": {
+        "value": "-4.306988",
+        "source": "commons-desc-page"
+      },
+      "GPSMapDatum": {
+        "value": "WGS-84",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "ImageDescription": {
+        "value": "Wagner Garden Carpet, Burrell collection <span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"//commons.wikimedia.org/wiki/File:Wagner_Garden_Carpet,_Burrell_collection_-_geograph.org.uk_-_7391426.jpg#ooui-php-4\" title=\"Edit this at Structured Data on Commons\"><img alt=\"Edit this at Structured Data on Commons\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>",
+        "source": "commons-desc-page"
+      },
+      "DateTimeOriginal": {
+        "value": "2023-01-24",
+        "source": "commons-desc-page"
+      },
+      "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.geograph.org.uk/photo/7391426\">Geograph Britain and Ireland</a> <span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"//commons.wikimedia.org/wiki/File:Wagner_Garden_Carpet,_Burrell_collection_-_geograph.org.uk_-_7391426.jpg#P7482\" title=\"Edit this at Structured Data on Commons\"><img alt=\"Edit this at Structured Data on Commons\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>",
+        "source": "commons-desc-page"
+      },
+      "Artist": {
+        "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.geograph.org.uk/profile/3462\">Oliver Dixon</a> <span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"//commons.wikimedia.org/wiki/File:Wagner_Garden_Carpet,_Burrell_collection_-_geograph.org.uk_-_7391426.jpg#P170\" title=\"Edit this at Structured Data on Commons\"><img alt=\"Edit this at Structured Data on Commons\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>",
+        "source": "commons-desc-page"
+      },
+      "LicenseShortName": {
+        "value": "CC BY-SA 2.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 2.0",
+        "source": "commons-desc-page"
+      },
+      "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Attribution": {
+        "value": "<i>Wagner Garden Carpet, Burrell collection</i> by Oliver Dixon",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "commons-desc-page"
+      },
+      "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "License": {
+        "value": "cc-by-sa-2.0",
+        "source": "commons-templates",
+        "hidden": ""
+      }
+    },
+    "sourceText": "{{Geograph from structured data}}\n[[Category:Eastwood (civil parish)]]"
+  },
+  {
+    "id": 30052152,
+    "name": "commons-30052152.jpg",
+    "title": "File:Old Qashqai Tribal Rug, Eastern Anatolia. CL Lane Collection.jpg",
+    "region": "iran",
+    "source": "https://commons.wikimedia.org/wiki/File:Old_Qashqai_Tribal_Rug,_Eastern_Anatolia._CL_Lane_Collection.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Old_Qashqai_Tribal_Rug%2C_Eastern_Anatolia._CL_Lane_Collection.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC BY-SA 3.0",
+    "metadata": {
+      "DateTime": {
+        "value": "2013-12-08 01:50:43",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Old Qashqai Tribal Rug, Eastern Anatolia. CL Lane Collection",
+        "source": "mediawiki-metadata"
+      },
+      "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+      },
+      "Categories": {
+        "value": "Qashqai people|Self-published work|Tribal rugs",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "ImageDescription": {
+        "value": "Old Qashqai Tribal Rug, Eastern Anatolia.  CL Lane Collection\nPhoto: Jan Cadoret",
+        "source": "commons-desc-page"
+      },
+      "DateTimeOriginal": {
+        "value": "2013-12-07 17:49:45",
+        "source": "commons-desc-page"
+      },
+      "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+      },
+      "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Cllane4&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Cllane4 (page does not exist)\">Cllane4</a>",
+        "source": "commons-desc-page"
+      },
+      "LicenseShortName": {
+        "value": "CC BY-SA 3.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "commons-desc-page"
+      },
+      "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "commons-desc-page"
+      },
+      "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "License": {
+        "value": "cc-by-sa-3.0",
+        "source": "commons-templates",
+        "hidden": ""
+      }
+    },
+    "sourceText": "=={{int:filedesc}}==\n{{Information\n|description={{en|1=Old Qashqai Tribal Rug, Eastern Anatolia.  CL Lane Collection\nPhoto: Jan Cadoret}}\n|date=2013-12-07 17:49:45\n|source={{own}}\n|author=[[User:Cllane4|Cllane4]]\n|permission=\n|other_versions=\n|other_fields=\n}}\n\n=={{int:license-header}}==\n{{self|cc-by-sa-3.0}}\n\n[[Category:Qashqai people]]\n[[Category:Tribal rugs]]"
+  },
+  {
+    "id": 27835652,
+    "name": "commons-27835652.jpg",
+    "title": "File:Armenian Dragon Rug Vishapagorg Kazak 193x122 1892 Chondoresk Karabagh Kar994.jpg",
+    "region": "kafkasya",
+    "source": "https://commons.wikimedia.org/wiki/File:Armenian_Dragon_Rug_Vishapagorg_Kazak_193x122_1892_Chondoresk_Karabagh_Kar994.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Armenian_Dragon_Rug_Vishapagorg_Kazak_193x122_1892_Chondoresk_Karabagh_Kar994.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "metadata": {
+      "DateTime": {
+        "value": "2013-08-22 18:05:42",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Armenian Dragon Rug Vishapagorg Kazak 193x122 1892 Chondoresk Karabagh Kar994",
+        "source": "mediawiki-metadata"
+      },
+      "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+      },
+      "Categories": {
+        "value": "Carpets of Nagorno-Karabakh|Rugs and carpets of Armenia|PD-Art (PD-old-100)|CC-PD-Mark|PD-Art missing SDC copyright status|PD-old missing SDC copyright status|Armenian rugs and carpets with Swastikas",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "ImageDescription": {
+        "value": "<a href=\"https://en.wikipedia.org/wiki/Armenian_Carpet#Development_of_Armenian_carpet_and_rug_weaving\" class=\"extiw\" title=\"en:Armenian Carpet\">Armenian Dragon Rug, Vishapagorg</a>, 193x122, 1892, <a href=\"https://en.wikipedia.org/wiki/Khndzoresk\" class=\"extiw\" title=\"en:Khndzoresk\">Chondoresk</a>, <a href=\"https://en.wikipedia.org/wiki/Karabakh\" class=\"extiw\" title=\"en:Karabakh\">Karabagh</a>",
+        "source": "commons-desc-page"
+      },
+      "DateTimeOriginal": {
+        "value": "2013-08-22 19:28:08",
+        "source": "commons-desc-page"
+      },
+      "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external text\" href=\"http://www.persiancarpetguide.com/sw-asia/Rugs/Caucasian/Karabagh/Kar994.htm\">Armenian Dragon Rug, Vishapagorg Kazak, 193x122,1892, Chondoresk, Karabagh, Kar994</a>",
+        "source": "commons-desc-page"
+      },
+      "Artist": {
+        "value": "<a rel=\"nofollow\" class=\"external text\" href=\"http://www.persiancarpetguide.com/sw-asia/Rugs/Caucasian/Karabagh/Cloud_Band_Kazak_Khondzoresk_Rugs.htm\">Guide to Antique Armenian Cloudband Kazak Rugs from Khondzoresk, Karabagh</a>",
+        "source": "commons-desc-page"
+      },
+      "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+      },
+      "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+      }
+    },
+    "sourceText": "=={{int:filedesc}}==\n{{Information\n|description={{en|1=[[:en:Armenian Carpet#Development of Armenian carpet and rug weaving|Armenian Dragon Rug, Vishapagorg]], 193x122, 1892, [[:en:Khndzoresk|Chondoresk]], [[:en:Karabakh|Karabagh]]}}\n|date=2013-08-22 19:28:08\n|source=[http://www.persiancarpetguide.com/sw-asia/Rugs/Caucasian/Karabagh/Kar994.htm Armenian Dragon Rug, Vishapagorg Kazak, 193x122,1892, Chondoresk, Karabagh, Kar994]\n|author=[http://www.persiancarpetguide.com/sw-asia/Rugs/Caucasian/Karabagh/Cloud_Band_Kazak_Khondzoresk_Rugs.htm Guide to Antique Armenian Cloudband Kazak Rugs from Khondzoresk, Karabagh]\n|permission=\n|other_versions=\n|other_fields=\n}}\n\n=={{int:license-header}}==\n{{PD-Art-100}}\n\n[[Category:Carpets of Nagorno-Karabakh]]\n[[Category:Rugs and carpets of Armenia]]\n[[Category:Armenian rugs and carpets with Swastikas]]"
+  },
+  {
+    "id": 108822419,
+    "name": "commons-108822419.jpg",
+    "title": "File:Berber carpet from Morocco.jpg",
+    "region": "kuzey-afrika",
+    "source": "https://commons.wikimedia.org/wiki/File:Berber_carpet_from_Morocco.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/2/23/Berber_carpet_from_Morocco.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "metadata": {
+      "DateTime": {
+        "value": "2009-01-31 13:30:20",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Berber carpet from Morocco",
+        "source": "mediawiki-metadata"
+      },
+      "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+      },
+      "Categories": {
+        "value": "Self-published work|PD-self|Berber carpets",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "ImageDescription": {
+        "value": "Handmade Berber carpet from Morocco.jpg\nFree image. Self-made.",
+        "source": "commons-desc-page"
+      },
+      "DateTimeOriginal": {
+        "value": "2009-01-31",
+        "source": "commons-desc-page"
+      },
+      "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+      },
+      "Artist": {
+        "value": "<a href=\"https://en.wikipedia.org/wiki/User:Amazigh_Man\" class=\"extiw\" title=\"w:User:Amazigh Man\">Amazigh_Man</a> (<a href=\"https://en.wikipedia.org/wiki/User_talk:Amazigh_Man\" class=\"extiw\" title=\"w:User talk:Amazigh Man\">talk</a>) (<a href=\"https://en.wikipedia.org/wiki/Special:ListFiles/Amazigh_Man\" class=\"extiw\" title=\"w:Special:ListFiles/Amazigh Man\">Uploads</a>)",
+        "source": "commons-desc-page"
+      },
+      "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "UsageTerms": {
+        "value": "Public domain",
+        "source": "commons-desc-page"
+      },
+      "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+      }
+    },
+    "sourceText": "<!--This file was moved here using FileImporter from https://en.wikipedia.org/wiki/File:Berber_carpet_from_Morocco.jpg-->\n{{Information\n| description = {{en|\nHandmade Berber carpet from Morocco.jpg\n\nFree image. Self-made.}}\n\n| source      = {{own}}\n| date        = 2009-01-31\n| author      = [[:w:User:Amazigh_Man|Amazigh_Man]] ([[:w:User talk:Amazigh_Man|talk]]) ([[:w:Special:ListFiles/Amazigh_Man|Uploads]])\n}}\n== {{int:filedesc}} ==\nHandmade Berber carpet from Morocco.jpg\n\nFree image. Self-made.\n== {{int:license-header}} ==\n{{PD-self|date=January 2009}}\n[[Category:Berber carpets]]"
+  }
+]
