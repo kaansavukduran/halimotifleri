@@ -1,16 +1,16 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 
-const target = 'museum-source/commons';
+const target = 'museum-source/commons-africa';
 const api = 'https://commons.wikimedia.org/w/api.php';
 const userAgent = 'HaliMotifleri/1.0 (https://github.com/kaansavukduran/halimotifleri; educational museum catalog)';
 const searches = [
-  ['dogu-asya', 'Chinese carpet museum'],
-  ['dogu-asya', 'Tibetan rug museum'],
-  ['dogu-asya', 'incategory:"Carpets of China"'],
-  ['kuzey-afrika', 'Moroccan rug museum'],
-  ['kuzey-afrika', 'Egyptian Mamluk carpet museum'],
-  ['kuzey-afrika', 'Tunisian carpet rug'],
-  ['kuzey-afrika', 'incategory:"Carpets of Morocco"'],
+  ['kuzey-afrika', 'intitle:Mamluk carpet'],
+  ['kuzey-afrika', 'incategory:"Mamluk carpets"'],
+  ['kuzey-afrika', 'intitle:Mamluk intitle:rug'],
+  ['kuzey-afrika', 'intitle:Zemmour rug OR carpet'],
+  ['kuzey-afrika', 'intitle:Moroccan intitle:carpet'],
+  ['kuzey-afrika', 'incategory:"Rugs and carpets of Morocco"'],
+  ['kuzey-afrika', 'incategory:"Rugs and carpets of Tunisia"'],
 ];
 const files = new Map();
 await mkdir(target, { recursive: true });
