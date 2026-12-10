@@ -1,0 +1,275 @@
+import { escape, readStorage, writeStorage } from './dom';
+import { blank, columns, palette, rows, techniques, transition, validState, type Action, type Pattern, type State, type Technique } from './model.ts';
+
+const key = 'halimotifleri.atolye.v1';
+const diamond: Pattern = [
+  [2, 2, 2, 1, 1, 2, 2, 2],
+  [2, 2, 1, 0, 0, 1, 2, 2],
+  [2, 1, 0, 4, 4, 0, 1, 2],
+  [2, 2, 1, 0, 0, 1, 2, 2],
+  [2, 2, 2, 1, 1, 2, 2, 2],
+];
+const stripe: Pattern = [[2, 2, 2, 2, 2, 2, 2, 2], [1, 1, 0, 0, 0, 0, 1, 1], [2, 2, 2, 2, 2, 2, 2, 2]];
+const patterns: Record<Technique, Pattern> = { symmetric: diamond, asymmetric: diamond, flat: stripe };
+
+const parts = {
+  frame: { name: 'Gövde', description: 'Tahta çerçeve, tezgâhın üst ve alt kirişlerini taşır. Çözgü ipleri iki kirişi birbirine bağlar.' },
+  warp: { name: 'Çözgü', description: 'Tezgâh boyunca gergin duran ipler. Düğümler burada iki komşu çözgü ipliğine bağlanır.' },
+  weft: { name: 'Atkı', description: 'Çözgüler arasından enine geçen iplik. Düğümlü halıda her düğüm sırasının ardından zemin atkısı geçirilir.' },
+  pile: { name: 'Hav', description: 'Düğümlerin yüzeye çıkan uçları. Boyları kesilerek yüzey düzlenir. Düz dokumada düğümlü hav oluşmaz.' },
+};
+export type Part = keyof typeof parts;
+export type View = 'front' | 'angle' | 'section';
+
+type Renderer = { draw: (state: State, selected: Part, view: View, technique: Technique) => void; destroy: () => void; };
+
+export function mountWorkshop(root: HTMLElement, startingTechnique?: string, initialPattern?: string) {
+  const initial: Technique | undefined = Object.hasOwn(techniques, startingTechnique ?? '') ? startingTechnique as Technique : undefined;
+  const archive = readStorage<unknown>(key, null);
+  const previous = archive && typeof archive === 'object' ? archive as { technique?: Technique; guided?: boolean; state?: unknown; pattern?: string } : null;
+  let technique = initial ?? (previous?.technique && Object.hasOwn(techniques, previous.technique) ? previous.technique : 'symmetric');
+  let guided = initial ? true : previous?.guided !== false;
+  const selectedPattern = initialPattern === 'stripe' ? 'stripe' : initial ? '' : previous?.pattern;
+  let pattern = guided ? (selectedPattern === 'stripe' ? stripe : patterns[technique]) : undefined;
+  const canRestore = previous?.technique === technique && previous.guided === guided
+    && (!initial || (previous.pattern || '') === selectedPattern)
+    && validState(previous.state) && previous.state.row <= (pattern?.length ?? rows);
+  let state = canRestore && validState(previous?.state) ? previous.state : blank();
+  let history: State[] = [];
+  let color = 0;
+  let part: Part = 'warp';
+  let view: View = 'angle';
+  let renderer: Renderer | undefined;
+  let disposed = false;
+  let currentScene = '2d';
+
+  root.innerHTML = `
+  <div class="section-heading"><div><p class="kicker">UYGULAMALI DERS</p><h1>Dokuma Atölyesi</h1><p>İplikleri incele, bir sıra doku ve desenin nasıl oluştuğunu gör.</p></div></div>
+  <div class="workshop-layout">
+    <section class="studio">
+      <div class="studio-bar">
+        <div class="segmented" role="group" aria-label="Görselleştirme">
+          <button data-scene="2d" aria-pressed="true">2B kesit</button>
+          <button data-scene="3d" aria-pressed="false">3B tezgâh</button>
+        </div>
+        <div class="segmented" role="group" aria-label="Bakış açısı">
+          <button data-view="front" aria-pressed="false">Ön</button>
+          <button data-view="angle" aria-pressed="true">Açılı</button>
+          <button data-view="section" aria-pressed="false">Kesit</button>
+        </div>
+      </div>
+      <div class="studio-visual" id="loom-visual"></div>
+      <div class="studio-parts" role="group" aria-label="Tezgâh parçaları">
+        ${Object.entries(parts).map(([id, item]) => `<button type="button" data-part="${id}" aria-pressed="${part === id}">${item.name}</button>`).join('')}
+      </div>
+      <p class="part-info" id="part-info"></p>
+    </section>
+    <section class="studio controls">
+      <div class="workshop-settings">
+        <label>Teknik<select id="technique">${Object.entries(techniques).map(([id, title]) => `<option value="${id}" ${id === technique ? 'selected' : ''}>${title}</option>`).join('')}</select></label>
+        <label>Çalışma<select id="work-mode"><option value="guided" ${guided ? 'selected' : ''}>Rehberli</option><option value="free" ${guided ? '' : 'selected'}>Serbest</option></select></label>
+      </div>
+      <p id="work-step" class="work-step"></p>
+      <div class="palette" role="group" aria-label="İplik rengi">
+        ${palette.map((item, index) => `<button type="button" data-color="${index}" aria-label="${item.name}" title="${item.name}" aria-pressed="${color === index}" style="--swatch:${item.hex}"></button>`).join('')}
+      </div>
+      <div class="weave-grid" id="weave-grid" role="group" aria-label="Desen ızgarası">${Array.from({ length: rows }, (_, displayRow) => {
+        const row = rows - 1 - displayRow;
+        return Array.from({ length: columns }, (_, column) => `<button type="button" data-row="${row}" data-cell="${column}"></button>`).join('');
+      }).join('')}</div>
+      <div class="work-actions"><button class="button secondary" data-action="weft">Atkıyı geçir</button><button class="button primary" data-action="beat">Sırayı sıkıştır</button></div>
+      <p id="feedback" class="feedback" role="status"></p>
+      <div class="work-utilities"><button type="button" data-action="undo">Geri al</button><button type="button" data-action="reset">Baştan başla</button></div>
+    </section>
+  </div>
+  <p class="studio-caption">Öğretim modeli. Her renkli kutu, seçilen tekniğin bir desen konumunu temsil eder. Düz dokuma alıştırmasında renkli atkılardan sonra sabitleyici geçişi simgeler.</p>
+  <dialog id="reset-dialog"><form method="dialog"><h2>Dokuma yeniden başlasın mı?</h2><p>Şu anki desen silinecek.</p><div class="work-actions"><button class="button secondary" value="cancel" autofocus>Vazgeç</button><button class="button primary" value="reset">Baştan başla</button></div></form></dialog>`;
+
+  const visual = root.querySelector<HTMLElement>('#loom-visual')!;
+  const step = root.querySelector<HTMLElement>('#work-step')!;
+  const feedback = root.querySelector<HTMLElement>('#feedback')!;
+  const info = root.querySelector<HTMLElement>('#part-info')!;
+  const resetDialog = root.querySelector<HTMLDialogElement>('#reset-dialog')!;
+  const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-cell]'));
+  let pendingReset: (() => void) | undefined;
+
+  function paint() {
+    const limit = pattern?.length ?? rows;
+    const done = state.row >= limit;
+    step.textContent = done ? 'Desen tamamlandı' : `${state.row + 1} / ${limit}. sıra · ${state.weft ? 'Sırayı sıkıştır' : state.grid[state.row].includes(null) ? 'Renkleri yerleştir' : 'Atkıyı geçir'}`;
+    for (const cell of buttons) {
+      const row = Number(cell.dataset.row);
+      const column = Number(cell.dataset.cell);
+      cell.hidden = row >= limit;
+      const colorIndex = state.grid[row][column];
+      const suggested = pattern?.[row]?.[column];
+      cell.classList.toggle('current', !done && row === state.row);
+      cell.style.setProperty('--cell', colorIndex === null ? (suggested === undefined ? '#eee1ce' : palette[suggested].hex + '43') : palette[colorIndex].hex);
+      cell.setAttribute('aria-disabled', String(row !== state.row || state.weft || done));
+      cell.setAttribute('aria-label', `${row + 1}. sıra, ${column + 1}. konum, ${colorIndex !== null ? palette[colorIndex].name : suggested !== undefined ? 'hedef ' + palette[suggested].name : 'boş'}`);
+      cell.tabIndex = !done && row === state.row ? 0 : -1;
+    }
+    root.querySelector<HTMLButtonElement>('[data-action="undo"]')!.disabled = history.length === 0;
+    info.innerHTML = `<strong>${parts[part].name}</strong> ${parts[part].description}`;
+    root.querySelectorAll<HTMLButtonElement>('[data-part]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.part === part)));
+    root.querySelectorAll<HTMLButtonElement>('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
+    if (renderer) renderer.draw(state, part, view, technique);
+    if (currentScene === '2d') visual.innerHTML = loomDiagram(state, part, view, technique);
+  }
+
+  function save() {
+    return writeStorage(key, { technique, guided, pattern: selectedPattern || '', state });
+  }
+
+  async function setScene(scene: string) {
+    currentScene = scene;
+    root.querySelectorAll<HTMLButtonElement>('[data-scene]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.scene === scene)));
+    if (scene === '2d') {
+      renderer?.destroy();
+      renderer = undefined;
+      paint();
+      return;
+    }
+    if (renderer) return;
+    visual.textContent = '3B tezgâh yükleniyor…';
+    try {
+      const { makeLoom } = await import('./three');
+      if (disposed || currentScene !== '3d' || renderer) return;
+      visual.replaceChildren();
+      renderer = makeLoom(visual, (value) => { part = value; paint(); });
+      paint();
+    } catch {
+      if (disposed || currentScene !== '3d') return;
+      await setScene('2d');
+      feedback.textContent = '3B görüntü kullanılamıyor. Aynı dokumaya 2B kesitte devam edebilirsin.';
+    }
+  }
+
+  function run(action: Action) {
+    const result = transition(state, action, technique, pattern);
+    if (result.state !== state) {
+      const focusedCell = document.activeElement instanceof HTMLButtonElement && document.activeElement.hasAttribute('data-cell');
+      history.push(state);
+      state = result.state;
+      const saved = save();
+      paint();
+      if (focusedCell && state.row >= (pattern?.length ?? rows)) step.focus();
+      feedback.textContent = result.message + (saved ? '' : ' Tarayıcı kaydına erişilemiyor.');
+      return;
+    }
+    feedback.textContent = result.message;
+  }
+
+  function reset(callback: () => void) {
+    if (state.row === 0 && state.grid[0].every(cell => cell === null)) { callback(); return; }
+    pendingReset = callback;
+    resetDialog.returnValue = '';
+    resetDialog.showModal();
+  }
+
+  resetDialog.addEventListener('close', () => {
+    if (resetDialog.returnValue === 'reset') pendingReset?.();
+    pendingReset = undefined;
+    root.querySelector<HTMLSelectElement>('#technique')!.value = technique;
+    root.querySelector<HTMLSelectElement>('#work-mode')!.value = guided ? 'guided' : 'free';
+  });
+
+  function restart(nextTechnique = technique, nextGuided = guided) {
+    technique = nextTechnique;
+    guided = nextGuided;
+    pattern = guided ? (selectedPattern === 'stripe' ? stripe : patterns[technique]) : undefined;
+    state = blank();
+    history = [];
+    const saved = save();
+    paint();
+    feedback.textContent = saved ? 'Tezgâh hazır.' : 'Tezgâh hazır. Tarayıcı kaydına erişilemiyor.';
+  }
+
+  step.tabIndex = -1;
+  root.addEventListener('click', (event) => {
+    const target = (event.target as Element).closest<HTMLButtonElement>('button');
+    if (!target || target.closest('dialog')) return;
+    if (target.dataset.scene) void setScene(target.dataset.scene);
+    if (target.dataset.view) { view = target.dataset.view as View; paint(); }
+    if (target.dataset.part) { part = target.dataset.part as Part; paint(); }
+    if (target.dataset.color) {
+      color = Number(target.dataset.color);
+      root.querySelectorAll<HTMLButtonElement>('[data-color]').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.color) === color)));
+    }
+    if (target.hasAttribute('data-cell') && Number(target.dataset.row) === state.row && !state.weft) run({ kind: 'place', column: Number(target.dataset.cell), color });
+    switch (target.dataset.action) {
+      case 'weft': run({ kind: 'weft' }); break;
+      case 'beat': run({ kind: 'beat' }); break;
+      case 'undo': {
+        const prior = history.pop();
+        if (prior) { state = prior; save(); paint(); feedback.textContent = 'Son işlem geri alındı.'; }
+        break;
+      }
+      case 'reset': reset(() => restart()); break;
+    }
+  });
+
+  root.querySelector<HTMLSelectElement>('#technique')!.addEventListener('change', (event) => {
+    const value = (event.target as HTMLSelectElement).value as Technique;
+    reset(() => restart(value));
+  });
+  root.querySelector<HTMLSelectElement>('#work-mode')!.addEventListener('change', (event) => {
+    const value = (event.target as HTMLSelectElement).value === 'guided';
+    reset(() => restart(technique, value));
+  });
+
+  paint();
+  return () => { disposed = true; renderer?.destroy(); };
+}
+
+function loomDiagram(state: State, selected: Part, view: View, technique: Technique) {
+  if (view === 'section') return sectionDiagram(state, selected, technique);
+  const slant = view === 'angle' ? 42 : 0;
+  const line = (x: number, y: number, toX: number, toY: number, stroke: string, width: number) =>
+    `<path d="M${x} ${y}L${toX} ${toY}" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round"/>`;
+  const offset = (x: number) => (x - 108) * slant / 373;
+  const color = (id: Part, normal: string) => selected === id ? '#bb572f' : normal;
+  const cords = Array.from({ length: 16 }, (_, index) => {
+    const x = 126 + index * 22;
+    return line(x, 75 - offset(x), x, 305 - offset(x), color('warp', '#b39773'), 2);
+  }).join('');
+  const fabric = state.grid.map((row, index) => row.map((item, column) => {
+    if (item === null) return '';
+    const x = 120 + column * 44;
+    const y = 297 - index * 23;
+    return `<path d="M${x},${y - offset(x)}l44,${-44 * slant / 373}v-22l-44,${44 * slant / 373}Z" fill="${palette[item].hex}" opacity=".92"/>`;
+  }).join('')).join('');
+  const weft = state.grid.map((_, index) => index < state.row || (index === state.row && state.weft)
+    ? line(120, 276 - index * 23, 472, 276 - index * 23 - slant, color('weft', '#f0d3a2'), 3) : '').join('');
+  return `<svg viewBox="0 0 600 380" role="img" aria-label="${escape(`${techniques[technique]} tezgâhı, ${parts[selected].name} seçili`)}">
+    <ellipse cx="300" cy="347" rx="216" ry="17" fill="#6f4730" opacity=".10"/>
+    ${line(91, 68, 91, 334, '#69452e', 23)} ${line(490, 68 - slant, 490, 334 - slant, '#69452e', 23)}
+    ${line(75, 335, 130, 335, '#65432e', 19)} ${line(465, 335 - slant, 532, 335 - slant, '#65432e', 19)}
+    ${line(97, 63, 486, 63 - slant, color('frame', '#9a6745'), 24)}
+    ${line(97, 310, 486, 310 - slant, color('frame', '#9a6745'), 24)}
+    ${line(98, 55, 484, 55 - slant, '#d1a06f', 2)}
+    ${line(98, 302, 484, 302 - slant, '#d1a06f', 2)}
+    ${cords}${fabric}${weft}
+    ${selected === 'pile' && technique !== 'flat' ? '<text x="300" y="368" text-anchor="middle" fill="#614233" font-size="13">Hav yapısını görmek için Kesit görünümünü aç.</text>' : ''}
+    <circle cx="90" cy="64" r="4" fill="#4e3527"/><circle cx="488" cy="${63 - slant}" r="4" fill="#4e3527"/>
+  </svg>`;
+}
+
+function sectionDiagram(state: State, selected: Part, technique: Technique) {
+  const filled = [...state.grid].reverse().find(row => row.some(color => color !== null));
+  const pileColor = filled?.find(color => color !== null) ?? 0;
+  const yarn = selected === 'pile' ? '#a94436' : palette[pileColor].hex;
+  const warp = selected === 'warp' ? '#bd703e' : '#a78a67';
+  const weft = selected === 'weft' ? '#a94436' : '#41606b';
+  return `<svg viewBox="0 0 600 380" role="img" aria-label="${escape(`${techniques[technique]} iplik kesiti`)}">
+    <path d="M108 258H495M108 267H495" stroke="#aa8e6d" stroke-width="3" stroke-dasharray="3 7"/>
+    <path d="M100 205H500" stroke="${weft}" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="240" cy="205" r="26" fill="${warp}" stroke="#6e513b" stroke-width="3"/>
+    <circle cx="360" cy="205" r="26" fill="${warp}" stroke="#6e513b" stroke-width="3"/>
+    ${technique === 'flat'
+      ? `<path d="M99 206Q146 206 190 230T282 205T329 178T414 205H503" fill="none" stroke="${weft}" stroke-width="12" stroke-linecap="round"/>`
+      : `<path d="${technique === 'symmetric' ? 'M286 94V165q0 76-46 77t-42-48q10-37 42-32l61 20 59-20q32-5 42 32 4 49-42 48t-46-77V94' : 'M294 94v79q0 70-51 70t-45-55q11-43 55-25l70 24q38 23 70-13v-80'}" fill="none" stroke="${yarn}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`}
+    <text x="300" y="315" text-anchor="middle" fill="#614233" font-size="19" font-weight="650">${techniques[technique]}</text>
+    <text x="300" y="342" text-anchor="middle" fill="#745a46" font-size="14">İki çözgü çevresinde büyütülmüş iplik yolu</text>
+  </svg>`;
+}

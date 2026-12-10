@@ -1,0 +1,146 @@
+import data from './artifacts.json';
+
+export const sources = {
+  artic: { title: 'Art Institute of Chicago · Koleksiyon verisi', url: 'https://github.com/art-institute-of-chicago/api-data' },
+  rights: { title: 'Art Institute of Chicago · Açık erişim ilkesi', url: 'https://www.artic.edu/open-access' },
+  met: { title: 'The Met · Islamic Carpets', url: 'https://www.metmuseum.org/essays/islamic-carpets' },
+  court: { title: 'The Met · Carpets from the Islamic World, 1600–1800', url: 'https://www.metmuseum.org/essays/carpets-from-the-islamic-world-1600-1800' },
+  design: { title: 'The Met · Study of Islamic Art and the History of the Carpet', url: 'https://www.metmuseum.org/essays/the-study-of-islamic-art-and-the-history-of-the-carpet' },
+  vam: { title: 'V&A · The Ardabil Carpet', url: 'https://www.vam.ac.uk/articles/the-ardabil-carpet' },
+  pazyryk: { title: 'Hermitage · Pazyryk Carpet', url: 'https://www.hermitagemuseum.org/wps/portal/hermitage/digital-collection/25.+Archaeological+Artifacts/879870' },
+  textile: { title: 'The Textile Museum · Textile Learning Center', url: 'https://museum.gwu.edu/textile-learning-center' },
+  navajo: { title: 'Art Institute of Chicago · Germantown Eye-Dazzler Rug', url: 'https://www.artic.edu/artworks/155968' },
+  ria: { title: 'Art Institute of Chicago · Ryijy / Rya', url: 'https://www.artic.edu/artworks/12821' },
+  pillars: { title: 'Art Institute of Chicago · Buddhist temple column carpet', url: 'https://www.artic.edu/artworks/149376' },
+  maghreb: { title: 'The Met · The Art of the Almoravid and Almohad Periods', url: 'https://www.metmuseum.org/essays/the-art-of-the-almoravid-and-almohad-periods-ca-1060-1269' },
+} as const;
+
+export type SourceId = keyof typeof sources;
+
+export interface Region {
+  id: string;
+  title: string;
+  coordinates: [number, number];
+  description: string;
+  source: SourceId;
+}
+export const regions: Region[] = [
+  { id: 'anadolu', title: 'Anadolu', coordinates: [480, 144], description: 'Uşak adıyla anılan eserlerde büyük madalyonlu düzenler ve seccade kompozisyonları görülebilir. Anadolu halılarının bazı düzenleri Avrupa resimlerine de yansımıştır.', source: 'met' },
+  { id: 'iran', title: 'İran', coordinates: [531, 164], description: 'Safevî döneminden günümüze ulaşan örneklerde büyük madalyonlar, çiçekli zeminler ve hayvan figürleri öne çıkar. Erdebil halısında dokunmuş bir kitabe tarihlemeye yardımcı olur.', source: 'vam' },
+  { id: 'kafkasya', title: 'Kafkasya', coordinates: [513, 127], description: 'Şirvan kilimleri ve Karabağ düğümlü halıları, yakın bölgelerde farklı dokuma yapılarının kullanıldığını gösterir.', source: 'artic' },
+  { id: 'orta-asya', title: 'Orta Asya', coordinates: [572, 105], description: 'Altaylardaki bir kurgandan çıkarılan Pazyryk halısı, erken düğümlü dokuma için önemli bir arkeolojik örnektir. Buluntu yeri üretim yerini tek başına belirlemez.', source: 'pazyryk' },
+  { id: 'guney-asya', title: 'Güney Asya', coordinates: [605, 189], description: 'Babür sarayı döneminde Hindistan’da üretilen halılarda bitkisel desenler ve kırmızı zeminler görülür. Saray atölyeleri ve bölgesel üretim aynı tarih içinde farklı örnekler verir.', source: 'court' },
+  { id: 'dogu-asya', title: 'Doğu Asya', coordinates: [697, 153], description: 'Budist tapınakları için hazırlanmış sütun halıları, dokumanın yer döşemesi dışında mimari bir kullanımını gösterir.', source: 'pillars' },
+  { id: 'kuzey-afrika', title: 'Kuzey Afrika', coordinates: [425, 199], description: 'Mağrip, Atlas Dağları ve çevresindeki dokuma gelenekleri bölgeye ve topluluğa göre değişir. Halı, çadır dokuması ve örtü farklı kullanım biçimleridir.', source: 'textile' },
+  { id: 'avrupa', title: 'Avrupa', coordinates: [435, 106], description: 'İskandinav rya örnekleri, uzun havlı dokumaların farklı kullanım alanlarından birini gösterir. Avrupa koleksiyonlarında ayrıca masa için hazırlanmış dokumalar bulunur.', source: 'ria' },
+  { id: 'amerika', title: 'Amerika', coordinates: [165, 179], description: 'Diné dokumalarında “Eye-Dazzler” olarak adlandırılan bazı örnekler, canlı renklerle tekrar eden geometrik düzenler kurar. Yerli dokuma gelenekleri topluluklara göre incelenmelidir.', source: 'navajo' },
+];
+
+export interface Artifact {
+  id: string;
+  museumId: number;
+  title: string;
+  sourceTitle: string;
+  accession: string;
+  region: string | null;
+  motifs: string[];
+  source: string;
+  image?: Photo;
+  back?: Photo;
+  details?: MuseumDetails;
+  marks?: Mark[];
+}
+
+export interface Photo {
+  url: string;
+  width: number;
+  height: number;
+  alt: string;
+  rights: 'CC0';
+  credit: string;
+}
+
+export interface Mark {
+  motif: string;
+  x: number;
+  y: number;
+  label: string;
+  note: string;
+  source: string;
+}
+
+export interface MuseumDetails {
+  date: string;
+  start: number | null;
+  end: number | null;
+  place: string;
+  medium: string;
+  dimensions: string;
+}
+
+export const artifacts: Artifact[] = data;
+
+export const periods = [
+  { id: 'early', start: -600, end: 500, title: 'Erken örnekler', text: 'Altaylardaki Pazyryk buluntusu, korunmuş bir düğümlü halının antik dünyada var olduğunu gösterir.', source: 'pazyryk' },
+  { id: 'middle', start: 501, end: 1499, title: 'Orta Çağ', text: 'Anadolu’dan günümüze kalan erken İslam dönemi halıları ve Avrupa resimlerindeki örnekler, dolaşım tarihini anlamaya yardım eder.', source: 'met' },
+  { id: 'court', start: 1500, end: 1799, title: 'Saray atölyeleri', text: 'Osmanlı, Safevî ve Babür çevrelerinde saray siparişleri teknik ve desen çeşitliliğine katkı sağladı.', source: 'court' },
+  { id: 'exchange', start: 1800, end: 1899, title: 'Pazarlar ve dolaşım', text: 'İhracat ve ticaret, bazı üretim merkezlerinde ölçü, renk ve kompozisyon tercihlerine yansıdı.', source: 'met' },
+  { id: 'modern', start: 1900, end: 2026, title: 'Modern üretim', text: 'Ev ve atölye dokumasının yanında fabrikada dokuma ve tufting gibi yöntemler günümüz halı üretiminde yer alır.', source: 'textile' },
+] as const;
+
+export interface Motif {
+  id: string;
+  title: string;
+  form: string;
+  note: string;
+  source: SourceId;
+  drawing: string;
+}
+
+export const motifs: Motif[] = [
+  { id: 'madalyon', title: 'Madalyon', form: 'Zeminin ortasında ölçü ve yön duygusu veren büyük merkez biçimi.', note: 'Erdebil halısındaki büyük madalyon, çevresindeki asılı kandil biçimleriyle birlikte bir kompozisyon oluşturur.', source: 'vam', drawing: 'M50 7 59 26 75 24 74 40 93 50 74 60 75 76 59 74 50 93 41 74 25 76 26 60 7 50 26 40 25 24 41 26Z M50 33 67 50 50 67 33 50Z' },
+  { id: 'yildiz', title: 'Yıldız', form: 'Uçları bir merkez çevresinde düzenlenen köşeli tekrar birimi.', note: 'AIC koleksiyonundaki yıldız kuşaklı kilimin katalog adı, yıldızın kuşak boyunca tekrar eden bir motif olduğunu belirtir.', source: 'artic', drawing: 'M50 8 60 35 84 19 71 44 94 50 71 56 84 81 60 65 50 92 40 65 16 81 29 56 6 50 29 44 16 19 40 35Z' },
+  { id: 'mihrab', title: 'Mihrap ve niş', form: 'Bir uca yönelen kemer veya basamaklı çerçeve.', note: 'Niş, seccade düzeninde yönü vurgulayabilir. Çift mihraplı örnekte iki uç birbirine bakar.', source: 'artic', drawing: 'M20 91V49L50 15 80 49V91Z M31 79V53L50 32 69 53V79' },
+  { id: 'bordur', title: 'Bordür', form: 'Zemini çevreleyen bir ya da birden çok bezeme kuşağı.', note: 'Köşede bir bordürün nasıl döndüğünü izlemek, tekrar kuralını görmenin bir yoludur.', source: 'met', drawing: 'M8 8H92V92H8Z M23 23H77V77H23Z M11 47 19 50 11 53 M47 11 50 19 53 11 M89 47 81 50 89 53 M47 89 50 81 53 89' },
+  { id: 'cicek', title: 'Çiçek', form: 'Bir çiçek başı veya açılmış taç yapraklarıyla tanınan desen birimi.', note: 'Masa halısındaki çiçek çelengi ile saray halılarındaki bitkisel bezeme, çiçeğin farklı kompozisyonlarda kullanıldığını gösterir.', source: 'court', drawing: 'M50 12Q72 12 60 40 89 30 88 50 88 71 60 60 72 88 50 88 28 88 40 60 12 71 12 50 12 30 40 40 28 12 50 12Z M50 44a6 6 0 1 0 .1 0Z' },
+  { id: 'bahce', title: 'Bahçe düzeni', form: 'Zeminin bölmelere ayrıldığı ve kimi örneklerde kanalların işlendiği düzen.', note: 'Bahçe adı, kimi halılarda dikdörtgen parseller ve su yollarını andıran düzeni tarif eder. Bir katalog başlığı tek başına simgesel anlamı doğrulamaz.', source: 'court', drawing: 'M12 12H88V88H12Z M45 12V88 M55 12V88 M12 45H88 M12 55H88 M25 25h8v8h-8Z M66 66h8v8h-8Z M25 66h8v8h-8Z M66 25h8v8h-8Z' },
+  { id: 'kus', title: 'Kuş', form: 'Baş, gaga veya kanadı andıran çıkıntılarla okunan figür.', note: 'Bazı halı adlarında kuş benzerliği bir katalog terimidir. Biçimin bir canlıyı temsil ettiği, her örnekte ayrıca değerlendirilir.', source: 'artic', drawing: 'M15 69 30 57 48 61 61 39 60 25 73 19 88 30 77 36 82 54 68 72 39 77Z M62 46 41 41 50 63' },
+  { id: 'hayvan', title: 'Hayvan figürü', form: 'Gövde, baş ve ayakları seçilebilen stilize canlı biçimi.', note: 'Pazyryk örneğinde hayvan ve binici sıraları farklı kuşaklarda okunabilir. Bir figürün ritmini ve yönünü izlemek bordür düzenini gösterir.', source: 'pazyryk', drawing: 'M11 35 31 49 64 49 70 34 86 37 92 47 80 50 75 69 71 79 61 79 64 66 40 65 33 79 24 79 28 65 17 61Z' },
+  { id: 'baklava', title: 'Baklava', form: 'Köşesi yukarı bakan eşkenar dörtgene benzeyen geometrik birim.', note: 'Aynı biçim bir zemin tekrarı da olabilir, büyük bir merkez de. Motifin halı üzerindeki ölçeği ve yeri birlikte okunur.', source: 'navajo', drawing: 'M50 8 91 50 50 92 9 50Z M50 27 73 50 50 73 27 50Z' },
+  { id: 'kanca', title: 'Kanca', form: 'Ucu kıvrılan veya basamak yaparak geri dönen geometrik çizgi.', note: 'Kıvrım, bir baklava veya köşe bezemesine eklenebilir. Bir adlandırmayı belirli topluluğa ait yorumla ilişkilendirmek için ayrıca kaynak gerekir.', source: 'textile', drawing: 'M16 72H38V32H75V48H58V57H91 M9 80H45V39H67V42' },
+  { id: 'rozet', title: 'Rozet', form: 'Küçük bir merkez çevresinde yayılan yuvarlak çiçek biçimi.', note: 'Bir rozet, tek başına işlenebilir veya birbirine bağlı dallar üzerinde tekrar edebilir. Eser karşılaştırırken tekrarın yönü izlenebilir.', source: 'met', drawing: 'M50 17Q64 9 68 29 89 24 83 43 97 57 79 63 82 85 61 80 50 95 39 80 18 85 21 63 3 57 17 43 11 24 32 29 36 9 50 17Z M50 40a10 10 0 1 0 .1 0Z' },
+  { id: 'bulut', title: 'Bulut şeridi', form: 'S biçiminde kıvrılan şerit veya birbiri üzerinden geçen kıvrımlar.', note: 'Bulut şeridi, İran saray sanatında görülen kıvrımlı bezemelerden biridir. Benzer kıvrımların farklı bağlamlarda farklı adları olabilir.', source: 'met', drawing: 'M9 65Q20 39 40 53t24-21q5-13 25-7-9 10-4 22 9 26-17 31-12 2-19-8-16-15-40-5Z' },
+];
+
+export const lessons = [
+  { id: 'lif', title: 'Liften ipliğe', intro: 'Yünün nasıl ayrıldığını, büküldüğünü ve dokumaya hazırlandığını keşfet.', source: 'textile', steps: [
+    ['Lifi ayır', 'Yün kırpılır, temizlenir ve lifler taranır. Lif demetleri çekilebilecek düzenli bir yapı kazanır.'],
+    ['İpliği eğir', 'Lif demetini çekip bükmek, liflerin birbirine tutunmasını sağlar. Büküm, ipliğin davranışını değiştirir.'],
+    ['Çileyi boya', 'İplik boyaya uygun biçimde hazırlanır. Bitkisel, hayvansal veya sentetik boyalar üretimin yeri ve tarihine göre değişir.'],
+  ], question: 'Lifleri çekip birbirine tutunduran işlem hangisi?', options: ['Eğirme', 'Sıkıştırma', 'Çözgü sarma'], correct: 0 },
+  { id: 'plan', title: 'Desenden tezgâha', intro: 'Kompozisyonu bir dokuma planına dönüştür ve çözgüyü tanı.', source: 'met', steps: [
+    ['Zemini ve bordürü ayır', 'Zemin halının ana alanını kaplar. Bordür, zeminin çevresinde tekrar edebilir.'],
+    ['Deseni ızgaraya aktar', 'Izgara üzerindeki her kutu renk konumunu belirtir. Gerçek dokumada kullanılacak birim seçilen tekniğe bağlıdır.'],
+    ['Çözgüyü ger', 'Birbirine paralel çözgü ipleri kirișler arasında gerilir. Bunlar dokumanın taşıyıcısıdır.'],
+  ], question: 'Tezgâh boyunca gergin duran ipler hangileri?', options: ['Hav', 'Çözgü', 'Atkı'], correct: 1 },
+  { id: 'duz', title: 'Düz dokuma', intro: 'Kilimde rengin yüzeyi nasıl oluşturduğunu gör.', source: 'textile', technique: 'flat', steps: [
+    ['Çözgü aralığını aç', 'Atkı, çözgülerin arasından enine geçer. Basit düz dokumada iplik, çözgülerin üstünden ve altından sırayla ilerler.'],
+    ['Renk alanlarını oluştur', 'Bazı kilimlerde renkli atkı yalnızca kendi renk alanı içinde gidip gelir. Birleşme biçimi tekniğe göre değişir.'],
+    ['Atkıyı sıklaştır', 'Atkı itilerek ön sıraya yaklaştırılır. Tezgâhta şeritli bir örnek doku.'],
+  ], question: 'Düz dokumada renkli yüzeyi bu örnekte ne oluşturur?', options: ['Düğüm havı', 'Atkı ipliği', 'Tezgâh kirişi'], correct: 1 },
+  { id: 'dugum', title: 'Halı düğümleri', intro: 'İki çözgü etrafındaki simetrik ve asimetrik iplik yolunu karşılaştır.', source: 'met', technique: 'symmetric', steps: [
+    ['Simetrik düğüme bak', 'İplik iki çözgüyü ayrı ayrı çevreler. Havın iki ucu, komşu çözgülerin arasından çıkar.'],
+    ['Asimetrik düğümü karşılaştır', 'İplik bir çözgüyü tam çevreler ve komşu çözgünün yanından geçer. Düğüm sağa ya da sola açık olabilir.'],
+    ['Bir sırayı tamamla', 'Düğümler bağlandıktan sonra zemin atkısı geçirilir ve sıra sıkıştırılır. Tezgâhta sırayı kendin tamamla.'],
+  ], question: 'Simetrik düğümde hav uçları nereden çıkar?', options: ['İki çözgünün arasından', 'Kirişin içinden', 'Atkının iki ucundan'], correct: 0 },
+  { id: 'bitirme', title: 'Bitirme ve bakım', intro: 'Tezgâhtan inen dokumanın kenarı ve yüzeyi nasıl tamamlanır?', source: 'textile', steps: [
+    ['Uçları sabitle', 'Dokuma tezgâhtan ayrılırken uçlar ve kenarlar çözülmeye karşı sabitlenir. Saçaklar çoğu zaman çözgü uçlarıdır.'],
+    ['Havı düzle', 'Düğümlü halıda hav bazı yöntemlerle kesilip eşitlenir. Kesim yüksekliği desenin ve dokunun görünüşünü etkiler.'],
+    ['Yapıya göre bakım yap', 'Lif, boya ve hasar durumu temizlik yöntemini belirler. Bir müze eserine yapılacak müdahale konservasyon değerlendirmesi gerektirir.'],
+  ], question: 'Düğümlü halının kesilip düzlenen yüzeyi hangi kısımdır?', options: ['Çözgü', 'Hav', 'Kenar bağı'], correct: 1 },
+  { id: 'uretim', title: 'El ve makine üretimi', intro: 'Düğümlü, dokuma ve tufting halılarının yapısal farklarını oku.', source: 'textile', steps: [
+    ['El düğümünü incele', 'Her renkli hav ipliği çözgülere elle bağlanır. Düğümler ve atkılar birlikte dokumanın yapısına katılır.'],
+    ['Makine dokumasını incele', 'Mekanik tezgâh iplik hareketlerini denetler. Kullanılan sisteme göre taban ve hav birlikte dokunabilir.'],
+    ['Tufting yapısını karşılaştır', 'İğneler ipliği hazır bir taşıyıcı zemine geçirir. İlmekler kesilebilir veya bırakılabilir ve arka katman ipliklerin yerinde kalmasına yardımcı olabilir.'],
+  ], question: 'Tufting işleminde iplik önce hangi yüzeye geçirilir?', options: ['Hazır taşıyıcı zemin', 'Kökboya çilesi', 'Bitmiş bordür'], correct: 0 },
+] as const;

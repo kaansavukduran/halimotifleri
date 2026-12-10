@@ -1,0 +1,261 @@
+[
+  {
+    "id": "aic-22030",
+    "museumId": 22030,
+    "title": "Çift mihraplı Uşak halısı",
+    "sourceTitle": "Carpet (Ushak double-ended prayer rug)",
+    "accession": "1964.994",
+    "region": "anadolu",
+    "motifs": [
+      "mihrab",
+      "bordur"
+    ],
+    "source": "https://www.artic.edu/artworks/22030"
+  },
+  {
+    "id": "aic-65990",
+    "museumId": 65990,
+    "title": "Uşak halısı",
+    "sourceTitle": "Ushak Carpet",
+    "accession": "1986.1352",
+    "region": "anadolu",
+    "motifs": [],
+    "source": "https://www.artic.edu/artworks/65990"
+  },
+  {
+    "id": "aic-233221",
+    "museumId": 233221,
+    "title": "Altı çift nişli kilim",
+    "sourceTitle": "Kilim with Six Double-Niches",
+    "accession": "2015.595",
+    "region": null,
+    "motifs": [
+      "mihrab"
+    ],
+    "source": "https://www.artic.edu/artworks/233221"
+  },
+  {
+    "id": "aic-238762",
+    "museumId": 238762,
+    "title": "Yıldız kuşaklı kilim",
+    "sourceTitle": "Kilim with Bands of \"Star\" Motifs",
+    "accession": "2017.75",
+    "region": null,
+    "motifs": [
+      "yildiz"
+    ],
+    "source": "https://www.artic.edu/artworks/238762"
+  },
+  {
+    "id": "aic-21010",
+    "museumId": 21010,
+    "title": "Karabağ seccadesi",
+    "sourceTitle": "Karabagh Prayer Rug",
+    "accession": "1964.548",
+    "region": "kafkasya",
+    "motifs": [
+      "mihrab"
+    ],
+    "source": "https://www.artic.edu/artworks/21010"
+  },
+  {
+    "id": "aic-214907",
+    "museumId": 214907,
+    "title": "Şirvan kilimi",
+    "sourceTitle": "Shirvan Kilim",
+    "accession": "2012.578",
+    "region": "kafkasya",
+    "motifs": [],
+    "source": "https://www.artic.edu/artworks/214907"
+  },
+  {
+    "id": "aic-214908",
+    "museumId": 214908,
+    "title": "Şirvan kilimi",
+    "sourceTitle": "Shirvan kilim",
+    "accession": "2012.579",
+    "region": "kafkasya",
+    "motifs": [],
+    "source": "https://www.artic.edu/artworks/214908"
+  },
+  {
+    "id": "aic-226150",
+    "museumId": 226150,
+    "title": "Sevan Kazak halısı",
+    "sourceTitle": "Sewan Kazak Rug",
+    "accession": "2014.1173",
+    "region": "kafkasya",
+    "motifs": [],
+    "source": "https://www.artic.edu/artworks/226150"
+  },
+  {
+    "id": "aic-103298",
+    "museumId": 103298,
+    "title": "Saruk üslubunda seccade",
+    "sourceTitle": "Prayer Carpet (Sarouk Style)",
+    "accession": "1984.1332",
+    "region": null,
+    "motifs": [],
+    "source": "https://www.artic.edu/artworks/103298"
+  },
+  {
+    "id": "aic-226149",
+    "museumId": 226149,
+    "title": "Hamse halısı",
+    "sourceTitle": "Khamseh Carpet",
+    "accession": "2014.1172",
+    "region": "iran",
+    "motifs": [],
+    "source": "https://www.artic.edu/artworks/226149"
+  },
+  {
+    "id": "aic-37733",
+    "museumId": 37733,
+    "title": "Bahçe halısı",
+    "sourceTitle": "Garden rug",
+    "accession": "1971.872",
+    "region": null,
+    "motifs": [
+      "bahce"
+    ],
+    "source": "https://www.artic.edu/artworks/37733"
+  },
+  {
+    "id": "aic-41393",
+    "museumId": 41393,
+    "title": "Sileh halısı",
+    "sourceTitle": "Carpet (Sileh)",
+    "accession": "1972.1190",
+    "region": null,
+    "motifs": [],
+    "source": "https://www.artic.edu/artworks/41393"
+  },
+  {
+    "id": "aic-149376",
+    "museumId": 149376,
+    "title": "Budist tapınağında sütun için halı",
+    "sourceTitle": "Carpet (For a Buddhist Temple Column)",
+    "accession": "1997.895",
+    "region": null,
+    "motifs": [],
+    "source": "https://www.artic.edu/artworks/149376"
+  },
+  {
+    "id": "aic-12821",
+    "museumId": 12821,
+    "title": "Rya veya ryijy olarak bilinen halı",
+    "sourceTitle": "Carpet (Known as a \"Ryijy\" or \"Rya\")",
+    "accession": "1924.458",
+    "region": null,
+    "motifs": [],
+    "source": "https://www.artic.edu/artworks/12821"
+  },
+  {
+    "id": "aic-30627",
+    "museumId": 30627,
+    "title": "Rya veya ryijy olarak bilinen halı",
+    "sourceTitle": "Carpet known as a \"Ryijy\" or \"Rya\"",
+    "accession": "1968.758",
+    "region": null,
+    "motifs": [],
+    "source": "https://www.artic.edu/artworks/30627"
+  },
+  {
+    "id": "aic-26006",
+    "museumId": 26006,
+    "title": "Çiçek çelenkli masa halısı",
+    "sourceTitle": "Table Carpet with Garlands of Flowers and Rinceaux",
+    "accession": "1937.1119",
+    "region": null,
+    "motifs": [
+      "cicek"
+    ],
+    "source": "https://www.artic.edu/artworks/26006"
+  },
+  {
+    "id": "aic-94608",
+    "museumId": 94608,
+    "title": "İsa’nın yaşamından sahneli masa halısı",
+    "sourceTitle": "Table Carpet (Depicting Scenes from the Life of Christ)",
+    "accession": "1978.58",
+    "region": null,
+    "motifs": [],
+    "source": "https://www.artic.edu/artworks/94608"
+  },
+  {
+    "id": "aic-93055",
+    "museumId": 93055,
+    "title": "Art Deco halı",
+    "sourceTitle": "Carpet (Art Deco)",
+    "accession": "1971.916",
+    "region": null,
+    "motifs": [],
+    "source": "https://www.artic.edu/artworks/93055"
+  },
+  {
+    "id": "aic-61003",
+    "museumId": 61003,
+    "title": "Two Grey Hills üslubunda halı veya duvar dokuması",
+    "sourceTitle": "Rug or Wall Hanging in the \"Two Grey Hills\" Style",
+    "accession": "1980.687",
+    "region": null,
+    "motifs": [],
+    "source": "https://www.artic.edu/artworks/61003"
+  },
+  {
+    "id": "aic-155968",
+    "museumId": 155968,
+    "title": "Germantown Eye-Dazzler halısı",
+    "sourceTitle": "\"Germantown Eye-Dazzler\" Rug",
+    "accession": "2000.325",
+    "region": null,
+    "motifs": [],
+    "source": "https://www.artic.edu/artworks/155968"
+  },
+  {
+    "id": "aic-149637",
+    "museumId": 149637,
+    "title": "Radio City Music Hall için halı paneli",
+    "sourceTitle": "Carpet Panel for Radio City Music Hall",
+    "accession": "1997.637",
+    "region": null,
+    "motifs": [],
+    "source": "https://www.artic.edu/artworks/149637"
+  },
+  {
+    "id": "aic-17173",
+    "museumId": 17173,
+    "title": "Çelenk desenli halı",
+    "sourceTitle": "Carpet with Wreath Design",
+    "accession": "1963.261",
+    "region": null,
+    "motifs": [
+      "cicek"
+    ],
+    "source": "https://www.artic.edu/artworks/17173"
+  },
+  {
+    "id": "aic-39102",
+    "museumId": 39102,
+    "title": "Taklit “kuş” halısı",
+    "sourceTitle": "Imitation \"Bird\" Carpet",
+    "accession": "1972.373",
+    "region": null,
+    "motifs": [
+      "kus"
+    ],
+    "source": "https://www.artic.edu/artworks/39102"
+  },
+  {
+    "id": "aic-71710",
+    "museumId": 71710,
+    "title": "Palmiye ağaçlarıyla aslan",
+    "sourceTitle": "Lion with Palms (Rug)",
+    "accession": "1950.1136",
+    "region": null,
+    "motifs": [
+      "hayvan"
+    ],
+    "source": "https://www.artic.edu/artworks/71710"
+  }
+]

@@ -1,0 +1,28 @@
+# Halı Motifleri
+
+Türkçe dünya halı atlası, müze koleksiyonu ve tarayıcıda çalışan dokuma atölyesi.
+
+## Geliştirme
+
+Node.js 24 ve npm gerektirir.
+
+```sh
+npm ci
+npm run dev
+npm test
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
+
+Bir yerel Chromium kullanmak için `CHROMIUM_PATH=/usr/bin/chromium npm run test:e2e` komutunu çalıştır. Uygulamanın üretim derlemesi `dist` dizinine yazılır. Doğrudan bağlantılar, GitHub Pages proje yolunda da çalışan hash tabanlı yolları kullanır.
+
+## Koleksiyon
+
+Sabit envanter, [Art Institute of Chicago](https://github.com/art-institute-of-chicago/api-data/blob/master/getting-started/allArtworks.jsonl) açık veri kümesindeki eser kimliklerini, envanter numaralarını ve özgün başlıklarını içerir. Türkçe başlıklar bu proje için çevrilmiştir. Müze API’sinden gelen tarihleme ve malzeme özgün dilinde gösterilir.
+
+`node scripts/museum-snapshot.mjs` üretim derlemesine müze metadata’sını ve yalnızca açıkça kamu malı olarak işaretlenen IIIF fotoğraflarını ekler. Yayın iş akışı bu adımı her derlemede çalıştırır. Yerel anlık görüntü yoksa tarayıcı müzenin açık API’sini kullanır. Müze sunucusu erişilemezse sabit envanter ve kaynak bağlantıları çalışmaya devam eder. Görselin kaynağı ve kullanım koşulu eser sayfasında görünür. Eğitim desenleri ve 3B modeller proje için hazırlanmıştır.
+
+## GitHub Pages
+
+Depo ayarlarında **Pages → Source → GitHub Actions** etkin olduğunda, `main` dalına yapılan gönderimler testlerden geçen üretim derlemesini [GitHub Pages](https://kaansavukduran.github.io/halimotifleri/) sitesine yayımlar.

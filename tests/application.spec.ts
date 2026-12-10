@@ -1,0 +1,65 @@
+import { expect, test } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+test('catalog, motif and artifact comparison use real records at the Pages base path', async ({ page }) => {
+  await page.route('https://api.artic.edu/**', route => route.abort());
+  await page.goto('./#/eserler?ara=Uşak');
+  await expect(page.locator('.artifact-card')).toHaveCount(2);
+  await page.getByRole('link', { name: /Çift mihraplı Uşak/ }).click();
+  await expect(page.getByRole('heading', { name: 'Çift mihraplı Uşak halısı' })).toBeVisible();
+  await expect(page.getByText('1964.994', { exact: true }).first()).toBeVisible();
+  await page.getByRole('link', { name: /Mihrap ve niş/ }).click();
+  await expect(page.getByRole('heading', { name: 'Mihrap ve niş', exact: true })).toBeVisible();
+  await page.goto('./#/karsilastir');
+  await page.getByLabel('Sağ eser').selectOption('aic-21010');
+  await expect(page.getByRole('heading', { name: /Karabağ seccadesi/ })).toBeVisible();
+});
+
+test('atlas connects a selected region to its date filters and supports comparison', async ({ page }) => {
+  await page.route('https://api.artic.edu/**', route => route.abort());
+  await page.goto('./#/atlas');
+  await page.getByRole('navigation', { name: 'Bölge seçimi' }).getByText('Kafkasya').click();
+  await expect(page.getByRole('heading', { name: 'Kafkasya', exact: true })).toBeVisible();
+  await page.getByLabel('İkinci bölge').selectOption('anadolu');
+  await page.getByRole('button', { name: 'Karşılaştır', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Anadolu', exact: true })).toBeVisible();
+  await page.getByText('Erken örnekler', { exact: false }).first().click();
+  await expect(page.getByRole('heading', { name: 'Erken örnekler' })).toBeVisible();
+});
+
+test('guided loom validates color, completes a row and restores progress', async ({ page }) => {
+  await page.goto('./#/atolye?teknik=flat');
+  const cell = page.getByRole('button', { name: '1. sıra, 1. konum, hedef Çivit mavisi' });
+  await cell.click();
+  await expect(page.getByRole('status')).toHaveText('Bu konumda çivit mavisi kullan.');
+  await page.getByRole('button', { name: 'Çivit mavisi', exact: true }).click();
+  for (let column = 1; column <= 8; column++) {
+    await page.getByRole('button', { name: `1. sıra, ${column}. konum, hedef Çivit mavisi` }).press('Enter');
+  }
+  await page.getByRole('button', { name: 'Atkıyı geçir' }).click();
+  await page.getByRole('button', { name: 'Sırayı sıkıştır' }).click();
+  await expect(page.locator('#work-step')).toContainText('2 / 3.');
+  await page.getByRole('button', { name: 'Geri al' }).click();
+  await expect(page.locator('#work-step')).toContainText('1 / 3. sıra · Sırayı sıkıştır');
+  await page.getByRole('button', { name: 'Sırayı sıkıştır' }).click();
+  await page.reload();
+  await expect(page.locator('#work-step')).toContainText('2 / 3.');
+  await page.getByRole('button', { name: 'Kesit', exact: true }).click();
+  await expect(page.getByRole('img', { name: 'Düz dokuma iplik kesiti' })).toBeVisible();
+});
+
+test('mobile navigation, course, and accessibility checks', async ({ page }) => {
+  await page.route('https://api.artic.edu/**', route => route.abort());
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./#/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Bir halı, binlerce düğüm.');
+  await expect(page.locator('body')).toHaveCSS('overflow-x', 'visible');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations).toEqual([]);
+  await page.goto('./#/ders/dugum');
+  await page.getByRole('button', { name: 'Sonraki' }).click();
+  await expect(page.getByRole('heading', { name: 'Asimetrik düğümü karşılaştır' })).toBeVisible();
+  await page.getByLabel('İki çözgünün arasından').check();
+  await page.getByRole('button', { name: 'Kontrol et' }).click();
+  await expect(page.getByRole('status')).toHaveText('Doğru. Ders tamamlandı.');
+});

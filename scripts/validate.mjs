@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+
+const records = JSON.parse(await readFile(new URL('../src/artifacts.json', import.meta.url), 'utf8'));
+const map = JSON.parse(await readFile(new URL('../src/map.json', import.meta.url), 'utf8'));
+const ids = new Set();
+const context = await readFile(new URL('../src/content.ts', import.meta.url), 'utf8');
+const motifNames = new Set([...context.matchAll(/\{ id: '([^']+)', title: '[^']+', form:/g)].map(match => match[1]));
+assert.equal(records.length, 24);
+assert.equal(motifNames.size, 12);
+assert.equal(Object.keys(map.points).length, 9);
+for (const record of records) {
+  assert.equal(record.id, `aic-${record.museumId}`);
+  assert.equal(record.source, `https://www.artic.edu/artworks/${record.museumId}`);
+  assert.ok(record.title && record.sourceTitle && record.accession);
+  assert.ok(!ids.has(record.id), `Duplicate record: ${record.id}`);
+  ids.add(record.id);
+  assert.ok(record.region === null || Object.hasOwn(map.points, record.region), record.id);
+  assert.ok(record.motifs.every(id => motifNames.has(id)), record.id);
+  for (const image of [record.image, record.back].filter(Boolean)) {
+    assert.equal(image.rights, 'CC0', record.id);
+    assert.ok(image.credit && image.alt && image.width > 0 && image.height > 0, record.id);
+    assert.ok(/^https:\/\/www\.artic\.edu\/iiif\/2\//.test(image.url) || /^media\/[a-zA-Z0-9._-]+$/.test(image.url), record.id);
+  }
+  for (const mark of record.marks ?? []) {
+    assert.ok(record.image, record.id);
+    assert.ok(motifNames.has(mark.motif) && record.motifs.includes(mark.motif), record.id);
+    assert.ok(Number.isFinite(mark.x) && Number.isFinite(mark.y) && mark.x >= 0 && mark.x <= 1 && mark.y >= 0 && mark.y <= 1, record.id);
+    assert.ok(mark.label && mark.note && mark.source.startsWith('https://'), record.id);
+  }
+}
+console.log(`Validated ${records.length} inventory records and ${motifNames.size} motifs.`);

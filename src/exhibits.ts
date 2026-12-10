@@ -1,0 +1,275 @@
+import { motifs, periods, regions, sources, type Motif, type Photo } from './content';
+import { arrow, asset, escape, sourceLink } from './dom';
+import { catalog, getRecord, loadCatalog, museumPhoto, type RecordView } from './museum';
+
+export function motifIcon(motif: Motif) {
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${motif.drawing}" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>`;
+}
+
+function imageTag(photo: Photo, hires: boolean, loading: 'lazy' | 'eager' = 'lazy') {
+  const url = museumPhoto(photo, hires);
+  return `<img src="${escape(url)}" width="${photo.width}" height="${photo.height}" alt="${escape(photo.alt)}" loading="${loading}" decoding="async">`;
+}
+
+export function detailCaption(record: RecordView) {
+  const region = regions.find(region => region.id === record.region)?.title;
+  return [record.details?.date || null, region].filter(Boolean).join(' · ') || 'Art Institute of Chicago';
+}
+
+export function galleryCard(record: RecordView) {
+  return `<article class="artifact-card">
+    <a href="#/eser/${record.id}">
+      <div class="artifact-preview">
+        ${record.image ? imageTag(record.image, false) : `<div class="archive-slip"><span>ART INSTITUTE OF CHICAGO</span><b>${escape(record.accession)}</b><small>Koleksiyon kaydı</small></div>`}
+      </div>
+      <div class="artifact-card-text"><small>${escape(detailCaption(record))}</small><h2>${escape(record.title)} ${arrow}</h2></div>
+    </a>
+  </article>`;
+}
+
+export function renderGallery(query: URLSearchParams) {
+  const region = query.get('bolge') ?? '';
+  const period = query.get('donem') ?? '';
+  return `
+  <div class="section-heading"><div><p class="kicker">MÜZE KOLEKSİYONU</p><h1>Eserler</h1><p>Halıları ve kilimleri kurum kayıtlarıyla birlikte incele.</p></div><a class="button secondary" href="#/karsilastir">İki eseri karşılaştır ${arrow}</a></div>
+  <form id="gallery-filters" class="gallery-filters">
+    <label for="gallery-search">Eser ara<input type="search" id="gallery-search" name="ara" placeholder="Eser, motif veya envanter no." value="${escape(query.get('ara') ?? '')}"></label>
+    <label for="gallery-region">Bölge<select id="gallery-region" name="bolge"><option value="">Tüm bölgeler</option>${regions.map(value => `<option value="${value.id}" ${value.id === region ? 'selected' : ''}>${value.title}</option>`).join('')}</select></label>
+    <label for="gallery-period">Dönem<select id="gallery-period" name="donem"><option value="">Tüm dönemler</option>${periods.map(value => `<option value="${value.id}" ${value.id === period ? 'selected' : ''}>${value.title}</option>`).join('')}</select></label>
+  </form>
+  <p id="catalog-state" class="muted" role="status"></p>
+  <div id="gallery-results" class="artifact-grid"></div>`;
+}
+
+export function bindGallery(root: HTMLElement) {
+  const form = root.querySelector<HTMLFormElement>('#gallery-filters')!;
+  const results = root.querySelector<HTMLElement>('#gallery-results')!;
+  const status = root.querySelector<HTMLElement>('#catalog-state')!;
+  let sourceStatus = '';
+  const normalize = (text: string) => text.toLocaleLowerCase('tr').normalize('NFD').replace(/\p{Diacritic}/gu, '').replaceAll('ı', 'i');
+
+  function update(syncURL = false) {
+    const filters = new URLSearchParams();
+    new FormData(form).forEach((value, key) => { if (typeof value === 'string' && value.trim()) filters.set(key, value.trim()); });
+    const search = normalize(filters.get('ara') ?? '');
+    const region = filters.get('bolge');
+    const period = periods.find(item => item.id === filters.get('donem'));
+    const list = catalog().filter(record => {
+      if (region && record.region !== region) return false;
+      if (period) {
+        const start = record.details?.start;
+        const end = record.details?.end;
+        if (start == null || end == null || start > period.end || end < period.start) return false;
+      }
+      if (!search) return true;
+      const terms = motifs.filter(item => record.motifs.includes(item.id)).map(item => item.title).join(' ');
+      const tokens = normalize([record.title, record.sourceTitle, record.accession, terms].join(' ')).split(/[^a-z0-9.]+/);
+      return search.split(/\s+/).every(word => tokens.some(token => token.startsWith(word)));
+    });
+    status.textContent = `${list.length} eser${sourceStatus}`;
+    results.innerHTML = list.length ? list.map(galleryCard).join('') : '<p class="empty">Bu seçimle eşleşen kayıt bulunamadı. Bir filtreyi kaldırıp yeniden dene.</p>';
+    bindImageErrors(results);
+    if (syncURL) history.replaceState(null, '', '#/eserler' + (filters.size ? '?' + filters : ''));
+  }
+
+  form.addEventListener('submit', event => { event.preventDefault(); update(true); });
+  form.addEventListener('input', () => update(true));
+  update();
+  void loadCatalog().then(ok => {
+    if (!root.isConnected) return;
+    sourceStatus = ok ? '' : ' · Kurum fotoğrafları ve ayrıntıları şu anda yüklenemiyor.';
+    update();
+  });
+}
+
+function artifactFacts(record: RecordView) {
+  const items = [
+    ['Kurum', 'Art Institute of Chicago'],
+    ['Envanter', record.accession],
+    ['Tarihleme', record.details?.date],
+    ['Üretim yeri', record.details?.place || regions.find(region => region.id === record.region)?.title],
+    ['Malzeme ve teknik', record.details?.medium],
+    ['Ölçüler', record.details?.dimensions],
+  ];
+  return `<dl class="facts">${items.map(([name, value]) => `<div><dt>${name}</dt><dd>${value ? escape(value) : 'Katalog verisi yüklenmedi'}</dd></div>`).join('')}</dl>`;
+}
+
+function bindImageErrors(root: HTMLElement) {
+  root.querySelectorAll<HTMLImageElement>('img').forEach(image => {
+    const fail = () => {
+      const message = document.createElement('p');
+      message.className = 'image-unavailable';
+      message.textContent = 'Kurum görseli yüklenemedi.';
+      image.replaceWith(message);
+    };
+    if (image.complete && !image.naturalWidth) fail();
+    else image.addEventListener('error', fail, { once: true });
+  });
+}
+
+export function renderArtifact(record: RecordView) {
+  const linked = motifs.filter(motif => record.motifs.includes(motif.id));
+  return `
+  <a class="back-link" href="#/eserler">← Eserler</a>
+  <div class="section-heading"><div><p class="kicker">ART INSTITUTE OF CHICAGO · ${escape(record.accession)}</p><h1>${escape(record.title)}</h1><p>${escape(record.sourceTitle)}</p></div></div>
+  <div class="artifact-detail">
+    <section id="object-media" class="object-media" aria-label="Eser görseli"></section>
+    <aside class="artifact-notes">
+      <h2>Eser kaydı</h2>
+      <div id="object-facts">${artifactFacts(record)}</div>
+      <p class="text-link">${sourceLink(record.source, 'Müze koleksiyonunda aç')}</p>
+      <a class="button secondary" href="#/karsilastir?sol=${record.id}">Karşılaştır ${arrow}</a>
+      ${linked.length ? `<h3>Deseni oku</h3><div class="atlas-links">${linked.map(motif => `<a href="#/motif/${motif.id}" class="chip">${motif.title}</a>`).join('')}</div>` : ''}
+      <hr>
+      <a class="button primary" href="#/atolye?teknik=${linked.some(motif => motif.id === 'yildiz') ? 'flat&desen=stripe' : 'symmetric'}">Atölyede doku ${arrow}</a>
+      <p class="muted">Atölyede, katalogdaki dokumadan hareketle basitleştirilmiş bir teknik alıştırması yaparsın.</p>
+    </aside>
+  </div>`;
+}
+
+export function bindArtifact(root: HTMLElement, id: string) {
+  const media = root.querySelector<HTMLElement>('#object-media')!;
+  const facts = root.querySelector<HTMLElement>('#object-facts')!;
+  let stopScene: (() => void) | undefined;
+  let view = 'front';
+  let viewToken = 0;
+  let zoom = 1;
+  let selected: number | undefined;
+  let record = getRecord(id)!;
+
+  function paint() {
+    const token = ++viewToken;
+    stopScene?.();
+    stopScene = undefined;
+    const image = view === 'back' ? record.back : record.image;
+    if (!image) {
+      media.innerHTML = `<div class="empty-image"><div class="archive-slip"><span>ART INSTITUTE OF CHICAGO</span><b>${escape(record.accession)}</b><small>Koleksiyon kaydı</small></div><p>Yayımlanabilir kurum fotoğrafı şu anda görüntülenemiyor.</p><p>${sourceLink(record.source, 'Kurum kaydını aç')}</p></div>`;
+      return;
+    }
+    const marks = record.marks ?? [];
+    const markOptions = view === 'front' ? marks.map((mark, index) => `<button class="chip" data-mark="${index}" aria-pressed="${index === selected}">${escape(mark.label)}</button>`).join('') : '';
+    media.innerHTML = `
+      <div class="studio-bar"><div class="segmented" role="group" aria-label="Eser görünümü">
+        <button data-object-view="front" aria-pressed="${view === 'front'}">Ön yüz</button>
+        ${record.back ? `<button data-object-view="back" aria-pressed="${view === 'back'}">Arka yüz</button>` : ''}
+        <button data-object-view="3d" aria-pressed="${view === '3d'}">3B gösterim</button>
+      </div>${view === '3d' ? '<div class="segmented"><button data-angle="front">Karşıdan</button><button data-angle="angle">Açılı</button></div>' : `<label class="zoom-control">Yakınlaştır <input type="range" min="1" max="3" step=".25" value="${zoom}"></label>`}</div>
+      ${view === '3d' ? '<div class="artifact-3d"></div><p class="muted">Ön yüz fotoğrafıyla oluşturulmuş gösterim.</p>' : `
+      <div class="photo-scroll" tabindex="0" aria-label="Eser fotoğrafı. Yakınlaştırınca kaydırılabilir."><div class="photo-scale" style="--zoom:${zoom}">
+        ${imageTag(image, true, 'eager')}
+        ${view === 'front' ? marks.map((mark, index) => `<button class="photo-mark" type="button" data-mark="${index}" aria-label="${escape(mark.label)}" aria-pressed="${index === selected}" style="left:${mark.x * 100}%;top:${mark.y * 100}%"></button>`).join('') : ''}
+      </div></div>`}
+      ${markOptions ? `<div class="atlas-links" id="mark-options">${markOptions}</div><p id="mark-info" class="part-info" aria-live="polite"></p>` : ''}
+      <p class="photo-credit">${escape(image.credit)} · ${sourceLink(sources.rights.url, image.rights)}</p>`;
+    bindImageErrors(media);
+    media.querySelectorAll<HTMLButtonElement>('[data-object-view]').forEach(button => {
+      button.addEventListener('click', () => {
+        view = button.dataset.objectView!;
+        zoom = 1;
+        paint();
+        media.querySelector<HTMLButtonElement>(`[data-object-view="${view}"]`)?.focus();
+      });
+    });
+    media.querySelector<HTMLInputElement>('.zoom-control input')?.addEventListener('input', (event) => {
+      const slider = event.target as HTMLInputElement;
+      zoom = Number(slider.value);
+      slider.setAttribute('aria-valuetext', `Yüzde ${Math.round(zoom * 100)}`);
+      media.querySelector<HTMLElement>('.photo-scale')?.style.setProperty('--zoom', String(zoom));
+    });
+    function showMark() {
+      const info = media.querySelector<HTMLElement>('#mark-info');
+      const mark = selected === undefined ? undefined : marks[selected];
+      if (info && mark) info.innerHTML = `<strong>${escape(mark.label)}</strong> ${escape(mark.note)} ${sourceLink(mark.source, 'Kaynak')}`;
+      else if (info) info.textContent = 'Fotoğrafta bir ayrıntı seç.';
+      media.querySelectorAll('[data-mark]').forEach(button => button.setAttribute('aria-pressed', String(Number((button as HTMLElement).dataset.mark) === selected)));
+    }
+    media.querySelectorAll<HTMLButtonElement>('[data-mark]').forEach(button => button.addEventListener('click', () => { selected = Number(button.dataset.mark); showMark(); }));
+    showMark();
+
+    if (view === '3d') {
+      const host = media.querySelector<HTMLElement>('.artifact-3d')!;
+      void import('./three').then(({ makeArtifact }) => {
+        if (token !== viewToken || !host.isConnected) return;
+        const scene = makeArtifact(host, museumPhoto(image, true), image.width / image.height);
+        stopScene = scene.destroy;
+        media.querySelector('[data-angle="front"]')?.addEventListener('click', scene.front);
+        media.querySelector('[data-angle="angle"]')?.addEventListener('click', scene.angle);
+      }).catch(() => {
+        if (token === viewToken && host.isConnected) host.textContent = '3B gösterim bu tarayıcıda açılamadı. Fotoğrafı ön yüz görünümünden inceleyebilirsin.';
+      });
+    }
+  }
+  paint();
+  void loadCatalog().then(() => {
+    if (!root.isConnected) return;
+    const enriched = getRecord(id)!;
+    if (record !== enriched) {
+      record = enriched;
+      facts.innerHTML = artifactFacts(record);
+      paint();
+    }
+  });
+  return () => { viewToken++; stopScene?.(); };
+}
+
+export function renderCompare(query: URLSearchParams) {
+  const list = catalog();
+  const left = getRecord(query.get('sol') ?? '') ?? list[0];
+  const right = getRecord(query.get('sag') ?? '') ?? list.find(record => record !== left)!;
+  const side = (name: string, title: string, active: RecordView) => `<section class="compare-object">
+    <label for="compare-${name}">${title}</label>
+    <select id="compare-${name}" name="${name}">${list.map(record => `<option value="${record.id}" ${active.id === record.id ? 'selected' : ''}>${escape(record.title)} · ${escape(record.accession)}</option>`).join('')}</select>
+    ${galleryCard(active)}${artifactFacts(active)}
+  </section>`;
+  return `<a class="back-link" href="#/eserler">← Eserler</a><div class="section-heading"><div><h1>Eserleri karşılaştır</h1><p>İki dokumanın biçimini, tarihlemesini ve tekniğini yan yana oku.</p></div></div>
+    <form class="object-comparison" id="object-comparison">${side('sol', 'Sol eser', left)}${side('sag', 'Sağ eser', right)}</form>`;
+}
+
+export function bindCompare(root: HTMLElement, query: URLSearchParams) {
+  const form = root.querySelector<HTMLFormElement>('#object-comparison')!;
+  bindImageErrors(root);
+  form.addEventListener('change', () => {
+    new FormData(form).forEach((value, key) => query.set(key, String(value)));
+    location.hash = '#/karsilastir?' + query.toString();
+  });
+  if (!catalog().some(record => record.details)) {
+    void loadCatalog().then(ok => {
+      if (!ok || !root.isConnected || catalog().every(record => !record.details)) return;
+      root.innerHTML = renderCompare(query);
+      const nextForm = root.querySelector<HTMLFormElement>('#object-comparison')!;
+      bindImageErrors(root);
+      nextForm.addEventListener('change', () => {
+        new FormData(nextForm).forEach((value, key) => query.set(key, String(value)));
+        location.hash = '#/karsilastir?' + query.toString();
+      });
+    });
+  }
+}
+
+export function renderMotifs() {
+  return `<div class="section-heading"><div><p class="kicker">BİÇİMLER VE ANLAMLAR</p><h1>Motif Atlası</h1><p>Bir biçimi tanı, dokumadaki yerini bul ve farklı kullanımlarını karşılaştır.</p></div></div>
+  <div class="motif-grid">${motifs.map(motif => `<a class="motif-card" href="#/motif/${motif.id}"><div class="motif-sample">${motifIcon(motif)}</div><div><h2>${motif.title} ${arrow}</h2><p>${motif.form}</p></div></a>`).join('')}</div>`;
+}
+
+export function renderMotif(motif: Motif) {
+  const records = catalog().filter(record => record.motifs.includes(motif.id));
+  const source = sources[motif.source];
+  return `<a class="back-link" href="#/motifler">← Motif Atlası</a>
+    <div class="section-heading"><div><h1>${motif.title}</h1><p>${motif.form}</p></div></div>
+    <section class="motif-feature"><div class="motif-sample">${motifIcon(motif)}<span>Öğretim çizimi</span></div><div><h2>Dokumada nasıl okunur?</h2><p>${motif.note}</p><p class="text-link">${sourceLink(source.url, source.title)}</p><a href="#/atolye" class="button primary">Deseni dene ${arrow}</a></div></section>
+    ${records.length ? `<div class="subheading"><h2>İlgili eserler</h2></div><div id="motif-records" class="artifact-grid">${records.map(galleryCard).join('')}</div>` : ''}`;
+}
+
+export function bindMotif(root: HTMLElement, id: string) {
+  const target = root.querySelector<HTMLElement>('#motif-records');
+  if (target) {
+    bindImageErrors(target);
+    void loadCatalog().then(() => {
+      if (!target.isConnected) return;
+      target.innerHTML = catalog().filter(record => record.motifs.includes(id)).map(galleryCard).join('');
+      bindImageErrors(target);
+    });
+  }
+}
+
+export const hero = asset('media/atolye-deseni.webp');

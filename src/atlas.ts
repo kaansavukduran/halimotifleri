@@ -1,0 +1,64 @@
+import { periods, regions, sources } from './content';
+import { escape, sourceLink } from './dom';
+import map from './map.json';
+import { catalog } from './museum';
+
+type Filter = { region: string; period: string };
+const points = map.points as Record<string, number[]>;
+
+export function periodDate(start: number, end: number) {
+  const format = (year: number) => year < 0 ? `MÖ ${-year}` : String(year);
+  return `${format(start)}–${format(end)}`;
+}
+
+export function renderAtlas(query: URLSearchParams) {
+  const filter: Filter = {
+    region: query.get('bolge') ?? '',
+    period: query.get('donem') ?? '',
+  };
+  const selected = regions.find(region => region.id === filter.region) ?? regions[0];
+  const period = periods.find(item => item.id === filter.period) ?? periods[2];
+  const material = catalog().filter(record => record.region === selected.id);
+
+  return `
+  <div class="section-heading"><div><p class="kicker">YERLER VE DÖNEMLER</p><h1>Dünya Halı Atlası</h1><p>Bir bölge ya da dönem seçerek dokuma geleneklerini keşfet.</p></div><a href="#/eserler" class="button secondary">Tüm eserler <span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+  <div class="atlas-board">
+    <div class="map-frame">
+      <svg viewBox="0 65 800 365" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Dünya haritası. Aynı bölgeler aşağıdaki listeden seçilebilir.">
+        <defs><pattern id="graticule" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#d7c2aa" stroke-width="1"/></pattern></defs>
+        <rect x="0" y="65" width="800" height="365" fill="url(#graticule)"/>
+        <path d="${map.outline}" fill="#dfc9aa" stroke="#b7a18a" stroke-width=".75"/>
+        ${regions.map(region => {
+          const [x, y] = points[region.id];
+          return `<a href="#/atlas?bolge=${region.id}&amp;donem=${period.id}" aria-label="${region.title}" tabindex="-1" class="map-marker ${selected.id === region.id ? 'active' : ''}"><circle cx="${x}" cy="${y}" r="13"/><circle cx="${x}" cy="${y}" r="5"/></a>`;
+        }).join('')}
+      </svg>
+    </div>
+    <div class="atlas-detail">
+      <h2>${selected.title}</h2><p>${selected.description}</p>
+      <p class="text-link">${sourceLink(sources[selected.source].url, 'Bölgenin kaynağı')}</p>
+      ${material.length ? `<a class="button secondary" href="#/eserler?bolge=${selected.id}">Bölgenin ${material.length} eserini gör</a>` : ''}
+    </div>
+  </div>
+  <nav aria-label="Bölge seçimi" class="atlas-links">${regions.map(region => `<a class="chip" ${selected.id === region.id ? 'aria-current="true"' : ''} href="#/atlas?bolge=${region.id}&amp;donem=${period.id}">${region.title}</a>`).join('')}</nav>
+  <form id="region-comparison" class="comparison-form"><label for="compare-region">İkinci bölge</label><select id="compare-region" name="karsilastir"><option value="">Bölge seç</option>${regions.filter(region => region.id !== selected.id).map(region => `<option value="${region.id}" ${query.get('karsilastir') === region.id ? 'selected' : ''}>${region.title}</option>`).join('')}</select><button class="button secondary">Karşılaştır</button></form>
+  ${(() => {
+    const second = regions.find(region => region.id === query.get('karsilastir') && region.id !== selected.id);
+    return second ? `<div class="compare-regions"><div><h3>${selected.title}</h3><p>${selected.description}</p></div><div><h3>${second.title}</h3><p>${second.description}</p>${sourceLink(sources[second.source].url, 'Bölgenin kaynağı')}</div></div>` : '';
+  })()}
+  <section class="history">
+    <div class="subheading"><h2>Zaman çizelgesi</h2></div>
+    <nav aria-label="Tarih dönemleri" class="timeline">${periods.map(item => `<a ${period.id === item.id ? 'aria-current="true"' : ''} href="#/atlas?bolge=${selected.id}&amp;donem=${item.id}"><span>${escape(periodDate(item.start, item.end))}</span>${item.title}</a>`).join('')}</nav>
+    <div class="history-detail"><div><h3>${period.title}</h3><p>${period.text}</p><p class="text-link">${sourceLink(sources[period.source].url, 'Tarihsel kaynak')}</p></div><a class="button secondary" href="#/eserler?donem=${period.id}">Bu dönemin eserleri</a></div>
+  </section>`;
+}
+
+export function bindAtlas(root: HTMLElement, query: URLSearchParams) {
+  root.querySelector<HTMLFormElement>('#region-comparison')?.addEventListener('submit', event => {
+    event.preventDefault();
+    const value = new FormData(event.target as HTMLFormElement).get('karsilastir');
+    if (typeof value === 'string' && value) query.set('karsilastir', value);
+    else query.delete('karsilastir');
+    location.hash = '#/atlas?' + query.toString();
+  });
+}
