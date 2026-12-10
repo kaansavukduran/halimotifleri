@@ -175,6 +175,9 @@ export function mountWorkshop(root: HTMLElement, startingTechnique?: string, ini
   });
 
   function restart(nextTechnique = technique, nextGuided = guided) {
+    if (initial && (nextTechnique !== technique || nextGuided !== guided)) {
+      window.history.replaceState(null, '', '#/atolye');
+    }
     technique = nextTechnique;
     guided = nextGuided;
     pattern = guided ? (selectedPattern === 'stripe' ? stripe : patterns[technique]) : undefined;

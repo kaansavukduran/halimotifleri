@@ -46,6 +46,12 @@ test('guided loom validates color, completes a row and restores progress', async
   await expect(page.locator('#work-step')).toContainText('2 / 3.');
   await page.getByRole('button', { name: 'Kesit', exact: true }).click();
   await expect(page.getByRole('img', { name: 'Düz dokuma iplik kesiti' })).toBeVisible();
+  await page.getByLabel('Çalışma').selectOption('free');
+  await page.getByRole('dialog').getByRole('button', { name: 'Baştan başla' }).click();
+  await page.getByRole('button', { name: '1. sıra, 1. konum, boş' }).press('Enter');
+  await page.reload();
+  await expect(page.getByLabel('Çalışma')).toHaveValue('free');
+  await expect(page.getByRole('button', { name: '1. sıra, 1. konum, Kökboya kırmızısı' })).toBeVisible();
 });
 
 test('mobile navigation, course, and accessibility checks', async ({ page }) => {

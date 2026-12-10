@@ -43,6 +43,8 @@ jobs:
     permissions:
       pages: write
       id-token: write
+    outputs:
+      page_url: ${{ steps.deploy.outputs.page_url }}
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -55,7 +57,16 @@ jobs:
     needs: deploy
     runs-on: ubuntu-latest
     steps:
-      - name: Verify the live Pages response
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Verify the live artifact-to-workshop flow
+        env:
+          PUBLISHED_URL: ${{ needs.deploy.outputs.page_url }}
         run: |
-          curl --fail --retry 5 --retry-all-errors --retry-delay 5 --max-time 25 --location https://kaansavukduran.github.io/halimotifleri/ --output /tmp/halimotifleri.html
-          rg 'Halı Motifleri' /tmp/halimotifleri.html
+          curl --fail --retry 5 --retry-all-errors --retry-delay 5 --max-time 25 --location "$PUBLISHED_URL" --output /dev/null
+          node scripts/published-smoke.mjs "$PUBLISHED_URL"
