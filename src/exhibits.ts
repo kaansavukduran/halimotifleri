@@ -1,4 +1,4 @@
-import { chronologyYear, compareByDate } from './chronology';
+import { chronologyYear, compareByDate, overlapsPeriod } from './chronology';
 import { regionalFacts, typeByArtifact } from './regional-types';
 import { contextNotes } from './context-notes';
 import { catalogFacets, classify } from './catalog-topics';
@@ -25,8 +25,11 @@ export function detailCaption(record: RecordView) {
   return [record.details?.date || null, region].filter(Boolean).join(' · ') || museumName(record);
 }
 
-export function galleryCard(record: RecordView, motif?: string) {
-  const marker = motif && record.marks?.some(item => item.motif === motif) ? `?motif=${motif}` : '';
+export function galleryCard(record: RecordView, motif?: string, from?: URLSearchParams) {
+  const query = new URLSearchParams();
+  if (motif && record.marks?.some(item => item.motif === motif)) query.set('motif', motif);
+  if (from?.size) query.set('liste', from.toString());
+  const marker = query.size ? '?' + escape(query.toString()) : '';
   return `<article class="artifact-card" data-year="${chronologyYear(record) ?? ''}">
     <a href="#/eser/${record.id}${marker}">
       <div class="artifact-preview">
@@ -66,11 +69,7 @@ export function bindGallery(root: HTMLElement) {
     const period = periods.find(item => item.id === filters.get('donem'));
     const list = catalog().sort(region ? compareByDate : (a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image))).filter(record => {
       if (region && record.region !== region) return false;
-      if (period) {
-        const start = record.details?.start ?? chronologyYear(record);
-        const end = record.details?.end ?? chronologyYear(record);
-        if (start == null || end == null || start > period.end || end < period.start) return false;
-      }
+      if (period && !overlapsPeriod(record, period)) return false;
       const classification = classify(record);
       if (catalogFacets.some(({ key }) => {
         const choice = filters.get(key);
@@ -82,7 +81,7 @@ export function bindGallery(root: HTMLElement) {
       return search.split(/\s+/).every(word => tokens.some(token => token.startsWith(word)));
     });
     status.textContent = `${list.length} eser${sourceStatus}`;
-    results.innerHTML = list.length ? list.map(record => galleryCard(record)).join('') : '<p class="empty">Bu seçimle eşleşen kayıt bulunamadı. Bir filtreyi kaldırıp yeniden dene.</p>';
+    results.innerHTML = list.length ? list.map(record => galleryCard(record, undefined, filters)).join('') : '<p class="empty">Bu seçimle eşleşen kayıt bulunamadı. Bir filtreyi kaldırıp yeniden dene.</p>';
     bindImageErrors(results);
     if (syncURL) history.replaceState(null, '', '#/eserler' + (filters.size ? '?' + filters : ''));
   }
@@ -150,10 +149,11 @@ function artifactExercise(record: RecordView) {
     <div class="atlas-links">${(Object.keys(techniques) as Technique[]).map(id => `<a class="chip" href="${link(id)}">${techniques[id]}</a>`).join('')}</div>`;
 }
 
-export function renderArtifact(record: RecordView) {
+export function renderArtifact(record: RecordView, listQuery?: string | null) {
+  const back = new URLSearchParams(listQuery ?? '').toString();
   const linked = motifs.filter(motif => record.motifs.includes(motif.id));
   return `
-  <a class="back-link" href="#/eserler">← Eserler</a>
+  <a class="back-link" href="#/eserler${back ? '?' + escape(back) : ''}">← Eserler</a>
   <div class="section-heading"><div><p class="kicker">${escape(museumName(record).toLocaleUpperCase('en'))} · ${escape(record.accession)}</p><h1>${escape(record.title)}</h1><p>${escape(record.sourceTitle)}</p></div></div>
   <div class="artifact-detail">
     <section id="object-media" class="object-media" aria-label="Eser görseli"></section>

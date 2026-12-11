@@ -96,6 +96,25 @@ test('atlas connects a selected region to its date filters and supports comparis
   await expect(page.getByRole('heading', { name: 'Anadolu', exact: true })).toBeVisible();
   await page.getByText('Erken örnekler', { exact: false }).first().click();
   await expect(page.getByRole('heading', { name: 'Erken örnekler' })).toBeVisible();
+  await expect(page.getByLabel('İkinci bölge')).toHaveValue('anadolu');
+});
+
+test('periods filter atlas examples and gallery return keeps the active filters', async ({ page }) => {
+  await page.route('https://api.artic.edu/**', route => route.abort());
+  await page.goto('./#/atlas?bolge=orta-asya&donem=early');
+  await expect(page.locator('.regional-type h4')).toHaveText(/Pazyryk/);
+  const group = page.getByLabel('Halı grubu');
+  await group.selectOption({ index: 1 });
+  const family = await group.inputValue();
+  await page.getByRole('link', { name: /Modern üretim/ }).click();
+  await expect(group).toHaveValue(family);
+  await expect(page.locator('.regional-type').filter({ hasText: 'Pazyryk' })).toHaveCount(0);
+
+  await page.goto('./#/eserler?bolge=anadolu&ara=nisli');
+  await page.locator('.artifact-card').filter({ hasText: 'Anadolu nişli kilimi' }).getByRole('link').click();
+  await page.getByRole('link', { name: '← Eserler' }).click();
+  await expect(page.getByLabel('Eser ara')).toHaveValue('nisli');
+  await expect(page.locator('#gallery-region')).toHaveValue('anadolu');
 });
 
 test('guided loom validates color, completes a row and restores progress', async ({ page }) => {

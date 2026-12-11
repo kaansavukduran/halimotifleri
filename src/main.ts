@@ -111,7 +111,7 @@ function render() {
       break;
     case 'eser': {
       const record = getRecord(id);
-      root.innerHTML = record ? renderArtifact(record) : notFound();
+      root.innerHTML = record ? renderArtifact(record, query.get('liste')) : notFound();
       if (record) dispose = bindArtifact(root, id, query.get('motif'));
       break;
     }
