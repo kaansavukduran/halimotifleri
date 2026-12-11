@@ -5,9 +5,44 @@ import { chromium } from '@playwright/test';
 const url = process.argv[2];
 const { version } = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 assert.ok(url && new URL(url).protocol === 'https:', 'Expected the HTTPS Pages deployment URL');
+const inventory = JSON.parse(await readFile(new URL('../src/artifacts.json', import.meta.url), 'utf8'))
+  .filter(record => record.id.startsWith('aic-'));
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
+  const snapshot = await page.request.get(new URL('museum/catalog.json', url).href);
+  if (snapshot.status() === 404) {
+    console.warn('::warning title=Museum snapshot unavailable::The published site is using its bundled inventory.');
+  } else {
+    assert.ok(snapshot.ok(), `Museum snapshot HTTP ${snapshot.status()}`);
+    const { data } = await snapshot.json();
+    assert.equal(data.length, inventory.length);
+    const entries = new Map(data.map(item => [item.id, item]));
+    let photos = 0;
+    let eligible = 0;
+    for (const record of inventory) {
+      const entry = entries.get(record.museumId);
+      assert.equal(entry?.main_reference_number, record.accession, record.id);
+      if (entry.is_public_domain === true && /^[a-f0-9-]{36}$/i.test(entry.image_id ?? '')) eligible++;
+      if (!entry.local_image) continue;
+      assert.equal(entry.is_public_domain, true, record.id);
+      assert.equal(entry.local_image, `museum/${record.id}.jpg`);
+      const photo = await page.request.get(new URL(entry.local_image, url).href);
+      assert.ok(photo.ok(), `${record.id} photo HTTP ${photo.status()}`);
+      assert.match(photo.headers()['content-type'], /^image\/jpeg\b/);
+      const bytes = await photo.body();
+      assert.ok(bytes[0] === 255 && bytes[1] === 216 && bytes.at(-2) === 255 && bytes.at(-1) === 217, record.id);
+      await photo.dispose();
+      photos++;
+    }
+    if (photos < eligible) console.warn(`::warning title=Museum photo coverage::${photos}/${eligible} eligible Chicago photos are hosted locally.`);
+    const example = data.find(entry => entry.local_image);
+    if (example) {
+      await page.goto(new URL(`#/eser/aic-${example.id}`, url).href);
+      await page.locator('.photo-scale img').evaluate(img => img.decode());
+      assert.match(await page.locator('.photo-credit').innerText(), /CC0/);
+    }
+  }
   await page.goto(new URL('#/atlas?bolge=orta-asya', url).href);
   assert.match(await page.locator('.regional-type').first().innerText(), /Pazyryk/);
   assert.equal(await page.locator('.brand svg path').getAttribute('transform'), 'rotate(180 626.5 647.5)');

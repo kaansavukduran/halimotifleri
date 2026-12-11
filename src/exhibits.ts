@@ -4,7 +4,7 @@ import { contextNotes } from './context-notes';
 import { catalogFacets, classify } from './catalog-topics';
 import { motifs, periods, regions, sources, type Motif, type Photo } from './content';
 import { arrow, asset, escape, sourceLink } from './dom';
-import { catalog, getRecord, hasChicagoDetails, loadCatalog, museumName, museumPhoto, type RecordView } from './museum';
+import { catalog, getRecord, chicagoTotal, loadCatalog, museumName, museumPhoto, type RecordView } from './museum';
 import { techniques, type Technique } from './model';
 
 function normalizeSearch(text: string) {
@@ -89,9 +89,11 @@ export function bindGallery(root: HTMLElement) {
   form.addEventListener('submit', event => { event.preventDefault(); update(true); });
   form.addEventListener('input', () => update(true));
   update();
-  void loadCatalog().then(ok => {
+  void loadCatalog().then(loaded => {
     if (!root.isConnected) return;
-    sourceStatus = ok ? '' : ' · Chicago kataloğunun ek bilgileri şu anda yüklenemiyor.';
+    sourceStatus = loaded === chicagoTotal ? ''
+      : loaded ? ` · Chicago: ${loaded}/${chicagoTotal} kaydın ek bilgisi yüklenebildi.`
+      : ' · Chicago kataloğunun ek bilgileri şu anda yüklenemiyor.';
     update();
   });
 }
@@ -280,18 +282,15 @@ export function bindCompare(root: HTMLElement, query: URLSearchParams) {
     new FormData(form).forEach((value, key) => query.set(key, String(value)));
     location.hash = '#/karsilastir?' + query.toString();
   });
-  if (!hasChicagoDetails()) {
-    void loadCatalog().then(ok => {
-      if (!ok || !root.isConnected || !hasChicagoDetails()) return;
-      root.innerHTML = renderCompare(query);
-      const nextForm = root.querySelector<HTMLFormElement>('#object-comparison')!;
-      bindImageErrors(root);
-      nextForm.addEventListener('change', () => {
-        new FormData(nextForm).forEach((value, key) => query.set(key, String(value)));
-        location.hash = '#/karsilastir?' + query.toString();
-      });
+  void loadCatalog().then(loaded => {
+    if (!loaded || !root.isConnected) return;
+    root.innerHTML = renderCompare(query);
+    bindImageErrors(root);
+    root.querySelector('#object-comparison')?.addEventListener('change', event => {
+      new FormData(event.currentTarget as HTMLFormElement).forEach((value, key) => query.set(key, String(value)));
+      location.hash = '#/karsilastir?' + query.toString();
     });
-  }
+  });
 }
 
 function motifRegions(motif: Motif) {

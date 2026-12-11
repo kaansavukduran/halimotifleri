@@ -177,6 +177,7 @@ test('mobile navigation, course, and accessibility checks', async ({ page }) => 
 });
 
 test('static catalog renders an eligible photo and keeps a restricted record image-free', async ({ page }) => {
+  await page.route('https://api.artic.edu/**', route => route.abort());
   const image = '0d3f5a1c-e5ec-4562-853c-5d02405e7d62';
   await page.route('**/museum/catalog.json', route => route.fulfill({ json: {
     data: [
@@ -192,6 +193,25 @@ test('static catalog renders an eligible photo and keeps a restricted record ima
   await expect(page.locator('.photo-scale')).toHaveCSS('--zoom', '1.25');
   await page.goto('./#/eser/aic-65990');
   await expect(page.locator('#object-media img')).toHaveCount(0);
+});
+
+test('partial Chicago snapshot requests missing IDs and reports incomplete coverage', async ({ page }) => {
+  await page.route('**/museum/catalog.json', route => route.fulfill({ json: {
+    data: [{ id: 22030, date_display: 'Yerel tarihleme' }],
+  } }));
+  let requested: string[] = [];
+  await page.route('https://api.artic.edu/**', route => {
+    requested = new URL(route.request().url()).searchParams.get('ids')!.split(',');
+    return route.fulfill({ json: { data: [{ id: 65990, date_display: 'Canlı tarihleme' }] } });
+  });
+  await page.goto('./#/eserler');
+  await expect(page.getByRole('status')).toContainText('2/24');
+  expect(requested).toHaveLength(23);
+  expect(requested).not.toContain('22030');
+  await page.goto('./#/eser/aic-65990');
+  await expect(page.getByText('Canlı tarihleme', { exact: true })).toBeVisible();
+  await page.goto('./#/eser/aic-22030');
+  await expect(page.getByText('Yerel tarihleme', { exact: true })).toBeVisible();
 });
 
 test('a licensed Cleveland photograph displays its annotated motif at every zoom', async ({ page }) => {

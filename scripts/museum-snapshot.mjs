@@ -10,6 +10,12 @@ const response = await fetch(`https://api.artic.edu/api/v1/artworks?ids=${ids}&l
 assert.ok(response.ok, `AIC catalog HTTP ${response.status}`);
 const { data } = await response.json();
 assert.ok(Array.isArray(data) && data.length > 0, 'AIC returned no records');
+const inventory = new Map(data.map(item => [item?.id, item]));
+for (const record of records) {
+  const item = inventory.get(record.museumId);
+  assert.ok(item, `AIC did not return ${record.id}`);
+  assert.equal(item.main_reference_number, record.accession, record.id);
+}
 const target = join(output, 'museum');
 await mkdir(target, { recursive: true });
 let photos = 0;
@@ -17,9 +23,8 @@ let eligible = 0;
 const imageProblems = new Map();
 const noteProblem = (problem) => imageProblems.set(problem, (imageProblems.get(problem) ?? 0) + 1);
 async function saveRecord(record) {
-  const item = data.find(value => value.id === record.museumId);
-  if (!item) return null;
-  assert.equal(item.main_reference_number, record.accession, record.id);
+  const item = { ...inventory.get(record.museumId) };
+  delete item.local_image;
   if (item.is_public_domain !== true || !/^[a-f0-9-]{36}$/i.test(item.image_id ?? '')) return item;
   eligible++;
   const url = `https://www.artic.edu/iiif/2/${item.image_id}/full/843,/0/default.jpg`;
@@ -40,7 +45,8 @@ async function saveRecord(record) {
       return item;
     }
     const bytes = new Uint8Array(await image.arrayBuffer());
-    if (bytes.length <= 4 || bytes.length >= 4_000_000 || bytes[0] !== 255 || bytes[1] !== 216) {
+    if (bytes.length <= 4 || bytes.length >= 4_000_000 || bytes[0] !== 255 || bytes[1] !== 216
+      || bytes.at(-2) !== 255 || bytes.at(-1) !== 217) {
       noteProblem('Invalid JPEG response');
       return item;
     }
@@ -57,8 +63,8 @@ const snapshot = [];
 for (let index = 0; index < records.length; index += 4) {
   snapshot.push(...await Promise.all(records.slice(index, index + 4).map(saveRecord)));
 }
-await writeFile(join(target, 'catalog.json'), JSON.stringify({ data: snapshot.filter(Boolean) }) + '\n');
-const message = `AIC snapshot: ${snapshot.filter(Boolean).length} records, ${photos} of ${eligible} eligible CC0 photographs downloaded.`;
+await writeFile(join(target, 'catalog.json'), JSON.stringify({ data: snapshot }) + '\n');
+const message = `AIC snapshot: ${snapshot.length} records, ${photos} of ${eligible} eligible CC0 photographs downloaded.`;
 console.log(process.env.GITHUB_ACTIONS ? `::notice title=Museum snapshot::${message}` : message);
 if (imageProblems.size) {
   const problems = [...imageProblems].map(([problem, count]) => `${problem} (${count})`).join(', ');

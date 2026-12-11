@@ -7,7 +7,7 @@ import { lessons, motifs, sources } from './content';
 import { arrow, asset, sourceLink } from './dom';
 import { bindArtifact, bindCompare, bindGallery, bindMotif, bindMotifList, galleryCard, hero, motifIcon, renderArtifact, renderCompare, renderGallery, renderMotif, renderMotifs } from './exhibits';
 import { bindLesson, renderLesson, renderLessons } from './lessons';
-import { featuredRecords, getRecord, hasChicagoDetails, loadCatalog } from './museum';
+import { featuredRecords, getRecord, loadCatalog } from './museum';
 
 const main = document.querySelector<HTMLElement>('#content')!;
 document.querySelector<HTMLElement>('#site-version')!.textContent = `v${appVersion}`;
@@ -98,7 +98,7 @@ function render() {
     case 'atlas':
       root.innerHTML = renderAtlas(query);
       bindAtlas(root, query);
-      if (!hasChicagoDetails()) void loadCatalog().then(ok => {
+      void loadCatalog().then(ok => {
         if (ok && root.isConnected && !root.contains(document.activeElement)) {
           root.innerHTML = renderAtlas(query);
           bindAtlas(root, query);

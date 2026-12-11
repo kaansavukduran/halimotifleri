@@ -8,6 +8,7 @@ export interface RecordView extends Artifact {
 
 interface ObjectRecord {
   id: number;
+  main_reference_number?: string;
   date_display?: string;
   date_start?: number;
   date_end?: number;
@@ -21,7 +22,7 @@ interface ObjectRecord {
   local_image?: string;
 }
 
-const fields = 'id,date_display,date_start,date_end,place_of_origin,medium_display,dimensions,image_id,is_public_domain,thumbnail,credit_line';
+const fields = 'id,main_reference_number,date_display,date_start,date_end,place_of_origin,medium_display,dimensions,image_id,is_public_domain,thumbnail,credit_line';
 const chicagoRecords = artifacts.filter(artifact => artifact.id.startsWith('aic-'));
 const records = new Map<string, RecordView>(artifacts.map(artifact => [artifact.id, artifact]));
 
@@ -31,10 +32,8 @@ export function featuredRecords() {
   return [...catalog()].sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image))).slice(0, 3);
 }
 
-export function hasChicagoDetails() {
-  return chicagoRecords.some(record => records.get(record.id)?.details);
-}
-let catalogRequest: Promise<boolean> | undefined;
+export const chicagoTotal = chicagoRecords.length;
+let catalogRequest: Promise<number> | undefined;
 
 export function getRecord(id: string) {
   return records.get(id);
@@ -85,28 +84,35 @@ function applyRecord(artifact: Artifact, item: ObjectRecord) {
   records.set(artifact.id, { ...artifact, region: artifact.region ?? deriveRegion(place), details: artifact.details ?? details, image: artifact.image ?? image });
 }
 
-async function requestCatalog(url: string, timeout: number) {
+async function requestCatalog(url: string, timeout: number, pending: Map<number, Artifact>) {
   try {
     const response = await fetch(url, { signal: AbortSignal.timeout(timeout) });
-    if (!response.ok) return false;
+    if (!response.ok) return;
     const body = await response.json() as { data?: ObjectRecord[] };
-    if (!Array.isArray(body.data)) return false;
-    for (const artifact of chicagoRecords) {
-      const item = body.data.find(record => record && record.id === artifact.museumId);
-      if (item) applyRecord(artifact, item);
+    if (!Array.isArray(body.data)) return;
+    for (const item of body.data) {
+      if (!item) continue;
+      const artifact = pending.get(item.id);
+      if (!artifact || (item.main_reference_number && item.main_reference_number !== artifact.accession)) continue;
+      applyRecord(artifact, item);
+      pending.delete(item.id);
     }
-    return body.data.length > 0;
   } catch {
-    return false;
+    // Keep the available local records when enrichment fails.
   }
 }
 
-export function loadCatalog(): Promise<boolean> {
-  if (!catalogRequest) {
-    const ids = chicagoRecords.map(artifact => artifact.museumId).join(',');
-    const official = `https://api.artic.edu/api/v1/artworks?ids=${ids}&limit=100&fields=${fields}`;
-    catalogRequest = requestCatalog(asset('museum/catalog.json'), 2500).then(ok => ok || requestCatalog(official, 6500));
-  }
+export function loadCatalog(): Promise<number> {
+  catalogRequest ??= (async () => {
+    const pending = new Map(chicagoRecords.map(artifact => [artifact.museumId, artifact]));
+    await requestCatalog(asset('museum/catalog.json'), 2500, pending);
+    if (pending.size) {
+      const ids = [...pending.keys()].join(',');
+      const official = `https://api.artic.edu/api/v1/artworks?ids=${ids}&limit=100&fields=${fields}`;
+      await requestCatalog(official, 6500, pending);
+    }
+    return chicagoTotal - pending.size;
+  })();
   return catalogRequest;
 }
 
