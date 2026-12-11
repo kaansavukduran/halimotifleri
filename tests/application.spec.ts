@@ -396,7 +396,7 @@ test('world archive retains search and shows licensed images with original museu
   await page.getByRole('link', { name: 'Sayfa 2', exact: true }).click();
   await expect(page.locator('.archive-pages [aria-current]')).toHaveText('2');
   await page.getByLabel('Arşivde ara').fill('50.190.1');
-  await page.locator('.archive-grid a[href*="met-451024"]').click();
+  await page.locator('.archive-grid a[href*="/met-451024"]').click();
   await expect(page.locator('h1')).toContainText('50.190.1');
   await page.locator('.archive-details img').evaluate(img => (img as HTMLImageElement).decode());
   await expect(page.locator('.photo-credit')).toContainText('CC0');
@@ -406,4 +406,18 @@ test('world archive retains search and shows licensed images with original museu
   await page.getByLabel('Arşivde ara').fill('uydurulmuşbaşlık');
   await expect(page.getByRole('status')).toContainText('kayıt yok');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+});
+
+test('archive comparison survives filtering and a shared link', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('./#/koleksiyon/met-451024');
+  await page.getByRole('link', { name: 'Karşılaştırmaya ekle' }).click();
+  await page.getByRole('combobox', { name: 'Kurum', exact: true }).selectOption('Minneapolis Institute of Art');
+  await page.getByRole('link', { name: 'Yan yana incele' }).first().click();
+  await expect(page.locator('.pair-facts')).toContainText('Minneapolis Institute of Art');
+  await page.reload();
+  await expect(page.locator('.pair-facts')).toContainText('50.190.1');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  await page.getByRole('link', { name: 'İkinci eseri değiştir' }).click();
+  await expect(page.getByRole('combobox', { name: 'Kurum', exact: true })).toHaveValue('Minneapolis Institute of Art');
 });

@@ -358,3 +358,21 @@ dialog h2 { margin-bottom: 10px; font-size: 1.75rem; }
   .archive-details img { height: 48vh; }
   .archive-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+.archive-grid article { display: flex; flex-direction: column; }
+.archive-grid .pair-action { padding: 0 13px 12px; margin-top: auto; font-size: .9rem; }
+.pair-action a { text-decoration: underline; padding-block: 10px; }
+.pair-picked { border-left: 4px solid var(--rust); padding: 12px 18px; background: var(--canvas); }
+.pair-photos { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; overflow-wrap: anywhere; }
+.pair-photos h2 { font-size: clamp(1.1rem,2.5vw,1.75rem); margin-bottom: 14px; }
+.pair-photos figure { margin: 0; }
+.pair-photos img { width: 100%; height: min(56vw,420px); object-fit: contain; background: var(--canvas); }
+.pair-facts { width: 100%; table-layout: fixed; border-collapse: collapse; overflow-wrap: anywhere; }
+.pair-facts caption { text-align: left; color: var(--muted); padding: 12px 0; }
+.pair-facts th, .pair-facts td { text-align: left; padding: 12px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+.pair-facts th:first-child { width: 22%; }
+@media(max-width:600px) {
+  .pair-facts { font-size: .87rem; }
+  .pair-facts th, .pair-facts td { padding: 10px 4px; }
+  .pair-photos .photo-credit { padding: 8px 0; }
+}

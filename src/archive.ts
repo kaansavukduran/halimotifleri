@@ -28,10 +28,55 @@ const origin = (r: Entry) => escape([r.place, r.date].filter(Boolean).join(' · 
 const unique = (values: string[]) => [...new Set(values)].sort((a,b) => a.localeCompare(b,'tr'));
 const pageURL = (q: URLSearchParams) => '#/koleksiyon' + (q.size ? '?' + escape(q.toString()) : '');
 
+function threadInfo(r: Entry) {
+  const text = (r.medium || '').toLowerCase();
+  const labels = [
+    [/\basymmetrically knotted|\basymmetrical knot/, 'Asimetrik düğüm'],
+    [/\bsymmetrically knotted|\bsymmetrical knot/, 'Simetrik düğüm'],
+    [/spanish\) knotted|spanish knot/, 'İspanyol düğümü'],
+    [/tapestry wo(?:ven|ve)|tapestry weave|flat[- ]woven/, 'Düz dokuma'],
+    [/\bwool\b|yün/, 'Yün'], [/\bsilk\b|ipek/, 'İpek'], [/\bcotton\b|pamuk/, 'Pamuk'],
+    [/\blinen\b|keten/, 'Keten'], [/\bhemp\b|kenevir/, 'Kenevir'], [/\bmetal\b/, 'Metal iplik'],
+  ] as const;
+  return labels.filter(([rule]) => rule.test(text)).map(([,label]) => label);
+}
+
+function compareLink(r: Entry, query: URLSearchParams) {
+  const first = query.get('ilk');
+  if (first === r.id) return '<span class="muted">İlk seçim</span>';
+  const q = new URLSearchParams(query);
+  q.set(first ? 'ikinci' : 'ilk', r.id);
+  if (!first) q.delete('sayfa');
+  return `<a class="text-link" href="${pageURL(q)}">${first ? 'Yan yana incele' : 'Karşılaştırmaya ekle'}</a>`;
+}
+
+function comparison(a: Entry, b: Entry, query: URLSearchParams) {
+  const back = new URLSearchParams(query);
+  back.delete('ikinci');
+  const clear = new URLSearchParams(back);
+  clear.delete('ilk');
+  const both = threadInfo(a).filter(item => threadInfo(b).includes(item));
+  const fields = [
+    ['Tür', a.kind, b.kind], ['Köken veya gelenek', a.place, b.place],
+    ['Tarih', a.date, b.date], ['Lif ve teknik', threadInfo(a).join(', '), threadInfo(b).join(', ')],
+    ['Müze tanımı', a.medium, b.medium], ['Ölçüler', a.size, b.size],
+    ['Kurum', a.museum, b.museum], ['Numara', a.inv, b.inv],
+  ];
+  return `<a href="${pageURL(back)}" class="back-link">← İkinci eseri değiştir</a>
+    <div class="section-heading"><div><h1>İki dokuma</h1>
+      <p>${both.length ? 'İki kayıtta da geçen özellikler · ' + escape(both.join(', ')) : 'Ölçüleri ve yapım tekniklerini müzelerin verdiği bilgilerle incele.'}</p></div>
+      <a href="${pageURL(clear)}" class="button secondary">Seçimleri kaldır</a></div>
+    <div class="pair-photos">${[a,b].map(r => `<div><h2>${escape(r.original)}</h2>${illustration(r)}
+      <p class="text-link">${sourceLink(r.url,'Kurum kaydını aç')}</p></div>`).join('')}</div>
+    <table class="pair-facts"><caption>Fotoğraflar aynı ölçekte gösterilmiyor. Boş alanlarda kaynak bilgi vermemiştir.</caption>
+      <thead><tr><th scope="col">Özellik</th><th scope="col">${name(a)}</th><th scope="col">${name(b)}</th></tr></thead>
+      <tbody>${fields.map(([label,x,y])=>`<tr><th scope="row">${label}</th><td>${escape(x || '—')}</td><td>${escape(y || '—')}</td></tr>`).join('')}</tbody></table>`;
+}
+
 function facts(r: Entry) {
   const fields = [
     ['Kurum', r.museum], ['Kayıt numarası', r.inv], ['Özgün başlık', r.original],
-    ['Yer veya gelenek', r.place], ['Tarih', r.date], ['Malzeme ve yapım', r.medium], ['Ölçüler', r.size],
+    ['Lif ve teknik', threadInfo(r).join(', ')], ['Yer veya gelenek', r.place], ['Tarih', r.date], ['Malzeme ve yapım', r.medium], ['Ölçüler', r.size],
   ];
   return `<dl class="facts">${fields.filter(([,value]) => value).map(([label, value]) =>
     `<div><dt>${label}</dt><dd>${escape(value!)}</dd></div>`).join('')}</dl>
@@ -49,27 +94,41 @@ function card(r: Entry, query: URLSearchParams) {
   return `<article class="artifact-card"><a href="#/koleksiyon/${r.id}?${escape(query.toString())}">
     <div class="artifact-preview">${r.image ? `<img loading="lazy" decoding="async" src="${photo(r)}" alt="${escape(r.original)}">` : '<span class="muted">Kurum kaydı</span>'}</div>
     <div class="artifact-card-text"><small>${escape(r.museum)}</small><h2>${name(r)}</h2>
-    <p>${escape(r.original)}</p><small>${origin(r)}</small></div></a></article>`;
+    <p>${escape(r.original)}</p><small>${origin(r)}</small></div></a>
+    <div class="pair-action">${compareLink(r,query)}</div></article>`;
 }
 
 function browse(root: HTMLElement, rows: Entry[], query: URLSearchParams) {
+  const first = rows.find(r => r.id === query.get('ilk'));
+  const other = rows.find(r => r.id === query.get('ikinci'));
+  if (first && other && first !== other) {
+    root.innerHTML = comparison(first, other, query);
+    return;
+  }
+  query.delete('ikinci');
+  if (!first) query.delete('ilk');
+  const unselect = new URLSearchParams(query);
+  unselect.delete('ilk');
+  const reset = new URLSearchParams();
+  if (first) reset.set('ilk', first.id);
   const select = (key: string, label: string, options: string[]) =>
     `<label>${label}<select name="${key}"><option value="">Tümü</option>${options.map(o =>
       `<option ${query.get(key) === o ? 'selected' : ''}>${escape(o)}</option>`).join('')}</select></label>`;
   root.innerHTML = `<a class="back-link" href="#/eserler">← İşaretli seçki ve eserler</a>
     <div class="section-heading"><div><p class="kicker">MÜZE ARŞİVİ</p><h1>Dünya koleksiyonu</h1>
     <p>${number(rows.length)} kayıt · ${number(rows.filter(r=>r.image).length)} fotoğraf. Halılar, halı parçaları ve ilişkili dokumalar kendi türleriyle gösterilir.</p></div></div>
+    ${first ? `<p class="pair-picked">İlk seçim · ${name(first)} · ${escape(first.museum)}. İkinci eseri listeden seç. <a href="${pageURL(unselect)}">Seçimi kaldır</a></p>` : ''}
     <form class="gallery-filters">
       <label>Arşivde ara<input type="search" name="ara" placeholder="Uşak, Polonaise, yün…" value="${escape(query.get('ara') ?? '')}"></label>
       ${select('bolge','Bölge',unique(rows.map(r=>r.area || 'Belirtilmemiş')))}
       ${select('tur','Eser türü',unique(rows.map(r=>r.kind)))}
       ${select('kurum','Kurum',unique(rows.map(r=>r.museum)))}
       ${select('gorsel','Görsel',['Fotoğraflı', 'Sadece kayıt'])}
-      <a class="button secondary" href="#/koleksiyon">Filtreleri temizle</a>
+      <a class="button secondary" href="${pageURL(reset)}">Filtreleri temizle</a>
     </form>
     <p role="status"></p><div class="artifact-grid archive-grid"></div><nav class="archive-pages" aria-label="Arşiv sayfaları"></nav>`;
   const form = root.querySelector('form')!;
-  const index = rows.map(r => ({r, words: normalizeSearch([r.original,r.museum,r.kind,r.inv,r.place,r.medium,r.area,r.date].join(' '))
+  const index = rows.map(r => ({r, words: normalizeSearch([r.original,r.museum,r.kind,r.inv,r.place,r.medium,r.area,r.date,...threadInfo(r)].join(' '))
     .replaceAll('ushak','ushak usak').replaceAll('wool','wool yun').replaceAll('silk','silk ipek').replaceAll('cotton','cotton pamuk')}));
   function update() {
     const terms = normalizeSearch(query.get('ara') || '').trim().split(/\s+/);
@@ -113,7 +172,7 @@ export async function mountArchive(root: HTMLElement, id: string, query: URLSear
     if (!id) browse(root,rows,query);
     else root.innerHTML = `<a class="back-link" href="${pageURL(query)}">← Dünya koleksiyonu</a>` +
       (record ? `<div class="section-heading"><h1>${name(record)}</h1></div>
-        <div class="archive-details">${illustration(record)}<div>${facts(record)}</div></div>` : '<h1>Kayıt bulunamadı</h1>');
+        <div class="archive-details">${illustration(record)}<div>${facts(record)}${compareLink(record,query)}</div></div>` : '<h1>Kayıt bulunamadı</h1>');
     document.title = root.querySelector('h1')!.textContent + ' · Halı Motifleri';
   } catch {
     pending = undefined;
