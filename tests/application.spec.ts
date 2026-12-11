@@ -160,6 +160,27 @@ test('artifact exercises use documented technique and keep independent loom save
   await expect(page.getByRole('button', { name: '1. sıra, 1. konum, Kökboya kırmızısı' })).toBeVisible();
 });
 
+test('all workshop techniques teach and apply a distinct thread path on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [technique, first, second] of [
+    ['symmetric', 'Sol çözgüyü sar', 'Sağ çözgüyü sar'],
+    ['asymmetric', 'Sol çözgüyü sar', 'İpliği sağ çözgünün yanından geçir'],
+    ['flat', 'Atkıyı sol çözgünün üstünden geçir', 'Atkıyı sağ çözgünün altından geçir'],
+  ]) {
+    await page.goto(`./#/atolye?teknik=${technique}`);
+    await page.getByRole('button', { name: 'Çivit mavisi', exact: true }).press('Enter');
+    await page.getByRole('button', { name: 'İplik yolunu dene' }).press('Enter');
+    await expect(page.locator('[data-thread-path]')).toHaveCount(0);
+    await page.getByRole('button', { name: first, exact: true }).press('Enter');
+    await expect(page.locator('[data-thread-path]')).toHaveAttribute('stroke-dasharray', '1 2');
+    await page.getByRole('button', { name: second, exact: true }).press('Enter');
+    await expect(page.locator('[data-thread-path]')).toHaveAttribute('stroke-dasharray', '2 2');
+    await page.getByRole('button', { name: '1. konuma işle' }).press('Enter');
+    await expect(page.getByRole('button', { name: '1. sıra, 1. konum, Çivit mavisi' })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  }
+});
+
 test('mobile navigation, course, and accessibility checks', async ({ page }) => {
   await page.route('https://api.artic.edu/**', route => route.abort());
   await page.setViewportSize({ width: 390, height: 844 });

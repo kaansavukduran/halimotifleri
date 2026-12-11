@@ -44,7 +44,10 @@ export function renderLesson(lesson: Lesson) {
       <section class="lesson-copy"><h2 id="lesson-title"></h2><p id="lesson-copy"></p>
         <div class="work-actions"><button class="button secondary" id="lesson-prev">Önceki</button><button class="button primary" id="lesson-next">Sonraki</button></div>
         <p class="text-link">${sourceLink(source.url, source.title)}</p>
-        ${'technique' in lesson ? `<p><a class="button primary" href="#/atolye?teknik=${lesson.technique}&amp;ders=${lesson.id}">Tezgâhta uygula ${arrow}</a></p>` : ''}
+        ${'technique' in lesson ? `<div class="work-actions">
+          <a class="button primary" href="#/atolye?teknik=${lesson.technique}&amp;ders=${lesson.id}">${lesson.id === 'dugum' ? 'Simetrik düğümü uygula' : 'Tezgâhta uygula'} ${arrow}</a>
+          ${lesson.id === 'dugum' ? `<a class="button secondary" href="#/atolye?teknik=asymmetric&amp;ders=${lesson.id}">Asimetrik düğümü uygula ${arrow}</a>` : ''}
+        </div>` : ''}
       </section>
     </div>
     ${photo ? `<section class="lesson-field-photo" aria-labelledby="lesson-photo-title">

@@ -233,6 +233,8 @@ input[type="range"] { width: 100%; accent-color: var(--rust); }
 .palette button { width: 31px; height: 31px; border: 1px solid #8a7363; background: var(--swatch); }
 .palette button[aria-pressed="true"] { border: 3px solid white; outline: 2px solid #785944; outline-offset: 1px; }
 .palette button:focus-visible { outline: 3px solid #2c6275; outline-offset: 3px; }
+.thread-practice { margin: 0 0 12px; }
+.thread-practice p { margin: 7px 0 0; font-size: .88rem; }
 .weave-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; background: #e4d4c0; padding: 6px; }
 .weave-grid button { aspect-ratio: 1.22; min-height: 25px; background: var(--cell); border: 1px solid #a9896a50; }
 .weave-grid button.current { border-color: #86624a; }

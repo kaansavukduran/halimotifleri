@@ -91,8 +91,10 @@ export function makeLoom(host: HTMLElement, select: (part: Part) => void) {
   let priorState: State | undefined;
   let priorPart: Part | undefined;
   let priorTechnique: Technique | undefined;
+  let priorProgress: number | undefined;
+  let priorColor: number | undefined;
 
-  function draw(state: State, selected: Part, view: View, technique: Technique) {
+  function draw(state: State, selected: Part, view: View, technique: Technique, progress?: number, selectedColor?: number) {
     const color = (part: Part, base: number | string) => selected === part ? accent : base;
     const section = view === 'section';
     if (view !== priorView || selected !== priorPart) {
@@ -113,20 +115,27 @@ export function makeLoom(host: HTMLElement, select: (part: Part) => void) {
       }
     }
 
-    if (state !== priorState || selected !== priorPart || view !== priorView || technique !== priorTechnique) {
+    if (state !== priorState || selected !== priorPart || view !== priorView || technique !== priorTechnique
+      || progress !== priorProgress || selectedColor !== priorColor) {
       clear(textile);
       if (section) {
         for (const x of [-.64, .64]) thread(textile, 'warp', [[x, -1.2, 0], [x, 0, 0], [x, 1.2, 0]], .115, color('warp', warpColor));
-        thread(textile, 'weft', [[-1.65, 0, -.03], [-.63, 0, .15], [0, 0, -.13], [.64, 0, .15], [1.65, 0, -.02]], .095, color('weft', weftColor));
-        if (technique !== 'flat') {
+        const show = progress ?? 2;
+        const yarn = progress !== undefined && selectedColor !== undefined ? palette[selectedColor].hex : undefined;
+        if (technique === 'flat') {
+          const points = [[-1.65, 0, -.03], [-.63, 0, .16], [0, 0, 0], [.64, 0, -.16], [1.65, 0, -.02]];
+          if (show > 0) thread(textile, 'weft', show === 1 ? points.slice(0, 3) : points, .095, yarn ?? color('weft', weftColor));
+        } else {
+          thread(textile, 'weft', [[-1.65, -.27, -.03], [-.63, -.27, .15], [0, -.27, -.13], [.64, -.27, .15], [1.65, -.27, -.02]], .07, color('weft', weftColor));
           const symmetric = technique === 'symmetric';
-          thread(textile, 'pile', [
+          const first = [
             [-.31, .04, .73], [-.37, 0, .08], [-.51, -.04, -.16],
-            [-.80, -.08, -.12], [-.84, -.06, .12], [-.64, -.04, .20],
-            [0, .01, .08], [.63, .05, .17],
-            ...(symmetric ? [[.82, .05, .03], [.71, .05, -.17], [.49, .04, -.1], [.36, .06, .17]] : [[.90, .05, .18]]),
-            [symmetric ? .29 : .94, .04, .71],
-          ], .073, color('pile', 0xa94436));
+            [-.80, -.08, -.12], [-.84, -.06, .12], [-.64, -.04, .20], [0, .01, .08],
+          ];
+          const second = symmetric
+            ? [[.63, .05, .17], [.82, .05, .03], [.71, .05, -.17], [.49, .04, -.1], [.36, .06, .17], [.29, .04, .71]]
+            : [[.63, .05, .17], [.90, .05, .18], [.94, .04, .71]];
+          if (show > 0) thread(textile, 'pile', show === 1 ? first : [...first, ...second], .073, yarn ?? color('pile', 0xa94436));
         }
       } else {
         state.grid.forEach((row, rowIndex) => {
@@ -159,6 +168,8 @@ export function makeLoom(host: HTMLElement, select: (part: Part) => void) {
     priorPart = selected;
     priorView = view;
     priorTechnique = technique;
+    priorProgress = progress;
+    priorColor = selectedColor;
     redraw();
   }
 
