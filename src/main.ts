@@ -1,3 +1,4 @@
+import { mountTypes } from "./types-index";
 import { version as appVersion } from '../package.json';
 import '@fontsource-variable/bricolage-grotesque/wght.css';
 import '@fontsource-variable/instrument-sans/wght.css';
@@ -71,7 +72,7 @@ function render() {
   const root = document.createElement('div');
   root.className = home ? 'home' : 'route';
   main.replaceChildren(root);
-  const parentSection = ({ eser: 'eserler', karsilastir: 'eserler', motif: 'motifler', ders: 'dersler' } as Record<string, string>)[section] ?? section;
+  const parentSection = ({ turler: 'atlas', eser: 'eserler', karsilastir: 'eserler', motif: 'motifler', ders: 'dersler' } as Record<string, string>)[section] ?? section;
   for (const link of nav) {
     if (link.hash === '#/' + parentSection) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -95,6 +96,7 @@ function render() {
       });
       break;
     }
+    case 'turler': mountTypes(root, query); break;
     case 'atlas':
       root.innerHTML = renderAtlas(query);
       bindAtlas(root, query);

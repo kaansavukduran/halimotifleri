@@ -35,7 +35,7 @@ function renderRegionalTypes(regionId: string, family: string | null, period?: P
         </a>
         <div class="regional-type-body">
           <p class="regional-type-date">${escape(record.details?.date || 'Tarihi bilinmiyor')}</p>
-          <p class="muted regional-type-family">${escape(type.family)}</p>
+          <p class="muted regional-type-family">${escape(type.family)} · ${escape(type.subtype)}</p>
           <h4>${escape(type.name)}</h4>
           <dl class="facts">${regionalFacts(type).map(([label, value]) => `<div><dt>${label}</dt><dd>${escape(value ?? 'Kaynakta belirtilmemiş')}</dd></div>`).join('')}</dl>
           ${type.reading ? `<p><strong>Motif ve bağlam</strong> ${escape(type.reading)}</p>` : ''}
@@ -102,7 +102,7 @@ export function renderAtlas(query: URLSearchParams) {
   const photos = material.filter(record => record.image).length;
 
   return `
-  <div class="section-heading"><div><p class="kicker">YERLER VE DÖNEMLER</p><h1>Dünya Halı Atlası</h1><p>Bir bölge ya da dönem seçerek dokuma geleneklerini keşfet.</p></div><a href="#/eserler" class="button secondary">Tüm eserler <span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+  <div class="section-heading"><div><p class="kicker">YERLER VE DÖNEMLER</p><h1>Dünya Halı Atlası</h1><p>Bir bölge ya da dönem seçerek dokuma geleneklerini keşfet.</p></div><a href="#/turler" class="button primary">Halı türlerini keşfet</a><a href="#/eserler" class="button secondary">Tüm eserler <span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
   <div class="atlas-board">
     <div class="map-frame">
       <svg viewBox="0 65 800 365" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Dünya haritası. Aynı bölgeler aşağıdaki listeden seçilebilir.">

@@ -7,7 +7,7 @@ import { arrow, asset, escape, sourceLink } from './dom';
 import { catalog, getRecord, chicagoTotal, loadCatalog, museumName, museumPhoto, type RecordView } from './museum';
 import { techniques, type Technique } from './model';
 
-function normalizeSearch(text: string) {
+export function normalizeSearch(text: string) {
   return text.toLocaleLowerCase('tr').normalize('NFD').replace(/\p{Diacritic}/gu, '').replaceAll('ı', 'i');
 }
 

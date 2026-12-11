@@ -333,3 +333,12 @@ dialog h2 { margin-bottom: 10px; font-size: 1.75rem; }
 .regional-type-body .regional-type-family { font-size: .83rem; margin: 0 0 .24rem; }
 
 .footer-meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; justify-content: end; }
+
+.type-index article { display: grid; grid-template-columns: minmax(125px, 23%) 1fr; align-items: center; gap: 24px; border-top: 1px solid var(--line); padding: 24px 0; }
+.type-index img { width: 100%; height: 215px; object-fit: contain; background: #ede2d1; padding: 10px; }
+.type-index h2 { font-size: clamp(1.4rem, 2.3vw, 2.1rem); margin-bottom: 10px; }
+.type-index h2 a { text-decoration: none; }
+.type-index p { max-width: 70ch; }
+@media(max-width: 640px) {
+  .type-index article { grid-template-columns: 1fr; gap: 15px; }
+}

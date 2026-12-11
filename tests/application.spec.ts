@@ -373,3 +373,18 @@ test('header and favicon use the inverted rust-colored emblem', async ({ page })
   const response = await page.request.get(favicon);
   expect(await response.text()).toContain('rotate(180 626.5 647.5)');
 });
+
+test('type index connects local traditions and subtypes to the marked example', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto('./#/atlas');
+  await page.getByRole('link', { name: 'Halı türlerini keşfet' }).click();
+  await expect(page.locator('.type-index article')).toHaveCount(61);
+  await page.getByLabel('Yöre veya gelenek').selectOption('Şirvan');
+  await expect(page.locator('.type-index article')).toHaveCount(2);
+  await page.getByLabel('Alt tür veya desen').selectOption('Baklavalı');
+  await page.reload();
+  await expect(page.locator('.type-index article')).toHaveCount(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  await page.getByRole('link', { name: 'Şirvan · Baklavalı halı', exact: true }).click();
+  await expect(page.locator('h1')).toHaveText('Baklavalı Şirvan halısı');
+});
