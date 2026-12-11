@@ -207,6 +207,11 @@ export const regionalTypes: Record<string, RegionalType[]> = {
   ],
   'dogu-asya': [
     {
+      artifact: 'commons-185491043', family: 'Çin halıları', name: 'Ningxia · Ejderha ve hazineler',
+      material: 'Yün ve pamuk',
+      reading: 'Asian Art Museum’da çekilen fotoğrafta, sarı zemin üzerinde kıvrılan koyu renk ejderha ve çevresindeki bezemeler görülür.',
+    },
+    {
       artifact: 'commons-8445078', family: 'Çin halıları', name: 'Qing · Ejderhalı tapınak sütunu halısı',
       material: 'Pamuk çözgü, yün hav', technique: 'Düğümlü hav',
       use: 'Tapınak sütunlarına sarılan mimari dokuma.',
@@ -250,6 +255,16 @@ export const regionalTypes: Record<string, RegionalType[]> = {
     },
   ],
   avrupa: [
+    {
+      artifact: 'commons-60950121', family: 'İspanyol halıları', name: 'İspanya · Bitkisel desenli geç Orta Çağ halısı',
+      material: 'Keten ve yün hav',
+      reading: 'The Met’in detay fotoğrafı, dış bezeme kuşağının zemindeki bitkisel tekrardan nasıl ayrıldığını gösterir.',
+    },
+    {
+      artifact: 'cma-129250', family: 'Savonnerie', name: 'Fransa · Savonnerie İlkbahar panosu',
+      material: 'Yün ve kenevir', technique: 'Simetrik düğümlü hav',
+      use: 'Dokuma pano. Cleveland kaydı bunu dört mevsimi anlatan bir dizinin parçası olarak tanımlar.',
+    },
     {
       artifact: 'commons-187844428', family: 'Fin havlı dokumaları', name: 'Ryijy · Kızak örtüsü',
       technique: 'Havlı dokuma. Müze kaydı bazı hav ipliklerinin kesilmediğini belirtir.',

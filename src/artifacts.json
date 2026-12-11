@@ -3388,5 +3388,132 @@
         "source": "https://commons.wikimedia.org/wiki/File:%D4%B4%D5%AB%D5%AC%D5%AB%D5%BB%D5%A1%D5%B6%D5%AB_%D5%A3%D5%B8%D6%80%D5%A3%D5%A5%D6%80.JPG"
       }
     ]
+  },
+  {
+    "id": "commons-60950121",
+    "museumId": 60950121,
+    "accession": "22.100.124",
+    "title": "Bitkisel desenli İspanyol halısı",
+    "sourceTitle": "Carpet",
+    "museum": "The Metropolitan Museum of Art",
+    "region": "avrupa",
+    "source": "https://www.metmuseum.org/art/collection/search/466358",
+    "details": {
+      "date": "15. yüzyıl sonu",
+      "sortYear": 1475,
+      "place": "İspanya",
+      "medium": "Linen, pile wool",
+      "dimensions": "274.3 × 139.7 cm"
+    },
+    "image": {
+      "url": "media/museum/commons-60950121.webp",
+      "width": 1450,
+      "height": 1062,
+      "alt": "Bitkisel desenli İspanyol halısı · dokuma fotoğrafı",
+      "rights": "CC0",
+      "credit": "The Metropolitan Museum of Art · The James F. Ballard Collection",
+      "source": "https://commons.wikimedia.org/wiki/File:Carpet_MET_DP168741.jpg"
+    },
+    "motifs": [
+      "bordur"
+    ],
+    "marks": [
+      {
+        "motif": "bordur",
+        "label": "Dış bezeme kuşağı",
+        "note": "Kurumun detay fotoğrafında dış bordür, köşeden dönerek iç zemini çerçeveler.",
+        "x": 0.11,
+        "y": 0.18,
+        "source": "https://www.metmuseum.org/art/collection/search/466358"
+      }
+    ]
+  },
+  {
+    "id": "cma-129250",
+    "museumId": 129250,
+    "accession": "1952.14",
+    "title": "Savonnerie İlkbahar panosu",
+    "sourceTitle": "Panel: Spring",
+    "museum": "Cleveland Museum of Art",
+    "region": "avrupa",
+    "source": "https://clevelandart.org/art/1952.14",
+    "details": {
+      "date": "Yaklaşık 1715",
+      "start": 1700,
+      "end": 1717,
+      "place": "Fransa",
+      "medium": "Savonnerie knotted-pile (144 symmetrical rug knots per square inch); wool, hemp",
+      "dimensions": "Overall: 274.3 x 219.7 cm (108 x 86 1/2 in.)"
+    },
+    "image": {
+      "url": "media/museum/cma-129250.webp",
+      "width": 669,
+      "height": 893,
+      "alt": "Savonnerie İlkbahar panosu · dokuma fotoğrafı",
+      "rights": "CC0",
+      "credit": "Cleveland Museum of Art · John L. Severance Fund",
+      "source": "https://openaccess-cdn.clevelandart.org/1952.14/1952.14_web.jpg"
+    },
+    "motifs": [
+      "arma",
+      "cicek"
+    ],
+    "marks": [
+      {
+        "motif": "arma",
+        "label": "Üstteki çift arma",
+        "note": "Cleveland kaydı, iki armanın 1717’de evlenen bir kont ile kontese işaret edebileceğini belirtir.",
+        "x": 0.51,
+        "y": 0.135,
+        "source": "https://clevelandart.org/art/1952.14"
+      },
+      {
+        "motif": "cicek",
+        "label": "Vazoda ilkbahar çiçekleri",
+        "note": "Merkezdeki vazodan yükselen çiçekler, müzenin ilkbahar olarak tanımladığı düzenin bir bölümüdür.",
+        "x": 0.51,
+        "y": 0.46,
+        "source": "https://clevelandart.org/art/1952.14"
+      }
+    ]
+  },
+  {
+    "id": "commons-185491043",
+    "museumId": 185491043,
+    "accession": "Commons 185491043",
+    "title": "Ejderha ve hazineler desenli Ningxia halısı",
+    "sourceTitle": "Rug with a design of a dragon amid treasures",
+    "museum": "Asian Art Museum, San Francisco",
+    "region": "dogu-asya",
+    "source": "https://commons.wikimedia.org/wiki/File:Rug_with_a_design_of_a_dragon_amid_treasures,_China,_Ningxia,_c._1800_AD,_wool_and_cotton,_Asian_Art_Museum_SF_-_DSC08680.jpg",
+    "details": {
+      "date": "Yaklaşık 1800 (sergi fotoğrafı kaydı)",
+      "sortYear": 1800,
+      "place": "Ningxia, Çin",
+      "medium": "Yün ve pamuk",
+      "dimensions": ""
+    },
+    "image": {
+      "url": "media/museum/commons-185491043.webp",
+      "width": 915,
+      "height": 1450,
+      "alt": "Ejderha ve hazineler desenli Ningxia halısı · dokuma fotoğrafı",
+      "rights": "CC0",
+      "credit": "Daderot · Wikimedia Commons · Asian Art Museum sergisi",
+      "source": "https://commons.wikimedia.org/wiki/File:Rug_with_a_design_of_a_dragon_amid_treasures,_China,_Ningxia,_c._1800_AD,_wool_and_cotton,_Asian_Art_Museum_SF_-_DSC08680.jpg"
+    },
+    "motifs": [
+      "ejderha"
+    ],
+    "marks": [
+      {
+        "motif": "ejderha",
+        "label": "Kıvrılan pullu gövde",
+        "note": "Koyu renk pullarla işlenen ejderhanın gövdesi sarı zemin boyunca kıvrılır.",
+        "x": 0.54,
+        "y": 0.43,
+        "source": "https://commons.wikimedia.org/wiki/File:Rug_with_a_design_of_a_dragon_amid_treasures,_China,_Ningxia,_c._1800_AD,_wool_and_cotton,_Asian_Art_Museum_SF_-_DSC08680.jpg"
+      }
+    ]
   }
 ]

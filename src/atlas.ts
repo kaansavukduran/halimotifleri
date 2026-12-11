@@ -5,6 +5,7 @@ import map from './map.json';
 import { catalog, getRecord } from './museum';
 import { imageTag } from './exhibits';
 import { regionalFacts, regionalTypes } from './regional-types';
+import { catalogFacets, classify } from './catalog-topics';
 
 type Period = typeof periods[number];
 const points = map.points as Record<string, number[]>;
@@ -62,6 +63,29 @@ function renderRegionalTypes(regionId: string, family: string | null, period?: P
   </section>`;
 }
 
+function renderRegionComparison(region: typeof regions[number], period?: Period) {
+  const entries = regionalTypes[region.id].map(type => ({ type, record: getRecord(type.artifact)! }))
+    .filter(({ record }) => !period || overlapsPeriod(record, period))
+    .sort((a, b) => compareByDate(a.record, b.record));
+  const classifications = entries.map(({ record }) => classify(record));
+  const values = (key: 'malzeme' | 'teknik') => catalogFacets.find(facet => facet.key === key)!.groups.flatMap(group =>
+    group.options.filter(([id]) => classifications.some(entry => entry[key].includes(id))).map(([, label]) => label));
+  const material = values('malzeme');
+  const knownTechniques = values('teknik').filter(label => label !== 'Tüm düğümlü dokumalar');
+  const techniques = knownTechniques.length ? knownTechniques : values('teknik').map(() => 'Düğümlü dokuma');
+  const dated = entries.map(({ record }) => chronologyYear(record)).filter(year => year !== null);
+  return `<div><h3>${region.title}</h3><p>${region.description}</p>
+    <dl class="facts">
+      <div><dt>Fotoğraflı örnek</dt><dd>${entries.length}</dd></div>
+      <div><dt>Kayıtların başlangıç yılları</dt><dd>${dated.length ? periodDate(dated[0], dated[dated.length - 1]) : 'Tarihlenmiş örnek yok'}</dd></div>
+      <div><dt>Malzeme</dt><dd>${escape(material.join(', ') || 'Bu seçkide sınıflandırılmamış')}</dd></div>
+      <div><dt>Dokuma tekniği</dt><dd>${escape(techniques.join(', ') || 'Bu seçkide sınıflandırılmamış')}</dd></div>
+    </dl>
+    ${entries.length ? `<h4>Örnek eserler</h4><ul>${entries.slice(0, 3).map(({ record }) => `<li><a href="#/eser/${record.id}">${escape(record.title)}</a></li>`).join('')}</ul>` : ''}
+    ${sourceLink(sources[region.source].url, 'Bölgenin kaynağı')}
+  </div>`;
+}
+
 export function renderAtlas(query: URLSearchParams) {
   const selected = regions.find(region => region.id === query.get('bolge')) ?? regions[0];
   const period = periods.find(item => item.id === query.get('donem'));
@@ -103,7 +127,11 @@ export function renderAtlas(query: URLSearchParams) {
   <form id="region-comparison" class="comparison-form"><label for="compare-region">İkinci bölge</label><select id="compare-region" name="karsilastir"><option value="">Bölge seç</option>${regions.filter(region => region.id !== selected.id).map(region => `<option value="${region.id}" ${query.get('karsilastir') === region.id ? 'selected' : ''}>${region.title}</option>`).join('')}</select><button class="button secondary">Karşılaştır</button></form>
   ${(() => {
     const second = regions.find(region => region.id === query.get('karsilastir') && region.id !== selected.id);
-    return second ? `<div class="compare-regions"><div><h3>${selected.title}</h3><p>${selected.description}</p></div><div><h3>${second.title}</h3><p>${second.description}</p>${sourceLink(sources[second.source].url, 'Bölgenin kaynağı')}</div></div>` : '';
+    return second ? `<section aria-labelledby="compare-regions-title">
+      <h2 id="compare-regions-title">Bölge karşılaştırması</h2>
+      <p>${period ? period.title : 'Tüm dönemler'} · Atlasın fotoğraflı seçkisi</p>
+      <div class="compare-regions">${renderRegionComparison(selected, period)}${renderRegionComparison(second, period)}</div>
+    </section>` : '';
   })()}
   ${renderRegionalTypes(selected.id, query.get('aile'), period)}
   <section class="history">
