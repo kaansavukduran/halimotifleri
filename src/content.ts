@@ -222,4 +222,34 @@ export const lessons = [
     artifact: 'commons-58728114', motif: 'kartal', title: 'Kancayla çekilen ilmekler',
     text: 'Bu halıda kartalın kanatlarını oluşturan ilmekleri dokumacı bir kancayla zeminden yukarı çekmiş. Tufting işleminde ise iğne ipliği zemine iterek öbür yüzde ilmek oluşturur.',
   } },
+  { id: 'kusak', title: 'Kuşakları sırayla okumak', intro: 'Pazyryk halısında aynı yüzeyi çevreleyen figür sıralarını izle.', source: 'pazyryk', focus: ['hayvan','bordur','atli-alay'], steps: [
+    ['İç kuşak', 'Ortadaki alanı çevreleyen boynuzlu hayvanlar aynı yöne bakıyor. Dokumacı tek bir figürü yan yana tekrarlayarak uzun bir şerit kurmuş.'],
+    ['Dış kuşak', 'Biraz dışarıda insan ve at figürleri görünüyor. Bu sıra daha geniş. Figürlerin ayaklarıyla üst kenar arasındaki mesafe, şeridin genişliğini gösteriyor.'],
+    ['Dokumanın yönü', 'Atın gövdesinden bacaklarına doğru inince figürün bastığı çizgi belirginleşiyor. Halıyı çevreleyen şeridi bu çizgi boyunca takip edebilirsin.'],
+  ], example: { artifact: 'commons-3195948', motif: 'atli-alay', title: 'Bir deseni köşeden döndürmek', text: 'Altaylar’da bir kurganda bulunan bu halının dış kuşağında figürler her kenara göre yön değiştiriyor. Tam fotoğrafta dört kenarı birlikte görebilirsin.' } },
+  { id: 'siklik', title: 'Düğüm sıklığı', intro: 'Yomud halısında birim alan, desen tekrarı ve kenar bitişini birbirinden ayırt et.', source: 'yomud', focus: ['gol','bordur','elem'], technique: 'symmetric', steps: [
+    ['Göl ve düğüm', 'Göl, zeminde sıralanan büyük desen biriminin adı. Her bir gölü çok sayıda küçük düğüm oluşturur. Müze bu halıda bir inç karede 128–136 simetrik düğüm kaydetmiş.'],
+    ['Aynı alanda farklı desenler', 'Kenar kuşağındaki desenler ortadaki göllerden küçük. Desenin küçülmesi tek başına daha sık düğüm atıldığını göstermez. Sıklık için eşit büyüklükte iki alanı karşılaştırırız.'],
+    ['Uç kuşağı', 'Dar bordürün dışında bitkisel biçimlerin yer aldığı ayrı bir bölüm var. Bu tür Türkmen halılarında uçtaki desenli bölüme elem denir.'],
+  ], example: { artifact: 'cma-168367', motif: 'gol', title: 'Bir inç kareyi gözünde canlandır', text: 'Bir kenarı 2,54 cm olan kare düşün. Her santimetrekareye düşen ortalama düğüm sayısını bulmak için müzenin verdiği sayıyı 6,45’e böleriz. Bu örnekte sonuç yaklaşık 20–21 düğümdür.' } },
+  { id: 'renk', title: 'Kilimde renk birleşimleri', intro: 'Kuzey Hindistan’dan bir pamuklu dhurrie üzerinde renk alanlarının sınırlarını izle.', source: 'haliDhurrie', focus: ['tavus-kusu','papagan','bordur'], technique: 'flat', steps: [
+    ['Kuyruktaki renk alanları', 'Tavus kuşunun kuyruğu kırmızı zemin üzerinde yelpaze gibi açılıyor. Renkli atkılar kendi alanları içinde gidip gelerek desenin sınırlarını kurar.'],
+    ['İki atkının buluştuğu yer', 'Yeşil kuşun kenarını izle. Bu dokumada komşu renklerin atkıları dönüş yerlerinde birbirine kenetlenir. İpliklerin bu bağlantısı iki renk arasında yarık açılmasını önler.'],
+    ['Küçük ölçekte tekrar', 'Dokumacı kenar kuşağındaki tavus kuşlarına daha az yer ayırmış. Kuyrukların ana biçimi korunduğu için küçük kuşlar da uzaktan seçilebiliyor.'],
+  ], example: { artifact: 'commons-89921933', motif: 'bordur', title: 'Atkının örttüğü çözgü', text: 'Bu örnekte sık geçen renkli atkılar, boyuna uzanan çözgüleri büyük ölçüde örter. Buna atkı yüzlü düz dokuma denir.' } },
+  { id: 'simetri', title: 'Ağacın iki yanında simetri', intro: 'Azerbaycan halısındaki karşılıklı figürlerden bir desen planı okumayı öğren.', source: 'azerCarpet', focus: ['dallanan-agac','hayvan','cicek'], technique: 'symmetric', steps: [
+    ['Orta eksen', 'Ağacın gövdesi alttan yukarıya uzanır. Gövdenin ortasından geçen hayalî bir çizgi, dokumacının desen için kullandığı iki alanı ayırır.'],
+    ['Karşılıklı figürler', 'Gövdenin bir yanındaki hayvanı önce başından, sonra ayaklarından izle. Diğer tarafta ona dönük bir eşinin bulunması denge hissi verir.'],
+    ['Dallanan çizgi', 'Dallar ana gövdeden ayrılırken renk değişimleri küçük basamaklar oluşturuyor. Sıra sıra değişen düğüm renkleri uzaktan eğik bir çizgi gibi görünür.'],
+  ], example: { artifact: 'cma-136904', motif: 'dallanan-agac', title: 'Desen ve iplik yolu', text: 'Desendeki simetri, biçimlerin yerleşimini anlatır. Simetrik düğüm ise ipin iki çözgünün çevresinde izlediği yoldur. Bu eserin müze kaydında düğüm için Gördes adı kullanılır.' } },
+  { id: 'merkez', title: 'Madalyonun katmanları', intro: 'Memlük halısındaki merkezden dışa doğru büyüyen geometrik düzeni çözümle.', source: 'metMamluk', focus: ['madalyon','madalyon-cevresi-dizisi','kartus'], steps: [
+    ['Ortak merkez', 'Ortadaki daireyi çevreleyen mavi çokgenin köşelerini izle. İç içe geçen şekillerin merkezleri aynı yerde buluşur.'],
+    ['Rozet sırası', 'Mavi kuşağın dışında yuvarlak kırmızı birimler sıralanıyor. Şeklin merkezden uzaklığı ve komşusuyla arasındaki boşluk, tekrarın ritmini belirliyor.'],
+    ['Çerçeveye geçiş', 'Kenar kuşağında uzun kartuşlar ve küçük yuvarlaklar dönüşümlü sıralanıyor. Merkezde daire boyunca ilerleyen tekrar, burada düz bir hat izliyor.'],
+  ], example: { artifact: 'commons-57854928', motif: 'kartus', title: 'İki farklı tekrar', text: 'Madalyonda bir biçimi merkez çevresinde döndürerek, bordürde ise aynı biçimi kenar boyunca kaydırarak çoğaltabilirsin.' } },
+  { id: 'savonnerie', title: 'Savonnerie’de renk ve hacim', intro: 'Fransız saray halısında düğüm renklerinin kıvrım ve derinlik etkisini incele.', source: 'savonnerie', focus: ['arma','cicek','bolluk-boynuzu'], technique: 'symmetric', steps: [
+    ['Açık ve koyu alanlar', 'Merkezdeki koyu mavi ovali açık renkli bir çerçeve sarıyor. Komşu renkler arasındaki açıklık farkı armayı zeminden ayırıyor.'],
+    ['Çiçeğin kıvrımı', 'Bir çiçek yaprağının açık renkli kenarından koyu iç bölümüne ilerle. Yan yana gelen farklı tonlardaki hav iplikleri, yüzeye kıvrılmış bir yaprak görünümü verir.'],
+    ['Köşedeki ayrıntı', 'Köşede kıvrılan biçim, meyve ve yapraklarla genişliyor. Cleveland Müzesi bu biçimi bolluk boynuzu olarak tanımlıyor.'],
+  ], example: { artifact: 'cma-128056', motif: 'kraliyet-kuresi', title: 'Armanın çevresinde', text: 'Mavi kürenin üstündeki taç küçük bir ayrıntı. Fotoğrafta işaretli noktayı açtığında açık renkli kanatların tacı iki yandan çevrelediğini görebilirsin.' } },
 ] as const;

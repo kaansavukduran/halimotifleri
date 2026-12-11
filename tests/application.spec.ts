@@ -199,17 +199,19 @@ test('mobile navigation, course, and accessibility checks', async ({ page }) => 
   await expect(page.getByRole('heading', { name: 'Halı düğümleri' })).toBeVisible();
 });
 
-test('all six lessons offer a marked example and uninterrupted reading on mobile', async ({ page }) => {
+test('all twelve lessons offer a marked example and uninterrupted reading on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('./#/dersler');
   await page.evaluate(() => localStorage.setItem('halimotifleri.dersler', '["lif"]'));
   await page.reload();
-  await expect(page.locator('.lessons-list a')).toHaveCount(6);
+  await expect(page.locator('.lessons-list a')).toHaveCount(12);
   await expect(page.locator('.lessons-list')).not.toContainText('Tamamlandı');
   await page.getByRole('link', { name: /Liften ipliğe/ }).click();
   for (const [id, title] of [
     ['lif', 'Liften ipliğe'], ['plan', 'Desenden tezgâha'], ['duz', 'Düz dokuma'],
     ['dugum', 'Halı düğümleri'], ['bitirme', 'Bitirme ve bakım'], ['uretim', 'El ve makine üretimi'],
+    ['kusak', 'Kuşakları sırayla okumak'], ['siklik', 'Düğüm sıklığı'], ['renk', 'Kilimde renk birleşimleri'],
+    ['simetri', 'Ağacın iki yanında simetri'], ['merkez', 'Madalyonun katmanları'], ['savonnerie', 'Savonnerie’de renk ve hacim'],
   ]) {
     await expect(page).toHaveURL(new RegExp('#/ders/' + id + '$'));
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
@@ -420,4 +422,25 @@ test('archive comparison survives filtering and a shared link', async ({ page })
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   await page.getByRole('link', { name: 'İkinci eseri değiştir' }).click();
   await expect(page.getByRole('combobox', { name: 'Kurum', exact: true })).toHaveValue('Minneapolis Institute of Art');
+});
+
+test('each museum study moves between a detail, the full textile and its source', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  for (const id of ['kusak','siklik','renk','simetri','merkez','savonnerie']) {
+    await page.goto('./#/ders/' + id);
+    const visual = page.locator('.study-photo');
+    await expect(visual).toBeVisible();
+    const views = new Set<string | null>();
+    for (let n=0; n<3; n++) {
+      if (n) await page.locator('#lesson-next').click();
+      views.add(await visual.getAttribute('viewBox'));
+      await expect(page.locator('#lesson-copy')).not.toBeEmpty();
+    }
+    expect(views.size).toBe(3);
+    await page.getByRole('button', {name:'Bütününü göster'}).click();
+    await expect(visual).toHaveAttribute('viewBox', /^0 0 /);
+    await page.getByRole('button', {name:'Ayrıntıya yaklaş'}).click();
+    await expect(page.locator('#step-number')).toHaveText('3/3');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  }
 });

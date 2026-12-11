@@ -1,5 +1,5 @@
 import { artifacts, lessons, sources, type Photo } from './content';
-import { arrow, escape, sourceLink } from './dom';
+import { arrow, asset, escape, sourceLink } from './dom';
 import { imageTag } from './exhibits';
 
 type Lesson = typeof lessons[number];
@@ -28,7 +28,7 @@ const lessonPhotos: Partial<Record<Lesson['id'], { title: string; text: string; 
 };
 
 export function renderLessons() {
-  return `<div class="section-heading"><div><p class="kicker">LİFTEN BİTMİŞ HALIYA</p><h1>Üretim Dersleri</h1><p>Malzemeyi, tezgâhı ve dokuma yöntemlerini altı kısa derste öğren.</p></div></div>
+  return `<div class="section-heading"><div><p class="kicker">LİFTEN BİTMİŞ HALIYA</p><h1>Üretim Dersleri</h1><p>İlk altı derste iplikten halıya uzanan süreci izle. Sonraki altı derste gerçek dokumaların ayrıntılarına yaklaş.</p></div></div>
     <div class="lessons-list">${lessons.map(lesson => `<a href="#/ders/${lesson.id}"><div><h2>${lesson.title}</h2><p>${lesson.intro}</p></div>${arrow}</a>`).join('')}</div>`;
 }
 
@@ -41,7 +41,7 @@ export function renderLesson(lesson: Lesson) {
   return `<a class="back-link" href="#/dersler">← Üretim Dersleri</a>
     <div class="section-heading"><div><h1>${lesson.title}</h1><p>${lesson.intro}</p></div></div>
     <div class="lesson-layout">
-      <section class="studio lesson-visual"><div id="lesson-diagram"></div><div class="lesson-control"><label for="lesson-step">Ders adımı</label><input id="lesson-step" type="range" min="1" max="${lesson.steps.length}" step="1" value="1"></div></section>
+      <section class="studio lesson-visual"><div id="lesson-diagram"></div><div class="lesson-control"><label for="lesson-step">Adım <span id="step-number"></span></label><input id="lesson-step" type="range" min="1" max="${lesson.steps.length}" step="1" value="1"></div></section>
       <section class="lesson-copy"><div aria-live="polite" aria-atomic="true"><h2 id="lesson-title"></h2><p id="lesson-copy"></p></div>
         <div class="work-actions"><button class="button secondary" id="lesson-prev">Önceki</button><button class="button primary" id="lesson-next">Sonraki</button></div>
         <p class="text-link">${sourceLink(source.url, source.title)}</p>
@@ -77,11 +77,35 @@ export function bindLesson(root: HTMLElement, lesson: Lesson) {
   const next = root.querySelector<HTMLButtonElement>('#lesson-next')!;
   const slider = root.querySelector<HTMLInputElement>('#lesson-step')!;
 
+  const record = artifacts.find(r => r.id === lesson.example.artifact)!;
+  const visual = root.querySelector<HTMLElement>('#lesson-diagram')!;
+  let close = true;
   function draw(index: number) {
     const [title, details] = lesson.steps[index];
     root.querySelector<HTMLElement>('#lesson-title')!.textContent = title;
     root.querySelector<HTMLElement>('#lesson-copy')!.textContent = details;
-    root.querySelector<HTMLElement>('#lesson-diagram')!.innerHTML = diagram(lesson.id, index, title);
+    root.querySelector<HTMLElement>('#step-number')!.textContent = `${index + 1}/${lesson.steps.length}`;
+    if ('focus' in lesson) {
+      const mark = record.marks!.find(m => m.motif === lesson.focus[index])!;
+      const image = record.image!;
+      const {width: w, height: h} = image;
+      const scale = close ? .46 : 1;
+      const offset = (fraction: number) => Math.min(1-scale, Math.max(0, fraction-scale/2));
+      const box = [w*offset(mark.x), h*offset(mark.y), w*scale, h*scale];
+      visual.innerHTML = `<svg class="study-photo" viewBox="${box.join(' ')}" role="img" aria-label="${escape(mark.note)}">
+        <image href="${asset(image.url)}" width="${w}" height="${h}"/>
+        <circle cx="${w*mark.x}" cy="${h*mark.y}" r="${Math.min(w,h)*scale*.055}" stroke="white" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"/>
+        <circle cx="${w*mark.x}" cy="${h*mark.y}" r="${Math.min(w,h)*scale*.055}" stroke="#292623" stroke-width="1" fill="none" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div class="study-caption"><strong>${escape(mark.label)}</strong>
+        <button class="button secondary" type="button">${close ? 'Bütününü göster' : 'Ayrıntıya yaklaş'}</button></div>
+      <p class="photo-credit">${escape(image.credit)} · ${sourceLink(image.licenseUrl || 'https://creativecommons.org/publicdomain/zero/1.0/', image.rights)} · ${sourceLink(record.source, 'Eser kaydı')}</p>`;
+      visual.querySelector('button')!.onclick = () => {
+        close = !close;
+        draw(index);
+        visual.querySelector('button')!.focus({preventScroll:true});
+      };
+    } else visual.innerHTML = diagram(lesson.id, index, title);
     slider.value = String(index + 1);
     slider.setAttribute('aria-valuetext', `${index + 1}. adım: ${title}`);
     prev.disabled = index === 0;
