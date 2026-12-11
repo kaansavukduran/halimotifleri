@@ -5,6 +5,7 @@ import { catalogFacets, classify } from './catalog-topics';
 import { motifs, periods, regions, sources, type Motif, type Photo } from './content';
 import { arrow, asset, escape, sourceLink } from './dom';
 import { catalog, getRecord, hasChicagoDetails, loadCatalog, museumName, museumPhoto, type RecordView } from './museum';
+import { techniques, type Technique } from './model';
 
 function normalizeSearch(text: string) {
   return text.toLocaleLowerCase('tr').normalize('NFD').replace(/\p{Diacritic}/gu, '').replaceAll('ı', 'i');
@@ -137,6 +138,18 @@ function renderContext(notes: typeof contextNotes) {
   }).join('')}</div></section>`;
 }
 
+function artifactExercise(record: RecordView) {
+  const supported: Record<string, Technique> = { simetrik: 'symmetric', asimetrik: 'asymmetric', duz: 'flat' };
+  const matches = classify(record).teknik.flatMap(id => supported[id] ? [supported[id]] : []);
+  const link = (technique: Technique) => `#/atolye?teknik=${technique}&amp;eser=${record.id}`;
+  if (matches.length === 1) {
+    return `<a class="button primary" href="${link(matches[0])}">Atölyede doku ${arrow}</a>
+      <p class="muted">${techniques[matches[0]]} için basitleştirilmiş alıştırma.</p>`;
+  }
+  return `<p>Bu eser için tek bir atölye tekniği belirlenemedi. Bir alıştırma seç:</p>
+    <div class="atlas-links">${(Object.keys(techniques) as Technique[]).map(id => `<a class="chip" href="${link(id)}">${techniques[id]}</a>`).join('')}</div>`;
+}
+
 export function renderArtifact(record: RecordView) {
   const linked = motifs.filter(motif => record.motifs.includes(motif.id));
   return `
@@ -152,8 +165,7 @@ export function renderArtifact(record: RecordView) {
       <a class="button secondary" href="#/karsilastir?sol=${record.id}">Karşılaştır ${arrow}</a>
       ${linked.length ? `<h3>Deseni oku</h3><div class="atlas-links">${linked.map(motif => `<a href="#/motif/${motif.id}" class="chip">${motif.title}</a>`).join('')}</div>` : ''}
       <hr>
-      <a class="button primary" href="#/atolye?teknik=${linked.some(motif => motif.id === 'yildiz') ? 'flat&desen=stripe' : 'symmetric'}">Atölyede doku ${arrow}</a>
-      <p class="muted">Atölyede, katalogdaki dokumadan hareketle basitleştirilmiş bir teknik alıştırması yaparsın.</p>
+      <div id="object-exercise">${artifactExercise(record)}</div>
     </aside>
   </div>
   ${renderContext(contextNotes.filter(note => note.artifact === record.id))}`;
@@ -241,6 +253,7 @@ export function bindArtifact(root: HTMLElement, id: string, motif?: string | nul
     if (record !== enriched) {
       record = enriched;
       facts.innerHTML = artifactFacts(record);
+      root.querySelector<HTMLElement>('#object-exercise')!.innerHTML = artifactExercise(record);
       paint();
     }
   });

@@ -141,7 +141,11 @@ function render() {
     case 'atolye':
       root.innerHTML = '<div class="section-heading"><div><h1>Dokuma Atölyesi</h1><p role="status">Tezgâh hazırlanıyor…</p></div></div>';
       void import('./workshop').then(({ mountWorkshop }) => {
-        if (version === routeVersion) dispose = mountWorkshop(root, query.get('teknik') ?? undefined, query.get('desen') ?? undefined);
+        if (version !== routeVersion) return;
+        const artifact = getRecord(query.get('eser') ?? '');
+        const lesson = lessons.find(item => item.id === query.get('ders'));
+        const exercise = artifact ? `eser:${artifact.id}` : lesson ? `ders:${lesson.id}` : undefined;
+        dispose = mountWorkshop(root, query.get('teknik') ?? undefined, exercise);
       }).catch(() => {
         if (version === routeVersion) root.innerHTML = '<h1>Dokuma Atölyesi</h1><p>Tezgâh yüklenemedi. Sayfayı yenileyip tekrar dene.</p>';
       });

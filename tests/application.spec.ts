@@ -125,6 +125,22 @@ test('guided loom validates color, completes a row and restores progress', async
   await expect(page.getByRole('button', { name: '1. sıra, 1. konum, Kökboya kırmızısı' })).toBeVisible();
 });
 
+test('artifact exercises use documented technique and keep independent loom saves', async ({ page }) => {
+  await page.route('https://api.artic.edu/**', route => route.abort());
+  await page.goto('./#/atolye');
+  await page.getByLabel('Çalışma').selectOption('free');
+  await page.getByRole('button', { name: '1. sıra, 1. konum, boş' }).press('Enter');
+  await page.goto('./#/eser/cma-108857');
+  await page.getByRole('link', { name: 'Atölyede doku' }).click();
+  await expect(page.getByLabel('Teknik')).toHaveValue('asymmetric');
+  await page.getByRole('button', { name: 'Çivit mavisi', exact: true }).click();
+  await page.getByRole('button', { name: '1. sıra, 1. konum, hedef Çivit mavisi' }).click();
+  await page.reload();
+  await expect(page.getByRole('button', { name: '1. sıra, 1. konum, Çivit mavisi' })).toBeVisible();
+  await page.getByRole('link', { name: 'Kendi dokumana dön' }).click();
+  await expect(page.getByRole('button', { name: '1. sıra, 1. konum, Kökboya kırmızısı' })).toBeVisible();
+});
+
 test('mobile navigation, course, and accessibility checks', async ({ page }) => {
   await page.route('https://api.artic.edu/**', route => route.abort());
   await page.setViewportSize({ width: 390, height: 844 });

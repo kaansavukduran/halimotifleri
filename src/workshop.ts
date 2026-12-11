@@ -23,18 +23,17 @@ export type View = 'front' | 'angle' | 'section';
 
 type Renderer = { draw: (state: State, selected: Part, view: View, technique: Technique) => void; destroy: () => void; };
 
-export function mountWorkshop(root: HTMLElement, startingTechnique?: string, initialPattern?: string) {
+export function mountWorkshop(root: HTMLElement, startingTechnique?: string, exercise?: string) {
   const initial: Technique | undefined = Object.hasOwn(techniques, startingTechnique ?? '') ? startingTechnique as Technique : undefined;
-  const archive = readStorage<unknown>(key, null);
+  const scope = exercise && initial ? `${exercise}:${initial}` : exercise ?? initial;
+  const storageKey = scope ? `${key}:${scope}` : key;
+  const archive = readStorage<unknown>(storageKey, null);
   const previous = archive && typeof archive === 'object' ? archive as { technique?: Technique; guided?: boolean; state?: unknown; pattern?: string } : null;
-  let technique = initial ?? (previous?.technique && Object.hasOwn(techniques, previous.technique) ? previous.technique : 'symmetric');
-  let guided = initial ? true : previous?.guided !== false;
-  const selectedPattern = initialPattern === 'stripe' ? 'stripe' : initial ? '' : previous?.pattern;
-  let pattern = guided ? (selectedPattern === 'stripe' ? stripe : patterns[technique]) : undefined;
-  const canRestore = previous?.technique === technique && previous.guided === guided
-    && (!initial || (previous.pattern || '') === selectedPattern)
-    && validState(previous.state) && previous.state.row <= (pattern?.length ?? rows);
-  let state = canRestore && validState(previous?.state) ? previous.state : blank();
+  let technique = previous?.technique && Object.hasOwn(techniques, previous.technique) ? previous.technique : initial ?? 'symmetric';
+  let guided = previous?.guided !== false;
+  let savedStripe = previous?.pattern === 'stripe';
+  let pattern = guided ? (savedStripe ? stripe : patterns[technique]) : undefined;
+  let state = validState(previous?.state) && previous.state.row <= (pattern?.length ?? rows) ? previous.state : blank();
   let history: State[] = [];
   let color = 0;
   let part: Part = 'warp';
@@ -45,6 +44,7 @@ export function mountWorkshop(root: HTMLElement, startingTechnique?: string, ini
 
   root.innerHTML = `
   <div class="section-heading"><div><p class="kicker">UYGULAMALI DERS</p><h1>Dokuma Atölyesi</h1><p>İplikleri incele, bir sıra doku ve desenin nasıl oluştuğunu gör.</p></div></div>
+  ${scope ? '<p class="text-link"><a href="#/atolye">Kendi dokumana dön</a></p>' : ''}
   <div class="workshop-layout">
     <section class="studio">
       <div class="studio-bar">
@@ -118,7 +118,7 @@ export function mountWorkshop(root: HTMLElement, startingTechnique?: string, ini
   }
 
   function save() {
-    return writeStorage(key, { technique, guided, pattern: selectedPattern || '', state });
+    return writeStorage(storageKey, { technique, guided, pattern: savedStripe ? 'stripe' : '', state });
   }
 
   async function setScene(scene: string) {
@@ -175,12 +175,10 @@ export function mountWorkshop(root: HTMLElement, startingTechnique?: string, ini
   });
 
   function restart(nextTechnique = technique, nextGuided = guided) {
-    if (initial && (nextTechnique !== technique || nextGuided !== guided)) {
-      window.history.replaceState(null, '', '#/atolye');
-    }
+    if (nextTechnique !== technique) savedStripe = false;
     technique = nextTechnique;
     guided = nextGuided;
-    pattern = guided ? (selectedPattern === 'stripe' ? stripe : patterns[technique]) : undefined;
+    pattern = guided ? (savedStripe ? stripe : patterns[technique]) : undefined;
     state = blank();
     history = [];
     const saved = save();
