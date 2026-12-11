@@ -1,4 +1,5 @@
-import { mountTypes } from "./types-index";
+import { mountTypes } from './types-index';
+import { mountArchive } from './archive';
 import { version as appVersion } from '../package.json';
 import '@fontsource-variable/bricolage-grotesque/wght.css';
 import '@fontsource-variable/instrument-sans/wght.css';
@@ -49,7 +50,7 @@ function renderHome() {
         </div>
       </section>
       <section class="featured" aria-labelledby="featured-title">
-        <div class="subheading"><div><p class="kicker">KOLEKSİYON</p><h2 id="featured-title">Müzeden üç eser</h2></div><a href="#/eserler" class="text-link">Tüm eserler ${arrow}</a></div>
+        <div class="subheading"><div><p class="kicker">KOLEKSİYON</p><h2 id="featured-title">Müzeden üç eser</h2></div><a href="#/koleksiyon" class="text-link">Dünya koleksiyonu ${arrow}</a></div>
         <div id="home-artifacts" class="artifact-grid">${featuredRecords().map(record => galleryCard(record)).join('')}</div>
       </section>
       <section class="home-lesson"><div><h2>Bir halı nasıl üretilir?</h2><p>Lifin hazırlanmasından dokumanın tezgâhtan alınmasına kadar her aşamayı incele.</p></div><a class="button secondary" href="#/dersler">Üretim dersleri ${arrow}</a></section>
@@ -72,7 +73,7 @@ function render() {
   const root = document.createElement('div');
   root.className = home ? 'home' : 'route';
   main.replaceChildren(root);
-  const parentSection = ({ turler: 'atlas', eser: 'eserler', karsilastir: 'eserler', motif: 'motifler', ders: 'dersler' } as Record<string, string>)[section] ?? section;
+  const parentSection = ({ koleksiyon: 'eserler', turler: 'atlas', eser: 'eserler', karsilastir: 'eserler', motif: 'motifler', ders: 'dersler' } as Record<string, string>)[section] ?? section;
   for (const link of nav) {
     if (link.hash === '#/' + parentSection) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -96,6 +97,10 @@ function render() {
       });
       break;
     }
+    case 'koleksiyon':
+      root.innerHTML = '<p role="status">Müze kayıtları yükleniyor…</p>';
+      void mountArchive(root, id, query);
+      break;
     case 'turler': mountTypes(root, query); break;
     case 'atlas':
       root.innerHTML = renderAtlas(query);

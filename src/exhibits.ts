@@ -45,6 +45,7 @@ export function renderGallery(query: URLSearchParams) {
   const period = query.get('donem') ?? '';
   return `
   <div class="section-heading"><div><p class="kicker">MÜZE KOLEKSİYONU</p><h1>Eserler</h1><p>Halıları ve kilimleri kurum kayıtlarıyla birlikte incele.</p></div><a class="button secondary" href="#/karsilastir">İki eseri karşılaştır ${arrow}</a></div>
+  <p class="text-link"><a href="#/koleksiyon">Dünya koleksiyonunda ara ${arrow}</a></p>
   <form id="gallery-filters" class="gallery-filters">
     <label for="gallery-search">Eser ara<input type="search" id="gallery-search" name="ara" placeholder="Eser, motif veya envanter no." value="${escape(query.get('ara') ?? '')}"></label>
     <label for="gallery-region">Bölge<select id="gallery-region" name="bolge"><option value="">Tüm bölgeler</option>${regions.map(value => `<option value="${value.id}" ${value.id === region ? 'selected' : ''}>${value.title}</option>`).join('')}</select></label>

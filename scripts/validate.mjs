@@ -80,3 +80,23 @@ for (const [region, types] of Object.entries(regionalTypes)) {
 }
 console.log(`Validated ${typeArtifacts.size} sourced regional types.`);
 console.log(`Validated ${records.length} inventory records and ${motifNames.size} motifs.`);
+
+const archive = JSON.parse(await readFile(new URL('../public/archive.json', import.meta.url), 'utf8'));
+const links = new Set(records.map(r => r.source));
+let illustrated = 0;
+for (const entry of archive) {
+  assert.match(entry.id, /^[a-z]+-[a-z0-9]+$/);
+  assert(!ids.has(entry.id) && !links.has(entry.url), entry.id);
+  ids.add(entry.id);
+  links.add(entry.url);
+  assert.match(entry.url, /^https:\/\//);
+  assert(entry.kind && entry.original && entry.museum && entry.inv, entry.id);
+  if (entry.start != null) assert(entry.start <= entry.end, entry.id);
+  if (entry.image) {
+    assert(entry.credit && ['CC0', 'PDM', 'CC BY 4.0'].includes(entry.license), entry.id);
+    const image = await readFile(new URL(`../public/archive/${entry.id}.webp`, import.meta.url));
+    assert(image.length > 500 && image.toString('ascii', 8, 12) === 'WEBP', entry.id);
+    illustrated++;
+  }
+}
+console.log(`Verified ${archive.length} archive sources and ${illustrated} illustrated entries.`);

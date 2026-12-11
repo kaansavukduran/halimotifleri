@@ -388,3 +388,22 @@ test('type index connects local traditions and subtypes to the marked example', 
   await page.getByRole('link', { name: 'Şirvan · Baklavalı halı', exact: true }).click();
   await expect(page.locator('h1')).toHaveText('Baklavalı Şirvan halısı');
 });
+
+test('world archive retains search and shows licensed images with original museum data', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('./#/koleksiyon');
+  await expect(page.locator('.archive-grid article')).toHaveCount(24);
+  await page.getByRole('link', { name: 'Sayfa 2', exact: true }).click();
+  await expect(page.locator('.archive-pages [aria-current]')).toHaveText('2');
+  await page.getByLabel('Arşivde ara').fill('50.190.1');
+  await page.locator('.archive-grid a[href*="met-451024"]').click();
+  await expect(page.locator('h1')).toContainText('50.190.1');
+  await page.locator('.archive-details img').evaluate(img => (img as HTMLImageElement).decode());
+  await expect(page.locator('.photo-credit')).toContainText('CC0');
+  await expect(page.getByRole('link', { name: 'Kurum kaydını aç' })).toHaveAttribute('href', /search\/451024$/);
+  await page.locator('.back-link').click();
+  await expect(page.getByLabel('Arşivde ara')).toHaveValue('50.190.1');
+  await page.getByLabel('Arşivde ara').fill('uydurulmuşbaşlık');
+  await expect(page.getByRole('status')).toContainText('kayıt yok');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+});

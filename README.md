@@ -34,3 +34,9 @@ Depo ayarlarında **Pages → Source → GitHub Actions** etkin olduğunda, `mai
 Cleveland Museum of Art eserlerinin CC0 fotoğrafları `public/media/museum` altında saklanır. Kaynak görsel, lisans, tarih ve görsel üzerinde incelenerek işaretlenen motifler `src/artifacts.json` dosyasındadır. Fotoğraflar kırpılmadan WebP biçimine dönüştürülmüştür. [Cleveland Museum of Art Open Access](https://github.com/ClevelandMuseumArt/openaccess)
 
 The East Asian and North African photos from Wikimedia Commons retain their individual CC0, Public Domain Mark, CC BY, or CC BY-SA designation and attribution. The source file page and license are linked from each artifact. The locally served WebP files preserve the original framing.
+
+## Dünya koleksiyonu
+
+`#/koleksiyon` arşivi, elle işaretlenmiş atlas seçkisinden ayrı yüklenir. Her kayıt için özgün başlık, kurum, numara ve kaynak bağlantısı saklanır. Fotoğraf varsa dönüştürülmüş WebP dosyası ve lisans bilgisi birlikte yayımlanır. Arşivdeki fotoğraf sayısı kayıt sayısından bağımsızdır.
+
+The Met kayıtları [Open Access CSV](https://github.com/metmuseum/openaccess) verisinden alınmıştır. Halı ve kilim nesne adları üzerinden çizimler, aletler, numuneler ve mevcut seçkideki envanter numaraları elenmiştir. [Koleksiyon API’si](https://metmuseum.github.io/) üzerinden envanter numarası eşleşen kamu malı fotoğraflar CC0 kapsamında kullanılır. Tarih aralıkları müzenin katalog tarihleridir.
