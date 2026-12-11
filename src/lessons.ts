@@ -1,5 +1,5 @@
-import { lessons, sources, type Photo } from './content';
-import { arrow, escape, readStorage, sourceLink, writeStorage } from './dom';
+import { artifacts, lessons, sources, type Photo } from './content';
+import { arrow, escape, sourceLink } from './dom';
 import { imageTag } from './exhibits';
 
 type Lesson = typeof lessons[number];
@@ -7,7 +7,7 @@ type Lesson = typeof lessons[number];
 const lessonPhotos: Partial<Record<Lesson['id'], { title: string; text: string; image: Photo }>> = {
   lif: {
     title: 'Ravangla’da yün eğirme',
-    text: 'Hindistan’ın Sikkim eyaletindeki Tibet halısı atölyesinde, lif demetinden çekilen yün ipliği eğirme düzeneğine doğru uzanıyor.',
+    text: 'Hindistan’ın Sikkim eyaletindeki bu atölyede dokumacı, bir elinde kabarık bir yün demeti tutuyor. İki elinin arasında lifler inceliyor. Eğirme düzeneğinin verdiği büküm, lifleri bir arada tutuyor.',
     image: {
       url: 'media/lessons/ravangla-yun.webp', width: 815, height: 615,
       alt: 'Ravangla’daki bir halı atölyesinde, bir elinde yün liflerini tutarak iplik eğiren dokumacı',
@@ -28,20 +28,21 @@ const lessonPhotos: Partial<Record<Lesson['id'], { title: string; text: string; 
 };
 
 export function renderLessons() {
-  const stored = readStorage<unknown>('halimotifleri.dersler', []);
-  const completed = Array.isArray(stored) ? stored : [];
   return `<div class="section-heading"><div><p class="kicker">LİFTEN BİTMİŞ HALIYA</p><h1>Üretim Dersleri</h1><p>Malzemeyi, tezgâhı ve dokuma yöntemlerini altı kısa derste öğren.</p></div></div>
-    <div class="lessons-list">${lessons.map(lesson => `<a href="#/ders/${lesson.id}"><div><h2>${lesson.title}${completed.includes(lesson.id) ? ' <small>Tamamlandı</small>' : ''}</h2><p>${lesson.intro}</p></div>${arrow}</a>`).join('')}</div>`;
+    <div class="lessons-list">${lessons.map(lesson => `<a href="#/ders/${lesson.id}"><div><h2>${lesson.title}</h2><p>${lesson.intro}</p></div>${arrow}</a>`).join('')}</div>`;
 }
 
 export function renderLesson(lesson: Lesson) {
   const source = sources[lesson.source];
   const photo = lessonPhotos[lesson.id];
+  const example = lesson.example;
+  const record = artifacts.find(item => item.id === example.artifact)!;
+  const next = lessons[lessons.indexOf(lesson) + 1];
   return `<a class="back-link" href="#/dersler">← Üretim Dersleri</a>
     <div class="section-heading"><div><h1>${lesson.title}</h1><p>${lesson.intro}</p></div></div>
     <div class="lesson-layout">
       <section class="studio lesson-visual"><div id="lesson-diagram"></div><div class="lesson-control"><label for="lesson-step">Ders adımı</label><input id="lesson-step" type="range" min="1" max="${lesson.steps.length}" step="1" value="1"></div></section>
-      <section class="lesson-copy"><h2 id="lesson-title"></h2><p id="lesson-copy"></p>
+      <section class="lesson-copy"><div aria-live="polite" aria-atomic="true"><h2 id="lesson-title"></h2><p id="lesson-copy"></p></div>
         <div class="work-actions"><button class="button secondary" id="lesson-prev">Önceki</button><button class="button primary" id="lesson-next">Sonraki</button></div>
         <p class="text-link">${sourceLink(source.url, source.title)}</p>
         ${'technique' in lesson ? `<div class="work-actions">
@@ -54,10 +55,21 @@ export function renderLesson(lesson: Lesson) {
       <div><h2 id="lesson-photo-title">${photo.title}</h2><p>${photo.text}</p></div>
       <figure>${imageTag(photo.image, false)}<figcaption class="photo-credit">${escape(photo.image.credit)} · ${sourceLink(photo.image.licenseUrl!, photo.image.rights)} · ${sourceLink(photo.image.source!, 'Özgün fotoğraf')} · WebP’ye dönüştürüldü</figcaption></figure>
     </section>` : ''}
-    <form class="lesson-question" id="lesson-question"><fieldset><legend>${lesson.question}</legend>
-      ${lesson.options.map((option, index) => `<label><input type="radio" name="cevap" value="${index}" required>${option}</label>`).join('')}
-      </fieldset><button class="button secondary">Kontrol et</button><p role="status" id="lesson-status"></p>
-    </form>`;
+    <section class="lesson-example" aria-labelledby="example-title">
+      <div>
+        <p class="kicker">KOLEKSİYONDAN</p>
+        <h2 id="example-title">${example.title}</h2>
+        <p>${example.text}</p>
+      </div>
+      <a href="#/eser/${record.id}?motif=${example.motif}">
+        ${record.image ? imageTag(record.image, false) : ''}
+        <span>${escape(record.title)} ${arrow}</span>
+      </a>
+    </section>
+    <nav class="lesson-continue" aria-label="Dersler arasında gezin">
+      ${next ? `<a href="#/ders/${next.id}"><span class="kicker">SONRAKİ DERS</span>${next.title} ${arrow}</a>`
+        : `<a href="#/atolye">Dokuma Atölyesi’ne geç ${arrow}</a>`}
+    </nav>`;
 }
 
 export function bindLesson(root: HTMLElement, lesson: Lesson) {
@@ -79,20 +91,29 @@ export function bindLesson(root: HTMLElement, lesson: Lesson) {
   prev.addEventListener('click', () => draw(Number(slider.value) - 2));
   next.addEventListener('click', () => draw(Number(slider.value)));
   slider.addEventListener('input', () => draw(Number(slider.value) - 1));
-  root.querySelector<HTMLFormElement>('#lesson-question')!.addEventListener('submit', event => {
-    event.preventDefault();
-    const value = new FormData(event.target as HTMLFormElement).get('cevap');
-    const status = root.querySelector<HTMLElement>('#lesson-status')!;
-    if (Number(value) !== lesson.correct) {
-      status.textContent = 'Tekrar dene. Ders adımlarında bu işlemin görselini inceleyebilirsin.';
-      return;
-    }
-    const saved = readStorage<unknown>('halimotifleri.dersler', []);
-    const done = Array.isArray(saved) ? saved.filter(item => typeof item === 'string') : [];
-    const persisted = writeStorage('halimotifleri.dersler', [...new Set([...done, lesson.id])]);
-    status.textContent = persisted ? 'Doğru. Ders tamamlandı.' : 'Doğru. Bu tarayıcıda ilerleme kaydedilemedi.';
-  });
   draw(0);
+}
+
+function flatWeave(step: number) {
+  const spacing = step === 2 ? 16 : 32;
+  const count = step === 0 ? 2 : 6;
+  const warp = Array.from({ length: 10 }, (_, col) => 120 + col * 40);
+  const threads = warp.map(x => `<path d="M${x} 36V274" stroke="#a98261" stroke-width="11"/>`);
+  for (let row = 0; row < count; row++) {
+    const y = 155 + ((count - 1) / 2 - row) * spacing;
+    const edge = 200 + Math.min(row, count - 1 - row) * 40;
+    const left = step === 0 ? 96 : edge;
+    const right = step === 0 ? 504 : 600 - edge;
+    threads.push(`<path d="M${left} ${y}H${right}" stroke="#a94436" stroke-width="15"/>`);
+    if (step > 0) {
+      threads.push(`<path d="M102 ${y}H${left - 3} M${right + 3} ${y}H498" stroke="#2d5064" stroke-width="15"/>`);
+    }
+    // Every other warp passes in front of the weft, alternating on the next row.
+    for (let col = row % 2; col < warp.length; col += 2) {
+      threads.push(`<path d="M${warp[col]} ${y - 8}v16" stroke="#a98261" stroke-width="11"/>`);
+    }
+  }
+  return threads.join('');
 }
 
 function diagram(id: Lesson['id'], index: number, title: string) {
@@ -108,7 +129,7 @@ function diagram(id: Lesson['id'], index: number, title: string) {
     ? 'M279 111v63q0 49-37 49t-36-43q12-32 37-25l57 23 57-23q25-7 37 25 1 43-36 43t-37-49v-63'
     : 'M294 111v63q0 49-47 49t-40-43q11-38 45-23l71 26q48 19 65-14v-58';
   const surface = `<path d="M131 233h339" stroke="#2d5064" stroke-width="18" stroke-linecap="round"/>${Array.from({ length: 16 }, (_, n) => `<path d="M${145 + n * 20} 230v-${id === 'bitirme' && index > 0 ? 52 : 38 + (n * 7 % 25)}" stroke="#a94436" stroke-width="10" stroke-linecap="round"/>`).join('')}`;
-  const graphics = id === 'lif' ? fibers : (id === 'dugum' && index < 2)
+  const graphics = id === 'duz' ? flatWeave(index) : id === 'lif' ? fibers : (id === 'dugum' && index < 2)
     ? `<circle cx="244" cy="184" r="24" fill="#b89770"/><circle cx="356" cy="184" r="24" fill="#b89770"/><path d="${knot}" fill="none" stroke="#a94436" stroke-width="11" stroke-linecap="round"/>`
     : (id === 'bitirme' || (id === 'uretim' && index === 2))
       ? surface

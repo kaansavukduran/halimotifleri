@@ -31,8 +31,6 @@ h3 { font-size: 1.35rem; }
 img { display: block; max-width: 100%; }
 svg { display: block; }
 hr { border: 0; border-top: 1px solid var(--line); margin: 26px 0; }
-fieldset { border: 0; padding: 0; margin: 0 0 16px; }
-legend { font-family: var(--heading); font-size: 1.23rem; font-weight: 720; margin-bottom: 12px; }
 .shell { width: var(--shell); margin-inline: auto; }
 .skip { position: fixed; z-index: 12; top: 8px; left: 8px; padding: 10px 14px; background: white; transform: translateY(-150%); }
 .skip:focus { transform: none; }
@@ -198,22 +196,28 @@ input[type="range"] { width: 100%; accent-color: var(--rust); }
 .lessons-list a:hover { background: #f1e4d6; }
 .lessons-list h2 { font-size: 1.65rem; margin-bottom: 6px; }
 .lessons-list p { color: var(--muted); margin: 0; }
-.lessons-list small { margin-left: 8px; font-family: "Instrument Sans Variable", system-ui, sans-serif; letter-spacing: 0; font-size: .76rem; color: #50684c; }
 .lesson-layout, .workshop-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(286px, 1fr); gap: 16px; align-items: start; }
 .lesson-visual { background: #eedfca; }
 #lesson-diagram svg { width: 100%; height: auto; }
 .lesson-copy { padding: 15px; }
 .lesson-copy h2 { margin-bottom: 10px; }
+.lesson-copy .text-link { margin-top: 16px; font-size: .9rem; }
 .lesson-control { display: flex; align-items: center; gap: 12px; padding: 14px; border-top: 1px solid var(--line); background: var(--canvas); }
 .lesson-control label { min-width: max-content; }
 .lesson-field-photo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: start; gap: 20px; margin-top: 24px; }
 .lesson-field-photo h2 { margin-bottom: 10px; }
 .lesson-field-photo figure { margin: 0; background: var(--canvas); border: 1px solid var(--line); }
 .lesson-field-photo img { display: block; width: 100%; height: auto; }
-.lesson-question { margin-top: 24px; padding: 15px; border: 1px solid var(--line); background: var(--canvas); }
-.lesson-question label { display: flex; gap: 8px; align-items: center; min-height: 29px; }
-.lesson-question input { accent-color: var(--rust); }
-.lesson-question p { margin: 8px 0 0; }
+.lesson-example { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; gap: 20px; border-block: 1px solid var(--line); margin-top: 32px; padding-block: 26px; }
+.lesson-example h2 { margin-bottom: 12px; }
+.lesson-example p:last-child { max-width: 52ch; margin: 0; }
+.lesson-example a { display: flex; align-items: center; gap: 18px; color: var(--rust-dark); font-weight: 670; text-underline-offset: .25em; }
+.lesson-example img { width: 34%; height: auto; max-height: 220px; object-fit: contain; }
+.lesson-continue { display: flex; justify-content: flex-end; margin-top: 24px; }
+.lesson-continue a { text-decoration: none; font: 700 1.4rem var(--heading); }
+.lesson-continue a:hover { color: var(--rust-dark); }
+.lesson-continue .kicker { display: block; margin-bottom: 6px; font-family: "Instrument Sans Variable", system-ui, sans-serif; }
+
 .studio { border: 1px solid var(--line); background: var(--canvas); }
 .studio-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 7px; padding: 9px; border-bottom: 1px solid var(--line); }
 .segmented { display: flex; gap: 2px; padding: 2px; background: #eee2d4; }
@@ -272,7 +276,7 @@ dialog h2 { margin-bottom: 10px; font-size: 1.75rem; }
   .hero-visual { min-height: 275px; height: min(66vw, 430px); }
   .hero-visual img { object-position: 64% 42%; }
   .home-content, .page { padding-top: 34px; }
-  .explore-grid, .lesson-layout, .workshop-layout, .artifact-detail, .atlas-board, .lesson-field-photo { grid-template-columns: 1fr; }
+  .explore-grid, .lesson-layout, .workshop-layout, .artifact-detail, .atlas-board, .lesson-field-photo, .lesson-example { grid-template-columns: 1fr; }
   .explore-card { min-height: 86px; }
   .artifact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
   .artifact-preview { min-height: 100px; }

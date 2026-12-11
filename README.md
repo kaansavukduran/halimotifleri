@@ -2,6 +2,10 @@
 
 Türkçe dünya halı atlası, müze koleksiyonu ve tarayıcıda çalışan dokuma atölyesi.
 
+## Ders anlatımı
+
+Her ders bir üretim aşamasını çizimlerle açıklar ve koleksiyonda o tekniğin izlenebileceği bir ayrıntıya bağlanır. Okur adımlar arasında serbestçe gezebilir ve dilediğinde atölyede deneyebilir. Açıkça istenmedikçe derslere sınav, puanlama veya ilerlemek için cevap verme koşulu eklemeyin.
+
 ## Geliştirme
 
 Node.js 24 ve npm gerektirir.

@@ -192,9 +192,41 @@ test('mobile navigation, course, and accessibility checks', async ({ page }) => 
   await page.goto('./#/ders/dugum');
   await page.getByRole('button', { name: 'Sonraki' }).click();
   await expect(page.getByRole('heading', { name: 'Asimetrik düğümü karşılaştır' })).toBeVisible();
-  await page.getByLabel('İki çözgünün arasından').check();
-  await page.getByRole('button', { name: 'Kontrol et' }).click();
-  await expect(page.getByRole('status')).toHaveText('Doğru. Ders tamamlandı.');
+  await expect(page.locator('#lesson-copy')).toContainText('bir çözgüyü tam çevreler');
+  await page.getByRole('link', { name: 'Asimetrik düğümü uygula' }).click();
+  await expect(page.getByLabel('Teknik')).toHaveValue('asymmetric');
+  await page.getByRole('link', { name: 'Derse dön' }).click();
+  await expect(page.getByRole('heading', { name: 'Halı düğümleri' })).toBeVisible();
+});
+
+test('all six lessons offer a marked example and uninterrupted reading on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('./#/dersler');
+  await page.evaluate(() => localStorage.setItem('halimotifleri.dersler', '["lif"]'));
+  await page.reload();
+  await expect(page.locator('.lessons-list a')).toHaveCount(6);
+  await expect(page.locator('.lessons-list')).not.toContainText('Tamamlandı');
+  await page.getByRole('link', { name: /Liften ipliğe/ }).click();
+  for (const [id, title] of [
+    ['lif', 'Liften ipliğe'], ['plan', 'Desenden tezgâha'], ['duz', 'Düz dokuma'],
+    ['dugum', 'Halı düğümleri'], ['bitirme', 'Bitirme ve bakım'], ['uretim', 'El ve makine üretimi'],
+  ]) {
+    await expect(page).toHaveURL(new RegExp('#/ders/' + id + '$'));
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+    await expect(page.locator('#lesson-copy')).not.toBeEmpty();
+    await expect(page.locator('main form, main input[type=radio]')).toHaveCount(0);
+    await expect(page.locator('main')).not.toContainText('Kontrol et');
+    const example = page.locator('.lesson-example');
+    await expect(example.getByRole('heading')).toBeVisible();
+    await example.locator('img').scrollIntoViewIfNeeded();
+    await example.locator('img').evaluate(img => (img as HTMLImageElement).decode());
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+    await example.getByRole('link').click();
+    await expect(page.locator('.photo-mark[aria-pressed=true]')).toHaveCount(1);
+    await page.goBack();
+    await page.locator('.lesson-continue a').click();
+  }
+  await expect(page.getByRole('heading', { name: 'Dokuma Atölyesi' })).toBeVisible();
 });
 
 test('static catalog renders an eligible photo and keeps a restricted record image-free', async ({ page }) => {

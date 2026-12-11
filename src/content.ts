@@ -176,32 +176,50 @@ export const motifs: Motif[] = [
 export const lessons = [
   { id: 'lif', title: 'Liften ipliğe', intro: 'Yünün nasıl ayrıldığını, büküldüğünü ve dokumaya hazırlandığını keşfet.', source: 'textile', steps: [
     ['Lifi ayır', 'Yün kırpılır, temizlenir ve lifler taranır. Lif demetleri çekilebilecek düzenli bir yapı kazanır.'],
-    ['İpliği eğir', 'Lif demetini çekip bükmek, liflerin birbirine tutunmasını sağlar. Büküm, ipliğin davranışını değiştirir.'],
+    ['İpliği eğir', 'Eğirme sırasında dokumacı demetten azar azar lif çeker. Lifler büküldükçe birbirine tutunur ve uzun bir iplik oluşturur.'],
     ['Çileyi boya', 'İplik boyaya uygun biçimde hazırlanır. Bitkisel, hayvansal veya sentetik boyalar üretimin yeri ve tarihine göre değişir.'],
-  ], question: 'Lifleri çekip birbirine tutunduran işlem hangisi?', options: ['Eğirme', 'Sıkıştırma', 'Çözgü sarma'], correct: 0 },
+  ], example: {
+    artifact: 'cma-103850', motif: 'baklava', title: 'Elde eğrilmiş yün',
+    text: 'Bu Diné omuz örtüsünde dokumacı, elde eğrilmiş yün ipliklerle kırmızı zemini ve baklavaları birbirine bağlayan koyu çizgileri dokumuş.',
+  } },
   { id: 'plan', title: 'Desenden tezgâha', intro: 'Kompozisyonu bir dokuma planına dönüştür ve çözgüyü tanı.', source: 'met', steps: [
     ['Zemini ve bordürü ayır', 'Zemin halının ana alanını kaplar. Bordür, zeminin çevresinde tekrar edebilir.'],
     ['Deseni ızgaraya aktar', 'Izgara üzerindeki her kutu renk konumunu belirtir. Gerçek dokumada kullanılacak birim seçilen tekniğe bağlıdır.'],
-    ['Çözgüyü ger', 'Birbirine paralel çözgü ipleri kirișler arasında gerilir. Bunlar dokumanın taşıyıcısıdır.'],
-  ], question: 'Tezgâh boyunca gergin duran ipler hangileri?', options: ['Hav', 'Çözgü', 'Atkı'], correct: 1 },
+    ['Çözgüyü ger', 'Birbirine paralel çözgü ipleri kirişler arasında gerilir. Bunlar dokumanın taşıyıcısıdır.'],
+  ], example: {
+    artifact: 'cma-136912', motif: 'bordur', title: 'Desenin çerçevesi',
+    text: 'Şirvan halısında büyük kızıl baklava ortada yer alıyor. Kenar boyunca tekrarlanan küçük geometrik biçimler ise bordürü oluşturuyor.',
+  } },
   { id: 'duz', title: 'Düz dokuma', intro: 'Kilimde rengin yüzeyi nasıl oluşturduğunu gör.', source: 'textile', technique: 'flat', steps: [
-    ['Çözgü aralığını aç', 'Atkı, çözgülerin arasından enine geçer. Basit düz dokumada iplik, çözgülerin üstünden ve altından sırayla ilerler.'],
-    ['Renk alanlarını oluştur', 'Bazı kilimlerde renkli atkı yalnızca kendi renk alanı içinde gidip gelir. Birleşme biçimi tekniğe göre değişir.'],
-    ['Atkıyı sıklaştır', 'Atkı itilerek ön sıraya yaklaştırılır. Tezgâhta şeritli bir örnek doku.'],
-  ], question: 'Düz dokumada renkli yüzeyi bu örnekte ne oluşturur?', options: ['Düğüm havı', 'Atkı ipliği', 'Tezgâh kirişi'], correct: 1 },
+    ['Çözgü aralığını aç', 'Dikey duran açık renkli ipler çözgüdür. Kırmızı atkı bir çözgünün üstünden, yanındakinin altından geçer. Dönüşte bu sıra tersine döner.'],
+    ['Renk alanlarını oluştur', 'Kırmızı atkı ortada, mavi atkılar iki yanda gidip gelir. Kırmızı atkının döndüğü yer değiştikçe ortadaki alan daralır ve yeniden genişler.'],
+    ['Atkıyı sıklaştır', 'Dokumacı her yeni atkıyı önceki sıraya doğru sıkıştırır. Atkılar sıklaştıkça çözgüleri örter ve renkli yüzey ortaya çıkar.'],
+  ], example: {
+    artifact: 'cma-136909', motif: 'basamakli-nis', title: 'Atkılarla çizilen basamaklar',
+    text: 'Bu kilimde kırmızı atkının kapladığı alan yukarı doğru daralıyor. Renk sınırının birkaç sırada bir içeri kayması nişe basamaklı biçimini veriyor.',
+  } },
   { id: 'dugum', title: 'Halı düğümleri', intro: 'İki çözgü etrafındaki simetrik ve asimetrik iplik yolunu karşılaştır.', source: 'met', technique: 'symmetric', steps: [
-    ['Simetrik düğüme bak', 'İplik iki çözgüyü ayrı ayrı çevreler. Havın iki ucu, komşu çözgülerin arasından çıkar.'],
+    ['Simetrik düğüme bak', 'İplik iki çözgüyü ayrı ayrı çevreler. İki uç da çözgülerin arasından yüzeye çıkar. Bu uçlar bir araya gelerek halının tüylü yüzeyini, yani havını oluşturur.'],
     ['Asimetrik düğümü karşılaştır', 'İplik bir çözgüyü tam çevreler ve komşu çözgünün yanından geçer. Düğüm sağa ya da sola açık olabilir.'],
-    ['Bir sırayı tamamla', 'Düğümler bağlandıktan sonra zemin atkısı geçirilir ve sıra sıkıştırılır. Tezgâhta sırayı kendin tamamla.'],
-  ], question: 'Simetrik düğümde hav uçları nereden çıkar?', options: ['İki çözgünün arasından', 'Kirişin içinden', 'Atkının iki ucundan'], correct: 0 },
-  { id: 'bitirme', title: 'Bitirme ve bakım', intro: 'Tezgâhtan inen dokumanın kenarı ve yüzeyi nasıl tamamlanır?', source: 'textile', steps: [
+    ['Bir sırayı tamamla', 'Dokumacı bir sıra düğüm bağladıktan sonra çözgülerin arasından zemin atkısını geçirir. Atkıyı sıkıştırınca düğümler yerlerine oturur.'],
+  ], example: {
+    artifact: 'cma-172571', motif: 'yaprak', title: 'Düğümlerden yapraklara',
+    text: 'Bu Uşak halısında dokumacı sarı ve kırmızı yünleri simetrik düğümlerle bağlamış. Yan yana gelen sarı hav uçları, kırmızı zemin üzerinde kıvrılan yaprakları oluşturuyor.',
+  } },
+  { id: 'bitirme', title: 'Bitirme ve bakım', intro: 'Saçakların nasıl oluştuğunu ve hav uzunluğunun yüzeyi nasıl etkilediğini gör.', source: 'textile', steps: [
     ['Uçları sabitle', 'Dokuma tezgâhtan ayrılırken uçlar ve kenarlar çözülmeye karşı sabitlenir. Saçaklar çoğu zaman çözgü uçlarıdır.'],
     ['Havı düzle', 'Düğümlü halıda hav bazı yöntemlerle kesilip eşitlenir. Kesim yüksekliği desenin ve dokunun görünüşünü etkiler.'],
     ['Yapıya göre bakım yap', 'Lif, boya ve hasar durumu temizlik yöntemini belirler. Bir müze eserine yapılacak müdahale konservasyon değerlendirmesi gerektirir.'],
-  ], question: 'Düğümlü halının kesilip düzlenen yüzeyi hangi kısımdır?', options: ['Çözgü', 'Hav', 'Kenar bağı'], correct: 1 },
+  ], example: {
+    artifact: 'commons-187844428', motif: 'serit', title: 'Uzun bırakılan hav',
+    text: 'Bu Fin kızak örtüsünün altındaki kırmızı kuşağın çevresinde uzun iplikler görülüyor. Dokumacı havın bir bölümünü kesmeden bırakmış.',
+  } },
   { id: 'uretim', title: 'El ve makine üretimi', intro: 'Düğümlü, dokuma ve tufting halılarının yapısal farklarını oku.', source: 'textile', steps: [
     ['El düğümünü incele', 'Her renkli hav ipliği çözgülere elle bağlanır. Düğümler ve atkılar birlikte dokumanın yapısına katılır.'],
     ['Makine dokumasını incele', 'Mekanik tezgâh iplik hareketlerini denetler. Kullanılan sisteme göre taban ve hav birlikte dokunabilir.'],
     ['Tufting yapısını karşılaştır', 'İğneler ipliği hazır bir taşıyıcı zemine geçirir. İlmekler kesilebilir veya bırakılabilir ve arka katman ipliklerin yerinde kalmasına yardımcı olabilir.'],
-  ], question: 'Tufting işleminde iplik önce hangi yüzeye geçirilir?', options: ['Hazır taşıyıcı zemin', 'Kökboya çilesi', 'Bitmiş bordür'], correct: 0 },
+  ], example: {
+    artifact: 'commons-58728114', motif: 'kartal', title: 'Kancayla çekilen ilmekler',
+    text: 'Bu halıda kartalın kanatlarını oluşturan ilmekleri dokumacı bir kancayla zeminden yukarı çekmiş. Tufting işleminde ise iğne ipliği zemine iterek öbür yüzde ilmek oluşturur.',
+  } },
 ] as const;
