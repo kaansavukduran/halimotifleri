@@ -767,3 +767,22 @@ test('type pages keep the selection, restore the card and reset when searching',
   await expect(page.locator('.result-tools')).toBeFocused();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
 });
+
+test('each regional reading list links to its photograph and original museum source',async({page})=>{
+  await page.setViewportSize({width:360,height:780});
+  for(const area of new Set(archiveStudies.map(study=>study.area))) {
+    const examples = archiveStudies.filter(study=>study.area===area);
+    const record = examples.at(-1)!;
+    const query = new URLSearchParams({incele:'arsiv',bolge:area});
+    await page.goto('./#/turler?'+query);
+    await expect(page.getByRole('status')).toContainText(examples.length+' fotoğraflı örnek');
+    const card = page.locator('.type-index article').filter({has:page.locator('a[href="#/koleksiyon/'+record.artifact+'"]')});
+    await expect(card.getByRole('link',{name:'Kaynak'})).toHaveAttribute('href',record.source);
+    await card.getByRole('link',{name:'Arşivde incele'}).click();
+    await expect(page.locator('h1')).toHaveText(record.name);
+    await expect(page.locator('.reading').first()).toContainText(record.reading);
+    await page.locator('.archive-details img').evaluate(img=>(img as HTMLImageElement).decode());
+    await page.locator('.back-link').click();
+    await expect(card.getByRole('link',{name:'Arşivde incele'})).toBeFocused();
+  }
+});

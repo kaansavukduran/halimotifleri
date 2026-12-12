@@ -92,3 +92,9 @@ Tür dizininde dokuz bölgeden 103 fotoğraflı örnek yer alır. 61 seçki eser
 ### 1.3.1 · Tür dizininde gezinme
 
 Her sayfada en fazla 36 örnek gösterilir. Sayfa, arama ve filtreler bağlantıda saklanır. Bir eserden dönüldüğünde seçilen kart yeniden odaklanır.
+
+### 1.3.2 – Bölgesel okumalar
+
+| Sürüm | Bölge | Eklenen fotoğraflı eser | Örnekler |
+| --- | --- | --- | --- |
+| 1.3.2 | Anadolu | 22 | Kuşlu, madalyonlu Uşak, Lotto, Milas ve Kula |
