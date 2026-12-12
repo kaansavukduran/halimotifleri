@@ -674,3 +674,38 @@ test('full screen inspection supports keyboard, dragging and a return to the mot
   await expect(expand).toBeFocused();
   await expect(page.locator('.photo-mark[aria-pressed=true]')).toBeVisible();
 });
+
+test('a personal list reunites selected and archival pieces independently of recent history',async({page})=>{
+  await page.setViewportSize({width:320,height:680});
+  await page.goto('./#/koleksiyon/met-451024');
+  await page.getByRole('button',{name:'Listeme ekle'}).click();
+  await page.goto('./#/eser/cma-164835');
+  await page.getByRole('button',{name:'Listeme ekle'}).click();
+  await page.locator('.library-link').click();
+  await page.reload();
+  const cards=page.locator('.artifact-grid article');
+  await expect(cards).toHaveCount(2);
+  await cards.last().locator('a').click();
+  await page.getByRole('button',{name:'Listemden çıkar'}).click();
+  await page.getByRole('link',{name:/Listeme dön/}).click();
+  await expect(cards).toHaveCount(1);
+  await page.getByRole('link',{name:/Son baktıklarım/}).click();
+  await expect(cards).toHaveCount(2);
+  await page.getByRole('button',{name:'Geçmişi duraklat'}).click();
+  await page.getByRole('button',{name:'Geçmişi temizle'}).click();
+  await page.goto('./#/eser/cma-164835');
+  await page.goto('./#/listem/gecmis');
+  await expect(cards).toHaveCount(0);
+  await page.getByRole('link',{name:/Kaydettiklerim/}).click();
+  await expect(cards).toHaveCount(1);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+});
+
+test('storage denied shows an explanation without claiming the work was saved',async({page})=>{
+  await page.addInitScript(()=>{Storage.prototype.setItem=()=>{throw new Error('denied');};});
+  await page.goto('./#/eser/cma-164835');
+  const button=page.getByRole('button',{name:'Listeme ekle'});
+  await button.click();
+  await expect(page.locator('.save-work')).toContainText('kaydedilemedi');
+  await expect(button).toBeVisible();
+});

@@ -1,3 +1,4 @@
+import { mountLibrary } from './library';
 import { renderHistory } from './history';
 import { mountTypes } from './types-index';
 import { mountArchive } from './archive';
@@ -17,7 +18,7 @@ import { getRecord } from './museum';
 
 const main = document.querySelector<HTMLElement>('#content')!;
 document.querySelector<HTMLElement>('#site-version')!.textContent = `v${appVersion}`;
-const nav = [...document.querySelectorAll<HTMLAnchorElement>('.header-inner nav a')];
+const nav = [...document.querySelectorAll<HTMLAnchorElement>('.header-inner nav a, .library-link')];
 let dispose: (() => void) | undefined;
 let routeVersion = 0;
 
@@ -54,6 +55,9 @@ function render() {
       mountHome(root);
       break;
     }
+    case 'listem':
+      ready = mountLibrary(root,id==='gecmis');
+      break;
     case 'koleksiyon':
       root.innerHTML = '<p role="status">Müze kayıtları yükleniyor…</p>';
       ready = mountArchive(root, id, query);

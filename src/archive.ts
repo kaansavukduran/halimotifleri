@@ -1,3 +1,4 @@
+import { bindSave, saveControl } from './saved';
 import { bindViewer } from './viewer';
 import { version } from '../package.json';
 import { asset, escape, sourceLink } from './dom';
@@ -128,7 +129,7 @@ function comparison(a: Entry, b: Entry, query: URLSearchParams) {
     <div class="section-heading"><div><h1>İki dokuma</h1>
       <p>${both.length ? 'İki kayıtta da geçen özellikler · ' + escape(both.join(', ')) : 'Ölçüleri ve yapım tekniklerini müzelerin verdiği bilgilerle incele.'}</p></div>
       <a href="${pageURL(clear)}" class="button secondary">Seçimleri kaldır</a></div>
-    <div class="pair-photos">${[a,b].map(r => `<div><h2><a href="#/koleksiyon/${r.id}?${escape(query.toString())}">${escape(r.original)}</a></h2>${illustration(r)}
+    <div class="pair-photos">${[a,b].map(r => `<div><h2><a href="#/koleksiyon/${r.id}${query?.size ? '?' + escape(query.toString()) : ''}">${escape(r.original)}</a></h2>${illustration(r)}
       <p class="text-link">${sourceLink(r.url,'Kurum kaydını aç')}</p></div>`).join('')}</div>
     <table class="pair-facts"><caption>Fotoğraflar aynı ölçekte gösterilmiyor. Boş alanlarda kaynak bilgi vermemiştir.</caption>
       <thead><tr><th scope="col">Özellik</th><th scope="col">${name(a)}</th><th scope="col">${name(b)}</th></tr></thead>
@@ -152,12 +153,12 @@ function illustration(r: Entry) {
     <figcaption class="photo-credit">${escape(r.credit!)} · ${sourceLink('https://creativecommons.org/' + license, r.license!)} · WebP’ye dönüştürüldü</figcaption></figure>`;
 }
 
-function card(r: Entry, query: URLSearchParams) {
-  return `<article class="artifact-card" data-start="${r.start ?? ''}" data-end="${r.end ?? ''}"><a href="#/koleksiyon/${r.id}?${escape(query.toString())}">
+export function archiveCard(r: Entry, query?: URLSearchParams) {
+  return `<article class="artifact-card" data-start="${r.start ?? ''}" data-end="${r.end ?? ''}"><a href="#/koleksiyon/${r.id}${query?.size ? '?' + escape(query.toString()) : ''}">
     <div class="artifact-preview">${r.image ? `<img loading="lazy" decoding="async" src="${photo(r)}" alt="${escape(r.original)}">` : '<span class="muted">Kurum kaydı</span>'}</div>
     <div class="artifact-card-text"><small>${escape(r.museum)}</small><h2>${name(r)}</h2>
     <p>${escape(r.original)}</p><small>${origin(r)}</small></div></a>
-    <div class="pair-action">${compareLink(r,query)}</div></article>`;
+    ${query ? `<div class="pair-action">${compareLink(r,query)}</div>` : ''}</article>`;
 }
 
 // Match names used in museum catalogues without changing the original labels.
@@ -269,7 +270,7 @@ function browse(root: HTMLElement, rows: Entry[], query: URLSearchParams) {
     const start = (page-1)*limit;
     const slice = filtered.slice(start, start+limit);
     root.querySelector('[role=status]')!.textContent = from > to ? 'Başlangıç yılı bitiş yılından sonra olamaz.' : slice.length ? `${number(filtered.length)} sonuç · ${number(filtered.filter(item=>item.r.image).length)} fotoğraf · ${start+1}–${start+slice.length} gösteriliyor` : 'Bu seçimde kayıt yok. Bir filtreyi kaldırabilirsin.';
-    root.querySelector('.archive-grid')!.innerHTML = slice.map(({r})=>card(r,query)).join('');
+    root.querySelector('.archive-grid')!.innerHTML = slice.map(({r})=>archiveCard(r,query)).join('');
     const jumps = [...new Set([1,page-1,page,page+1,pages])].filter(n=>n>=1 && n<=pages);
     root.querySelector('.archive-pages')!.innerHTML = pages<=1 ? '' : jumps.map(n=>{
       const q = new URLSearchParams(query);
@@ -306,24 +307,28 @@ function browse(root: HTMLElement, rows: Entry[], query: URLSearchParams) {
 }
 
 let pending: Promise<Entry[]> | undefined;
-export async function mountArchive(root: HTMLElement, id: string, query: URLSearchParams) {
+export function loadArchive() {
   pending ??= fetch(asset('archive.json') + '?v=' + version).then(res => {
     if (!res.ok) throw new Error('Archive unavailable');
-    return res.json();
-  });
+    return res.json() as Promise<Entry[]>;
+  }).catch(error=>{ pending = undefined; throw error; });
+  return pending;
+}
+
+export async function mountArchive(root: HTMLElement, id: string, query: URLSearchParams) {
   try {
-    const rows = await pending!;
+    const rows = await loadArchive();
     if (!root.isConnected) return;
     const record = rows.find(r=>r.id===id);
     if (!id) browse(root,rows,query);
     else root.innerHTML = `<a class="back-link" href="${pageURL(query)}">← ${query.has('ikinci') ? 'Karşılaştırmaya dön' : 'Dünya koleksiyonu'}</a>` +
-      (record ? `<div class="section-heading archive-heading"><h1>${name(record)}</h1></div>
+      (record ? `<div class="section-heading archive-heading"><h1>${name(record)}</h1>${saveControl}</div>
         <div class="archive-details">${illustration(record)}<div>${facts(record)}${query.has('ikinci') ? '' : compareLink(record,query)}${reading(record)}</div></div>` : '<h1>Kayıt bulunamadı</h1>');
+    if (id && record) bindSave(root,'koleksiyon/' + record.id);
     root.querySelectorAll<HTMLButtonElement>('.open-photo').forEach(opener =>
       bindViewer(opener,opener.querySelector('img')!,opener.nextElementSibling!));
     document.title = root.querySelector('h1')!.textContent + ' · Halı Motifleri';
   } catch {
-    pending = undefined;
     if (!root.isConnected) return;
     root.innerHTML = '<h1>Arşiv yüklenemedi</h1><p>Bağlantı kurulamadı. Seçimlerin korunuyor.</p><button class="button primary retry">Yeniden dene</button> <a href="#/eserler">Eser seçkisi</a>';
     root.querySelector<HTMLButtonElement>('.retry')!.onclick = () => location.reload();

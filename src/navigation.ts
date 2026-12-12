@@ -6,7 +6,7 @@ let trip: Trip | undefined;
 const listLabels: Record<string, string> = {
   atlas: 'Dünya Halı Atlası', turler: 'Halı türleri', tarih: 'Çağlar boyunca halı',
   ders: 'Derse dön', motif: 'Motife dön', eserler: 'Eserler', motifler: 'Motif Atlası',
-  koleksiyon: 'Dünya koleksiyonu',
+  koleksiyon: 'Dünya koleksiyonu', listem:'Listeme dön',
 };
 
 export function watchNavigation(main: HTMLElement) {

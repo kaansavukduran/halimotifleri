@@ -1,3 +1,4 @@
+import { bindSave, saveControl } from './saved';
 import { bindViewer } from './viewer';
 import { chronologyYear, compareByDate, overlapsPeriod } from './chronology';
 import { regionalFacts, typeByArtifact } from './regional-types';
@@ -161,7 +162,7 @@ export function renderArtifact(record: RecordView, listQuery?: string | null) {
   const linked = motifs.filter(motif => record.motifs.includes(motif.id));
   return `
   <a class="back-link" href="#/eserler${back ? '?' + escape(back) : ''}">← Eserler</a>
-  <div class="section-heading"><div><p class="kicker">${escape(museumName(record).toLocaleUpperCase('en'))} · ${escape(record.accession)}</p><h1>${escape(record.title)}</h1><p>${escape(record.sourceTitle)}</p></div></div>
+  <div class="section-heading"><div><p class="kicker">${escape(museumName(record).toLocaleUpperCase('en'))} · ${escape(record.accession)}</p><h1>${escape(record.title)}</h1><p>${escape(record.sourceTitle)}</p></div>${saveControl}</div>
   <div class="artifact-detail">
     <section id="object-media" class="object-media" aria-label="Eser görseli"></section>
     <aside class="artifact-notes">
@@ -179,6 +180,7 @@ export function renderArtifact(record: RecordView, listQuery?: string | null) {
 }
 
 export function bindArtifact(root: HTMLElement, id: string, motif?: string | null) {
+  bindSave(root,'eser/' + id);
   const media = root.querySelector<HTMLElement>('#object-media')!;
   const facts = root.querySelector<HTMLElement>('#object-facts')!;
   let stopScene: (() => void) | undefined;
