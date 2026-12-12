@@ -99,3 +99,4 @@ Her sayfada en fazla 36 örnek gösterilir. Sayfa, arama ve filtreler bağlantı
 | --- | --- | --- | --- |
 | 1.3.2 | Anadolu | 22 | Kuşlu, madalyonlu Uşak, Lotto, Milas ve Kula |
 | 1.3.3 | İran | 22 | Bahçe, Polonaise, ağaçlı desenler ve Horasan |
+| 1.3.4 | Kafkasya | 17 | Sumak, Şirvan, Kazak, ejderhalı halılar ve Kuba |

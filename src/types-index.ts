@@ -1,3 +1,4 @@
+import { searchText } from './rug-search';
 import { archiveStudies } from './archive-studies';
 import { regions } from './content';
 import { asset, escape, sourceLink } from './dom';
@@ -23,7 +24,7 @@ const rows = regions.flatMap(region => {
   return [...selected,...studies].map(type=>{
     const path = { bolge: region.title, yore: type.tradition, grup: type.family, tur: type.subtype };
     const words = normalizeSearch([...Object.values(path), type.name, type.details].join(' '));
-    return {path,words,type};
+    return {path,words: words + ' ' + searchText(words),type};
   });
 });
 const levels = { bolge: 'Bölge', yore: 'Yöre veya gelenek', grup: 'Halı grubu', tur: 'Alt tür veya desen' };
@@ -58,7 +59,7 @@ export function mountTypes(root: HTMLElement, query: URLSearchParams) {
         filtered = filtered.filter(r => r.path[key] === value);
       } else query.delete(key);
     }
-    const terms = normalizeSearch(query.get('ara') || '').trim().split(/\s+/);
+    const terms = searchText(normalizeSearch(query.get('ara') || '')).trim().split(/\s+/);
     filtered = filtered.filter(r => terms.every(t => r.words.includes(t)));
     const pages = Math.ceil(filtered.length / pageSize);
     const page = Math.max(1, Math.min(pages, Math.trunc(Number(query.get('sayfa'))) || 1));

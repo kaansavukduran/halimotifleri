@@ -734,7 +734,9 @@ test('type index connects sourced readings to nine regions and archive photos',a
   await expect(page.getByRole('status')).toContainText(archiveStudies.length + ' fotoğraflı örnek');
   await expect(types).toHaveCount(36);
   await expect(page.locator('[name=bolge] option')).toHaveCount(10);
-  await page.getByRole('searchbox').fill('sumak');
+  await page.getByRole('searchbox').fill('soumak');
+  await expect(types).toHaveCount(4);
+  await page.getByRole('searchbox').fill('sumak geometrik');
   await expect(types).toHaveCount(1);
   await page.getByRole('link',{name:'Arşivde incele'}).click();
   await expect(page.locator('.reading').first()).toContainText('sarma hareketi');
@@ -742,7 +744,7 @@ test('type index connects sourced readings to nine regions and archive photos',a
   await expect(page.locator('.archive-details a[href*="metmuseum"]')).toHaveAttribute('href',/447487$/);
   await page.locator('.back-link').click();
   await expect(types).toHaveCount(1);
-  await expect(page.getByRole('searchbox')).toHaveValue('sumak');
+  await expect(page.getByRole('searchbox')).toHaveValue('sumak geometrik');
   await page.goto('./#/koleksiyon?ara=Gabbeh');
   await expect(page.locator('.archive-grid')).toContainText('Batı İran · Gabbeh');
 });
@@ -785,4 +787,15 @@ test('each regional reading list links to its photograph and original museum sou
     await page.locator('.back-link').click();
     await expect(card.getByRole('link',{name:'Arşivde incele'})).toBeFocused();
   }
+});
+
+test('sumak includes the museum spelling soumak without losing the original description',async({page})=>{
+  await page.goto('./#/koleksiyon?ozellik=Sumak');
+  const results=page.locator('.archive-grid article');
+  await expect(results).toHaveCount(6);
+  await page.getByRole('searchbox').fill('soumak');
+  await expect(results).toHaveCount(6);
+  await page.locator('a[href*="/met-450755"]').first().click();
+  await expect(page.locator('.facts')).toContainText('soumak weave');
+  await expect(page.locator('.reading').last()).toContainText('Sumakta ipliğin yolu');
 });

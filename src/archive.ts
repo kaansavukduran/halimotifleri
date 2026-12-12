@@ -1,3 +1,4 @@
+import { searchText } from './rug-search';
 import { studyById } from './archive-studies';
 import { bindSave, saveControl } from './saved';
 import { bindViewer } from './viewer';
@@ -73,6 +74,10 @@ function reading(r: Entry) {
     title = example[0];
     note = example[2];
     link = `<a href="#/atolye?teknik=${example[1]}&amp;kayit=${r.id}">İplik yolunu tezgâhta izle</a>`;
+  } else if (features.includes('Sumak')) {
+    title = 'Sumakta ipliğin yolu';
+    note = 'Desen ipliği bir grup çözgüyü sarar, geriye dönüp sonraki gruba ilerler. Bu örtüşen adımlar eğimli bir yüzey oluşturur. Müze kayıtlarında aynı teknik için soumak yazımıyla da karşılaşabilirsin.';
+    link = '<a href="#/turler?ara=sumak">Sumak örneklerini incele</a>';
   } else if (group(r)==='ryijy') {
     title = 'Ryijy ve uzun hav';
     note = 'Ryijy, Kuzey Avrupa’da örtü ve duvar dokuması olarak da kullanılan havlı bir dokumadır. Yüzeydeki iplik uçları ışığı yönlerine göre farklı yansıtır. Aynı renk bir yönde koyu, diğer yönde açık görünebilir.';
@@ -93,7 +98,7 @@ function reading(r: Entry) {
 }
 
 const labels = [
-  [/\bsumak\b/, 'Sumak'],
+  [/\bso?umak\b/, 'Sumak'],
   [/\basymmetrically knotted|\basymmetrical knot/, 'Asimetrik düğüm'],
   [/\bsymmetrically knotted|\bsymmetrical knot/, 'Simetrik düğüm'],
   [/spanish\) knotted|spanish knot/, 'İspanyol düğümü'],
@@ -171,16 +176,6 @@ export function archiveCard(r: Entry, query?: URLSearchParams) {
     <div class="artifact-card-text"><small>${escape(r.museum)}</small><h2>${name(r)}</h2>
     <p>${escape(r.original)}</p><small>${origin(r)}</small></div></a>
     ${query ? `<div class="pair-action">${compareLink(r,query)}</div>` : ''}</article>`;
-}
-
-// Match names used in museum catalogues without changing the original labels.
-function searchText(value: string) {
-  return value.replace(/[-–—/]+/g,' ')
-    .replace(/\b(?:oushak|ushak)\b/g,'usak')
-    .replace(/\b(?:ghiordes|giordes)\b/g,'gordes')
-    .replace(/\btabriz\b/g,'tebriz')
-    .replace(/\bkashan\b/g,'kasan')
-    .replace(/\bprayer (?:rug|carpet)\b/g,'seccade');
 }
 
 const searchCache = new WeakMap<Entry,string>();
