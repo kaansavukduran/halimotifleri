@@ -103,6 +103,7 @@ export function renderAtlas(query: URLSearchParams) {
 
   return `
   <div class="section-heading"><div><p class="kicker">YERLER VE DÖNEMLER</p><h1>Dünya Halı Atlası</h1><p>Bir bölge ya da dönem seçerek dokuma geleneklerini keşfet.</p></div><a href="#/turler" class="button primary">Halı türlerini keşfet</a><a href="#/eserler" class="button secondary">Tüm eserler <span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+  <p class="text-link"><a href="#/tarih">Çağlar boyunca halı</a> · <a href="#/koleksiyon?bolge=${encodeURIComponent(selected.title)}">Dünya koleksiyonunda ${selected.title}</a></p>
   <div class="atlas-board">
     <div class="map-frame">
       <svg viewBox="0 65 800 365" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Dünya haritası. Aynı bölgeler aşağıdaki listeden seçilebilir.">

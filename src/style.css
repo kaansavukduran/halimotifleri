@@ -382,3 +382,12 @@ dialog h2 { margin-bottom: 10px; font-size: 1.75rem; }
 .study-caption + .photo-credit { background: var(--canvas); }
 .layer-separation { display: grid; gap: 6px; margin: 12px; font-weight: 660; }
 .layer-separation small { color: var(--muted); font-weight: 450; }
+
+.history-walk { list-style: none; margin: 0; padding: 0; }
+.history-walk li { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: clamp(18px,4vw,72px); align-items: center; max-width: 1060px; padding: 32px 0; border-top: 1px solid var(--line); }
+.history-walk img { width: 100%; height: 245px; object-fit: contain; }
+.history-walk h2, .archive-note { margin-bottom: 15px; }
+.archive-note summary { color: var(--rust-dark); cursor: pointer; font-weight: 650; }
+.archive-note p { margin-top: 10px; max-width: 70ch; }
+.gallery-filters input[type=number] { min-width: 0; min-height: 43px; border: 1px solid #b9a796; color: inherit; background: var(--canvas); padding: 8px; }
+@media(max-width:640px) { .history-walk li { grid-template-columns: 1fr; } }

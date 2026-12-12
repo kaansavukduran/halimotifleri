@@ -1,3 +1,4 @@
+import { renderHistory } from './history';
 import { mountTypes } from './types-index';
 import { mountArchive } from './archive';
 import { version as appVersion } from '../package.json';
@@ -73,7 +74,7 @@ function render() {
   const root = document.createElement('div');
   root.className = home ? 'home' : 'route';
   main.replaceChildren(root);
-  const parentSection = ({ koleksiyon: 'eserler', turler: 'atlas', eser: 'eserler', karsilastir: 'eserler', motif: 'motifler', ders: 'dersler' } as Record<string, string>)[section] ?? section;
+  const parentSection = ({ tarih: 'atlas', koleksiyon: 'eserler', turler: 'atlas', eser: 'eserler', karsilastir: 'eserler', motif: 'motifler', ders: 'dersler' } as Record<string, string>)[section] ?? section;
   for (const link of nav) {
     if (link.hash === '#/' + parentSection) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -101,6 +102,7 @@ function render() {
       root.innerHTML = '<p role="status">Müze kayıtları yükleniyor…</p>';
       void mountArchive(root, id, query);
       break;
+    case 'tarih': root.innerHTML = renderHistory(); break;
     case 'turler': mountTypes(root, query); break;
     case 'atlas':
       root.innerHTML = renderAtlas(query);

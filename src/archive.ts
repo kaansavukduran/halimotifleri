@@ -28,7 +28,7 @@ const origin = (r: Entry) => escape([r.place, r.date].filter(Boolean).join(' · 
 const unique = (values: string[]) => [...new Set(values)].sort((a,b) => a.localeCompare(b,'tr'));
 const pageURL = (q: URLSearchParams) => '#/koleksiyon' + (q.size ? '?' + escape(q.toString()) : '');
 
-function threadInfo(r: Entry) {
+function threadInfo(r: Entry): string[] {
   const text = (r.medium || '').toLowerCase();
   const labels = [
     [/\basymmetrically knotted|\basymmetrical knot/, 'Asimetrik düğüm'],
@@ -91,7 +91,7 @@ function illustration(r: Entry) {
 }
 
 function card(r: Entry, query: URLSearchParams) {
-  return `<article class="artifact-card"><a href="#/koleksiyon/${r.id}?${escape(query.toString())}">
+  return `<article class="artifact-card" data-start="${r.start ?? ''}" data-end="${r.end ?? ''}"><a href="#/koleksiyon/${r.id}?${escape(query.toString())}">
     <div class="artifact-preview">${r.image ? `<img loading="lazy" decoding="async" src="${photo(r)}" alt="${escape(r.original)}">` : '<span class="muted">Kurum kaydı</span>'}</div>
     <div class="artifact-card-text"><small>${escape(r.museum)}</small><h2>${name(r)}</h2>
     <p>${escape(r.original)}</p><small>${origin(r)}</small></div></a>
@@ -118,14 +118,21 @@ function browse(root: HTMLElement, rows: Entry[], query: URLSearchParams) {
     <div class="section-heading"><div><p class="kicker">MÜZE ARŞİVİ</p><h1>Dünya koleksiyonu</h1>
     <p>${number(rows.length)} kayıt · ${number(rows.filter(r=>r.image).length)} fotoğraf. Halılar, halı parçaları ve ilişkili dokumalar kendi türleriyle gösterilir.</p></div></div>
     ${first ? `<p class="pair-picked">İlk seçim · ${name(first)} · ${escape(first.museum)}. İkinci eseri listeden seç. <a href="${pageURL(unselect)}">Seçimi kaldır</a></p>` : ''}
+    <p class="text-link"><a href="#/tarih">Çağlar boyunca halı</a></p>
     <form class="gallery-filters">
       <label>Arşivde ara<input type="search" name="ara" placeholder="Uşak, Polonaise, yün…" value="${escape(query.get('ara') ?? '')}"></label>
       ${select('bolge','Bölge',unique(rows.map(r=>r.area || 'Belirtilmemiş')))}
       ${select('tur','Eser türü',unique(rows.map(r=>r.kind)))}
       ${select('kurum','Kurum',unique(rows.map(r=>r.museum)))}
       ${select('gorsel','Görsel',['Fotoğraflı', 'Sadece kayıt'])}
+      ${select('ozellik','Lif veya teknik',unique(rows.flatMap(threadInfo)))}
+      <label>Başlangıç yılı<input type="number" min="-1000" max="2100" name="bas" placeholder="1500" value="${escape(query.get('bas') || '')}"></label>
+      <label>Bitiş yılı<input type="number" min="-1000" max="2100" name="son" placeholder="1750" value="${escape(query.get('son') || '')}"></label>
+      <label>Sıralama<select name="sira"><option value="">Fotoğraflılar önce</option><option value="Eski" ${query.get('sira')==='Eski'?'selected':''}>Eskiden yeniye</option><option value="Yeni" ${query.get('sira')==='Yeni'?'selected':''}>Yeniden eskiye</option></select></label>
       <a class="button secondary" href="${pageURL(reset)}">Filtreleri temizle</a>
     </form>
+    <details class="archive-note"><summary>Tarihler nasıl okunur?</summary>
+      <p>Seçilen yıllarla kesişen tüm tarih aralıkları görünür. Sıralama başlangıç yılına göredir. Sayısal tarihi olmayan kayıtlar sıralamada sona gelir ve yıl filtresi seçildiğinde gizlenir. Finna dizinindeki yıl bir dönemin başlangıcını da gösterebilir.</p></details>
     <p role="status"></p><div class="artifact-grid archive-grid"></div><nav class="archive-pages" aria-label="Arşiv sayfaları"></nav>`;
   const form = root.querySelector('form')!;
   const index = rows.map(r => ({r, words: normalizeSearch([r.original,r.museum,r.kind,r.inv,r.place,r.medium,r.area,r.date,...threadInfo(r)].join(' '))
@@ -133,14 +140,24 @@ function browse(root: HTMLElement, rows: Entry[], query: URLSearchParams) {
   function update() {
     const terms = normalizeSearch(query.get('ara') || '').trim().split(/\s+/);
     const matches = (key: string, value: string) => !query.get(key) || query.get(key) === value;
+    const from = query.get('bas') ? Number(query.get('bas')) : -Infinity;
+    const to = query.get('son') ? Number(query.get('son')) : Infinity;
+    const feature = query.get('ozellik');
     const filtered = index.filter(({r, words}) => terms.every(t => words.includes(t))
       && matches('bolge',r.area || 'Belirtilmemiş') && matches('tur',r.kind) && matches('kurum',r.museum)
+      && (!feature || threadInfo(r).includes(feature))
+      && (from === -Infinity && to === Infinity || (from <= to && r.start != null && r.start <= to && (r.end ?? r.start) >= from))
       && matches('gorsel',r.image ? 'Fotoğraflı' : 'Sadece kayıt'));
+    if (query.get('sira')) {
+      const order = query.get('sira') === 'Eski' ? 1 : -1;
+      filtered.sort(({r:a},{r:b}) => a.start == null || b.start == null
+        ? Number(a.start == null) - Number(b.start == null) : (a.start-b.start)*order);
+    }
     const pages = Math.ceil(filtered.length / limit);
     const page = Math.max(1, Math.min(pages, Math.trunc(Number(query.get('sayfa'))) || 1));
     const start = (page-1)*limit;
     const slice = filtered.slice(start, start+limit);
-    root.querySelector('[role=status]')!.textContent = slice.length ? `${number(filtered.length)} sonuç · ${start+1}–${start+slice.length} gösteriliyor` : 'Bu seçimde kayıt yok. Bir filtreyi kaldırabilirsin.';
+    root.querySelector('[role=status]')!.textContent = from > to ? 'Başlangıç yılı bitiş yılından sonra olamaz.' : slice.length ? `${number(filtered.length)} sonuç · ${start+1}–${start+slice.length} gösteriliyor` : 'Bu seçimde kayıt yok. Bir filtreyi kaldırabilirsin.';
     root.querySelector('.archive-grid')!.innerHTML = slice.map(({r})=>card(r,query)).join('');
     const jumps = [...new Set([1,page-1,page,page+1,pages])].filter(n=>n>=1 && n<=pages);
     root.querySelector('.archive-pages')!.innerHTML = pages<=1 ? '' : jumps.map(n=>{

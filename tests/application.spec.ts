@@ -457,3 +457,21 @@ test('Spanish and Jufti museum examples open the corresponding loom', async ({pa
     await expect(page.getByRole('button',{name:'Çivit mavisi',exact:true})).toHaveAttribute('aria-pressed','true');
   }
 });
+
+test('museum chronology filters intersecting ranges and keeps dates in the share link', async ({page})=>{
+  await page.goto('./#/tarih');
+  await expect(page.locator('.history-walk li')).toHaveCount(12);
+  await page.getByRole('link',{name:'1900 sonrası kayıtlar'}).click();
+  await page.getByLabel('Başlangıç yılı').fill('1640');
+  await page.getByLabel('Bitiş yılı').fill('1641');
+  await page.getByRole('combobox',{name:'Sıralama'}).selectOption('Eski');
+  await page.reload();
+  await expect(page.getByLabel('Başlangıç yılı')).toHaveValue('1640');
+  const cards=page.locator('.archive-grid article');
+  await expect(cards.first()).toBeVisible();
+  const dates=await cards.evaluateAll(items=>items.map(el=>[Number(el.getAttribute('data-start')),Number(el.getAttribute('data-end'))]));
+  expect(dates.every(([a,b],i)=>a<=1641 && b>=1640 && (!i||a>=dates[i-1][0]))).toBe(true);
+  await page.getByLabel('Başlangıç yılı').fill('1800');
+  await expect(page.getByRole('status')).toContainText('sonra olamaz');
+  await expect(cards).toHaveCount(0);
+});
