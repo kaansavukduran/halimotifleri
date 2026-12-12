@@ -98,3 +98,4 @@ Her sayfada en fazla 36 örnek gösterilir. Sayfa, arama ve filtreler bağlantı
 | Sürüm | Bölge | Eklenen fotoğraflı eser | Örnekler |
 | --- | --- | --- | --- |
 | 1.3.2 | Anadolu | 22 | Kuşlu, madalyonlu Uşak, Lotto, Milas ve Kula |
+| 1.3.3 | İran | 22 | Bahçe, Polonaise, ağaçlı desenler ve Horasan |
