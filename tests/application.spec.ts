@@ -625,3 +625,26 @@ test('home offers a real marked textile, direct archive search and lesson resume
   await page.locator('#home-term').press('Enter');
   await expect(page.locator('.archive-grid')).toContainText('Polonaise Carpet');
 });
+
+test('mobile archive keeps filters across groups and accepts museum spellings',async({page})=>{
+  await page.setViewportSize({width:320,height:680});
+  await page.goto('./#/koleksiyon?ara=Uşak');
+  const search=page.getByRole('searchbox');
+  const status=page.locator('.result-tools p');
+  await expect(status).toContainText('fotoğraf');
+  const result=await status.innerText();
+  await search.fill('Oushak');
+  await expect(status).toHaveText(result);
+  await page.getByRole('combobox',{name:'Görsel',exact:true}).selectOption('Fotoğraflı');
+  await page.locator('.archive-groups a').nth(1).click();
+  await expect(search).toHaveValue('Oushak');
+  await expect(page.locator('.active-filters button')).toHaveCount(2);
+  await page.getByRole('button',{name:/Arşivde ara .*kaldır/}).click();
+  await expect(search).toHaveValue('');
+  await expect(page.locator('.archive-grid img')).toHaveCount(24);
+  await search.press('Enter');
+  await expect(page.locator('.result-tools')).toBeFocused();
+  await page.reload();
+  await expect(page.getByRole('combobox',{name:'Görsel',exact:true})).toHaveValue('Fotoğraflı');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+});

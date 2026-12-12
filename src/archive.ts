@@ -200,6 +200,16 @@ function card(r: Entry, query: URLSearchParams) {
     <div class="pair-action">${compareLink(r,query)}</div></article>`;
 }
 
+// Match names used in museum catalogues without changing the original labels.
+function searchText(value: string) {
+  return normalizeSearch(value).replace(/[-–—/]+/g,' ')
+    .replace(/\b(?:oushak|ushak)\b/g,'usak')
+    .replace(/\b(?:ghiordes|giordes)\b/g,'gordes')
+    .replace(/\btabriz\b/g,'tebriz')
+    .replace(/\bkashan\b/g,'kasan')
+    .replace(/\bprayer (?:rug|carpet)\b/g,'seccade');
+}
+
 function browse(root: HTMLElement, rows: Entry[], query: URLSearchParams) {
   if (!Object.hasOwn(groups,query.get('grup') || '')) query.delete('grup');
   const first = rows.find(r => r.id === query.get('ilk'));
@@ -216,14 +226,14 @@ function browse(root: HTMLElement, rows: Entry[], query: URLSearchParams) {
   if (query.has('grup')) reset.set('grup',query.get('grup')!);
   const advanced = first || ['kurum','tur','ozellik','bas','son','sira'].some(k => query.has(k));
   const select = (key: string, label: string, options: string[]) =>
-    `<label>${label}<select name="${key}"><option value="">Tümü</option>${options.map(o =>
+    `<label>${label}<select name="${key}"><option value="">Tümü</option>${(query.get(key) && !options.includes(query.get(key)!) ? [query.get(key)!,...options] : options).map(o =>
       `<option ${query.get(key) === o ? 'selected' : ''}>${escape(o)}</option>`).join('')}</select></label>`;
   root.innerHTML = `<div class="archive-links text-link"><a href="#/eserler">← Eser seçkisi</a><a href="#/tarih">Çağlar boyunca halı</a></div>
     <div class="section-heading archive-title"><h1>Dünya koleksiyonu</h1></div>
     ${first ? `<p class="pair-picked">İlk seçim · ${name(first)} · ${escape(first.museum)}. İkinci eseri listeden seç. <a class="unselect" href="#/koleksiyon">Seçimi kaldır</a></p>` : ''}
     ${groupNavigation(rows, reset, query.get('grup'))}
     <form class="gallery-filters archive-form">
-      <label>Arşivde ara<input type="search" name="ara" placeholder="Uşak, Polonaise, yün…" value="${escape(query.get('ara') ?? '')}"></label>
+      <div class="archive-term"><label>Arşivde ara<input type="search" name="ara" enterkeyhint="search" placeholder="Uşak, Polonaise, yün…" value="${escape(query.get('ara') ?? '')}"></label><button type="submit" class="button primary">Ara</button></div>
       ${select('bolge','Bölge',unique(subset.map(r=>r.area || 'Belirtilmemiş')))}
       ${select('gorsel','Görsel',['Fotoğraflı', 'Sadece kayıt'])}
       <details class="archive-more" ${advanced ? 'open' : ''}><summary>Tür, kurum, teknik ve tarih</summary>
@@ -240,6 +250,7 @@ function browse(root: HTMLElement, rows: Entry[], query: URLSearchParams) {
       </details>
       <a class="text-link archive-clear" href="${pageURL(reset)}">Filtreleri temizle</a>
     </form>
+    <div class="active-filters" aria-label="Uygulanan filtreler" role="group"></div>
     <p role="status"></p><div class="artifact-grid archive-grid"></div><nav class="archive-pages" aria-label="Arşiv sayfaları"></nav>`;
   const form = root.querySelector('form')!;
   // Interleave regions within each photo tier, keeping the same order on shared pages.
@@ -249,8 +260,8 @@ function browse(root: HTMLElement, rows: Entry[], query: URLSearchParams) {
     const position = rank.get(key) ?? 0;
     rank.set(key, position + 1);
     const features = threadInfo(r);
-    const words = normalizeSearch([r.id,r.original,r.museum,r.kind,r.inv,r.place,r.medium,r.area,r.date,...features].join(' '))
-      .replaceAll('ushak','ushak usak');
+    const original = [r.id,r.original,r.museum,r.kind,r.inv,r.place,r.medium,r.area,r.date,...features].join(' ');
+    const words = searchText(original) + ' ' + normalizeSearch(original);
     return {r, features, words, position};
   }).sort((a,b) => Number(!!b.r.image)-Number(!!a.r.image) || a.position-b.position);
   function update() {
@@ -261,7 +272,24 @@ function browse(root: HTMLElement, rows: Entry[], query: URLSearchParams) {
       unselect.href = '#/koleksiyon?' + single;
     }
     root.querySelector<HTMLElement>('.archive-clear')!.hidden = !Array.from(new FormData(form).values()).some(Boolean);
-    const terms = normalizeSearch(query.get('ara') || '').trim().split(/\s+/);
+    for (const link of root.querySelectorAll<HTMLAnchorElement>('.archive-groups a')) {
+      const target = new URLSearchParams(query);
+      target.delete('sayfa');
+      const key = new URLSearchParams(link.hash.split('?')[1]).get('grup');
+      if (key) target.set('grup',key);
+      else target.delete('grup');
+      link.hash = '/koleksiyon' + (target.size ? '?' + target : '');
+    }
+    const chips = root.querySelector<HTMLElement>('.active-filters')!;
+    chips.innerHTML = Array.from(new FormData(form)).flatMap(([key,value])=>{
+      if (!value) return [];
+      const field = form.elements.namedItem(key) as HTMLInputElement | HTMLSelectElement;
+      const title = field.labels![0].firstChild!.textContent;
+      const label = field instanceof HTMLSelectElement ? field.selectedOptions[0].textContent : value;
+      const text = escape(title + ' · ' + label);
+      return [`<button type="button" data-clear="${key}">${text}<span class="remove-hint"> filtresini kaldır</span> <span aria-hidden="true">×</span></button>`];
+    }).join('');
+    const terms = searchText(query.get('ara') || '').trim().split(/\s+/);
     const matches = (key: string, value: string) => !query.get(key) || query.get(key) === value;
     const from = query.get('bas') ? Number(query.get('bas')) : -Infinity;
     const to = query.get('son') ? Number(query.get('son')) : Infinity;
@@ -280,7 +308,7 @@ function browse(root: HTMLElement, rows: Entry[], query: URLSearchParams) {
     const page = Math.max(1, Math.min(pages, Math.trunc(Number(query.get('sayfa'))) || 1));
     const start = (page-1)*limit;
     const slice = filtered.slice(start, start+limit);
-    root.querySelector('[role=status]')!.textContent = from > to ? 'Başlangıç yılı bitiş yılından sonra olamaz.' : slice.length ? `${number(filtered.length)} sonuç · ${start+1}–${start+slice.length} gösteriliyor` : 'Bu seçimde kayıt yok. Bir filtreyi kaldırabilirsin.';
+    root.querySelector('[role=status]')!.textContent = from > to ? 'Başlangıç yılı bitiş yılından sonra olamaz.' : slice.length ? `${number(filtered.length)} sonuç · ${number(filtered.filter(item=>item.r.image).length)} fotoğraf · ${start+1}–${start+slice.length} gösteriliyor` : 'Bu seçimde kayıt yok. Bir filtreyi kaldırabilirsin.';
     root.querySelector('.archive-grid')!.innerHTML = slice.map(({r})=>card(r,query)).join('');
     const jumps = [...new Set([1,page-1,page,page+1,pages])].filter(n=>n>=1 && n<=pages);
     root.querySelector('.archive-pages')!.innerHTML = pages<=1 ? '' : jumps.map(n=>{
@@ -289,7 +317,21 @@ function browse(root: HTMLElement, rows: Entry[], query: URLSearchParams) {
       return `<a class="chip" aria-label="Sayfa ${n}" ${n===page?'aria-current="page"':''} href="${pageURL(q)}">${n}</a>`;
     }).join('');
   }
-  form.onsubmit = e => e.preventDefault();
+  root.querySelector<HTMLElement>('.active-filters')!.onclick = e => {
+    const key = (e.target as Element).closest('button')?.dataset.clear;
+    if (!key) return;
+    const field = form.elements.namedItem(key) as HTMLInputElement | HTMLSelectElement;
+    field.value = '';
+    field.dispatchEvent(new Event('input',{bubbles:true}));
+    (root.querySelector<HTMLElement>('.active-filters button') || form.querySelector('input')!).focus();
+  };
+  form.onsubmit = e => {
+    e.preventDefault();
+    const bar = root.querySelector<HTMLElement>('.result-tools')!;
+    bar.tabIndex = -1;
+    bar.focus({preventScroll:true});
+    bar.scrollIntoView();
+  };
   let currentHash = location.hash;
   form.oninput = () => {
     // A pending hash change may still have the preceding group's form on screen.
