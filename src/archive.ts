@@ -1,3 +1,4 @@
+import { version } from '../package.json';
 import { asset, escape, sourceLink } from './dom';
 import { normalizeSearch } from './exhibits';
 
@@ -23,10 +24,66 @@ interface Entry {
 const limit = 24;
 const number = (n: number) => n.toLocaleString('tr');
 const photo = (r: Entry) => asset('archive/' + r.id + '.webp');
-const name = (r: Entry) => escape(r.kind + ' · ' + r.inv);
+const name = (r: Entry) => escape(r.id.startsWith('fin-') || r.inv.length > 25 ? r.kind : r.kind + ' · ' + r.inv);
 const origin = (r: Entry) => escape([r.place, r.date].filter(Boolean).join(' · '));
 const unique = (values: string[]) => [...new Set(values)].sort((a,b) => a.localeCompare(b,'tr'));
 const pageURL = (q: URLSearchParams) => '#/koleksiyon' + (q.size ? '?' + escape(q.toString()) : '');
+
+const groups = {
+  hali: 'Halı ve yaygılar',
+  ryijy: 'Ryijy dokumaları',
+  parca: 'Parçalar',
+  ortu: 'Örtüler ve diğer dokumalar',
+};
+
+function group(r: Entry): keyof typeof groups {
+  if (r.kind.includes('parçası')) return 'parca';
+  if (/ryijy/i.test(r.kind)) return 'ryijy';
+  if (/örtü|Eyer|duvar/.test(r.kind)) return 'ortu';
+  return 'hali';
+}
+
+function groupNavigation(rows: Entry[], reset: URLSearchParams, selected: string | null) {
+  return `<nav class="archive-groups" aria-label="Kayıt grupları">${Object.entries({'': 'Tüm kayıtlar', ...groups}).map(([key, label]) => {
+    const part = key ? rows.filter(r => group(r)===key) : rows;
+    const target = new URLSearchParams(reset);
+    if (key) target.set('grup',key);
+    return `<a href="${pageURL(target)}" ${(selected || '') === key ? 'aria-current="page"' : ''}>
+      ${label}<small>${number(part.length)} kayıt · ${number(part.filter(r=>r.image).length)} fotoğraf</small></a>`;
+  }).join('')}</nav>`;
+}
+
+function reading(r: Entry) {
+  const features = threadInfo(r);
+  const examples = [
+    ['İspanyol düğümü','spanish','Hav ipliği tek bir çözgünün çevresini sarar. Bir sonraki sırada düğümlerin yeri kaydırılabilir.'],
+    ['Asimetrik düğüm','asymmetric','Hav ipliği bir çözgüyü bütünüyle sarar. Diğer çözgünün altından geçer ve iki uç farklı aralıklardan çıkar.'],
+    ['Simetrik düğüm','symmetric','İplik iki çözgüyü sarar. İki serbest uç çözgülerin arasından birlikte ön yüze çıkar.'],
+    ['Düz dokuma','flat','Renkli atkı, çözgülerin bir altından bir üstünden geçer. Renk alanının kenarında geri dönen atkı desenin sınırını oluşturabilir.'],
+  ];
+  const example = examples.find(([label])=>features.includes(label) || (label==='Düz dokuma' && r.kind==='Kilim'));
+  let title = 'Kaydı okurken';
+  let note = 'Özgün başlık, müzenin nesneyi nasıl adlandırdığını gösterir. Üretim tekniğini anlamak için malzeme bilgisini ve varsa arka yüz görüntüsünü birlikte inceleyebilirsin.';
+  let link = '<a href="#/ders/uretim">Üretim yöntemlerini tanı</a>';
+  if (example) {
+    title = example[0];
+    note = example[2];
+    link = `<a href="#/atolye?teknik=${example[1]}&amp;kayit=${r.id}">İplik yolunu tezgâhta izle</a>`;
+  } else if (group(r)==='ryijy') {
+    title = 'Ryijy ve uzun hav';
+    note = 'Ryijy, Kuzey Avrupa’da örtü ve duvar dokuması olarak da kullanılan havlı bir dokumadır. Yüzeydeki iplik uçları ışığı yönlerine göre farklı yansıtır. Aynı renk bir yönde koyu, diğer yönde açık görünebilir.';
+    link = '<a href="#/eser/commons-187844428">Kızak örtüsündeki havı incele</a>';
+  } else if (group(r)==='parca') {
+    title = 'Parçadan bütüne';
+    note = 'İnce bir şeridin yanında tekrarlanan desen, kenar kuşağından kalmış olabilir. Parçanın bugünkü ölçüleri ilk dokumanın boyutlarını göstermez.';
+    link = '<a href="#/ders/kusak">Kuşakları bir bütün üzerinde izle</a>';
+  } else if (features.includes('Yün')) {
+    title = 'Yünün dokumadaki görevi';
+    note = 'Yün, dikey çözgülerde, yatay atkılarda veya yüzeydeki havda kullanılabilir. Katalogda yalnızca yün yazıyorsa hangi ipliğin yünden yapıldığını kesin olarak bilemeyiz.';
+    link = '<a href="#/ders/lif">Liften ipliğe geçişi izle</a>';
+  }
+  return `<section class="reading"><h2>${title}</h2><p>${note}</p><p class="text-link">${link}</p></section>`;
+}
 
 function threadInfo(r: Entry): string[] {
   const text = (r.medium || '').toLowerCase();
@@ -35,7 +92,7 @@ function threadInfo(r: Entry): string[] {
     [/\bsymmetrically knotted|\bsymmetrical knot/, 'Simetrik düğüm'],
     [/spanish\) knotted|spanish knot/, 'İspanyol düğümü'],
     [/tapestry wo(?:ven|ve)|tapestry weave|flat[- ]woven/, 'Düz dokuma'],
-    [/\bwool\b|yün/, 'Yün'], [/\bsilk\b|ipek/, 'İpek'], [/\bcotton\b|pamuk/, 'Pamuk'],
+    [/\bwool\b|yün|\blaine\b/, 'Yün'], [/\bsilk\b|ipek|\bsoie\b/, 'İpek'], [/\bcotton\b|pamuk|\bcoton\b/, 'Pamuk'],
     [/\blinen\b|keten/, 'Keten'], [/\bhemp\b|kenevir/, 'Kenevir'], [/\bmetal\b/, 'Metal iplik'],
   ] as const;
   return labels.filter(([rule]) => rule.test(text)).map(([,label]) => label);
@@ -57,7 +114,7 @@ function comparison(a: Entry, b: Entry, query: URLSearchParams) {
   clear.delete('ilk');
   const both = threadInfo(a).filter(item => threadInfo(b).includes(item));
   const fields = [
-    ['Tür', a.kind, b.kind], ['Köken veya gelenek', a.place, b.place],
+    ['Tür', a.kind, b.kind], ['Yer veya gelenek', a.place, b.place],
     ['Tarih', a.date, b.date], ['Lif ve teknik', threadInfo(a).join(', '), threadInfo(b).join(', ')],
     ['Müze tanımı', a.medium, b.medium], ['Ölçüler', a.size, b.size],
     ['Kurum', a.museum, b.museum], ['Numara', a.inv, b.inv],
@@ -99,6 +156,7 @@ function card(r: Entry, query: URLSearchParams) {
 }
 
 function browse(root: HTMLElement, rows: Entry[], query: URLSearchParams) {
+  if (!Object.hasOwn(groups,query.get('grup') || '')) query.delete('grup');
   const first = rows.find(r => r.id === query.get('ilk'));
   const other = rows.find(r => r.id === query.get('ikinci'));
   if (first && other && first !== other) {
@@ -111,41 +169,55 @@ function browse(root: HTMLElement, rows: Entry[], query: URLSearchParams) {
   unselect.delete('ilk');
   const reset = new URLSearchParams();
   if (first) reset.set('ilk', first.id);
+  const subset = rows.filter(r => !query.has('grup') || group(r)===query.get('grup'));
+  const advanced = first || ['kurum','tur','ozellik','bas','son','sira'].some(k => query.has(k));
   const select = (key: string, label: string, options: string[]) =>
     `<label>${label}<select name="${key}"><option value="">Tümü</option>${options.map(o =>
       `<option ${query.get(key) === o ? 'selected' : ''}>${escape(o)}</option>`).join('')}</select></label>`;
-  root.innerHTML = `<a class="back-link" href="#/eserler">← İşaretli seçki ve eserler</a>
-    <div class="section-heading"><div><p class="kicker">MÜZE ARŞİVİ</p><h1>Dünya koleksiyonu</h1>
-    <p>${number(rows.length)} kayıt · ${number(rows.filter(r=>r.image).length)} fotoğraf. Halılar, halı parçaları ve ilişkili dokumalar kendi türleriyle gösterilir.</p></div></div>
+  root.innerHTML = `<div class="archive-links text-link"><a href="#/eserler">← Eser seçkisi</a><a href="#/tarih">Çağlar boyunca halı</a></div>
+    <div class="section-heading archive-title"><h1>Dünya koleksiyonu</h1></div>
     ${first ? `<p class="pair-picked">İlk seçim · ${name(first)} · ${escape(first.museum)}. İkinci eseri listeden seç. <a href="${pageURL(unselect)}">Seçimi kaldır</a></p>` : ''}
-    <p class="text-link"><a href="#/tarih">Çağlar boyunca halı</a></p>
-    <form class="gallery-filters">
+    ${groupNavigation(rows, reset, query.get('grup'))}
+    <form class="gallery-filters archive-form">
       <label>Arşivde ara<input type="search" name="ara" placeholder="Uşak, Polonaise, yün…" value="${escape(query.get('ara') ?? '')}"></label>
-      ${select('bolge','Bölge',unique(rows.map(r=>r.area || 'Belirtilmemiş')))}
-      ${select('tur','Eser türü',unique(rows.map(r=>r.kind)))}
-      ${select('kurum','Kurum',unique(rows.map(r=>r.museum)))}
+      ${select('bolge','Bölge',unique(subset.map(r=>r.area || 'Belirtilmemiş')))}
       ${select('gorsel','Görsel',['Fotoğraflı', 'Sadece kayıt'])}
-      ${select('ozellik','Lif veya teknik',unique(rows.flatMap(threadInfo)))}
+      <details class="archive-more" ${advanced ? 'open' : ''}><summary>Tür, kurum, teknik ve tarih</summary>
+      <div class="gallery-filters">
+      ${select('tur','Eser türü',unique(subset.map(r=>r.kind)))}
+      ${select('kurum','Kurum',unique(subset.map(r=>r.museum)))}
+      ${select('ozellik','Lif veya teknik',unique(subset.flatMap(threadInfo)))}
       <label>Başlangıç yılı<input type="number" min="-1000" max="2100" name="bas" placeholder="1500" value="${escape(query.get('bas') || '')}"></label>
       <label>Bitiş yılı<input type="number" min="-1000" max="2100" name="son" placeholder="1750" value="${escape(query.get('son') || '')}"></label>
       <label>Sıralama<select name="sira"><option value="">Fotoğraflılar önce</option><option value="Eski" ${query.get('sira')==='Eski'?'selected':''}>Eskiden yeniye</option><option value="Yeni" ${query.get('sira')==='Yeni'?'selected':''}>Yeniden eskiye</option></select></label>
-      <a class="button secondary" href="${pageURL(reset)}">Filtreleri temizle</a>
-    </form>
-    <details class="archive-note"><summary>Tarihler nasıl okunur?</summary>
+      </div>
+    <details class="archive-note"><summary>Tarih aralıkları ve yaklaşık yıllar</summary>
       <p>Seçilen yıllarla kesişen tüm tarih aralıkları görünür. Sıralama başlangıç yılına göredir. Sayısal tarihi olmayan kayıtlar sıralamada sona gelir ve yıl filtresi seçildiğinde gizlenir. Finna dizinindeki yıl bir dönemin başlangıcını da gösterebilir.</p></details>
+      </details>
+      <a class="text-link archive-clear" href="${pageURL(reset)}">Filtreleri temizle</a>
+    </form>
     <p role="status"></p><div class="artifact-grid archive-grid"></div><nav class="archive-pages" aria-label="Arşiv sayfaları"></nav>`;
   const form = root.querySelector('form')!;
-  const index = rows.map(r => ({r, words: normalizeSearch([r.original,r.museum,r.kind,r.inv,r.place,r.medium,r.area,r.date,...threadInfo(r)].join(' '))
-    .replaceAll('ushak','ushak usak').replaceAll('wool','wool yun').replaceAll('silk','silk ipek').replaceAll('cotton','cotton pamuk')}));
+  // Interleave regions within each photo tier, keeping the same order on shared pages.
+  const rank = new Map<string, number>();
+  const index = subset.map(r => {
+    const key = [r.area, r.image].join('/');
+    const position = rank.get(key) ?? 0;
+    rank.set(key, position + 1);
+    const features = threadInfo(r);
+    const words = normalizeSearch([r.id,r.original,r.museum,r.kind,r.inv,r.place,r.medium,r.area,r.date,...features].join(' '))
+      .replaceAll('ushak','ushak usak');
+    return {r, features, words, position};
+  }).sort((a,b) => Number(!!b.r.image)-Number(!!a.r.image) || a.position-b.position);
   function update() {
     const terms = normalizeSearch(query.get('ara') || '').trim().split(/\s+/);
     const matches = (key: string, value: string) => !query.get(key) || query.get(key) === value;
     const from = query.get('bas') ? Number(query.get('bas')) : -Infinity;
     const to = query.get('son') ? Number(query.get('son')) : Infinity;
     const feature = query.get('ozellik');
-    const filtered = index.filter(({r, words}) => terms.every(t => words.includes(t))
+    const filtered = index.filter(({r, words, features}) => terms.every(t => words.includes(t))
       && matches('bolge',r.area || 'Belirtilmemiş') && matches('tur',r.kind) && matches('kurum',r.museum)
-      && (!feature || threadInfo(r).includes(feature))
+      && (!feature || features.includes(feature))
       && (from === -Infinity && to === Infinity || (from <= to && r.start != null && r.start <= to && (r.end ?? r.start) >= from))
       && matches('gorsel',r.image ? 'Fotoğraflı' : 'Sadece kayıt'));
     if (query.get('sira')) {
@@ -167,10 +239,14 @@ function browse(root: HTMLElement, rows: Entry[], query: URLSearchParams) {
     }).join('');
   }
   form.onsubmit = e => e.preventDefault();
+  let currentHash = location.hash;
   form.oninput = () => {
+    // A pending hash change may still have the preceding group's form on screen.
+    if (location.hash !== currentHash) return;
     query.delete('sayfa');
     new FormData(form).forEach((v,k) => v ? query.set(k,String(v)) : query.delete(k));
     history.replaceState(null,'','#/koleksiyon?' + query.toString());
+    currentHash = location.hash;
     update();
   };
   update();
@@ -178,7 +254,7 @@ function browse(root: HTMLElement, rows: Entry[], query: URLSearchParams) {
 
 let pending: Promise<Entry[]> | undefined;
 export async function mountArchive(root: HTMLElement, id: string, query: URLSearchParams) {
-  pending ??= fetch(asset('archive.json')).then(res => {
+  pending ??= fetch(asset('archive.json') + '?v=' + version).then(res => {
     if (!res.ok) throw new Error('Archive unavailable');
     return res.json();
   });
@@ -188,8 +264,8 @@ export async function mountArchive(root: HTMLElement, id: string, query: URLSear
     const record = rows.find(r=>r.id===id);
     if (!id) browse(root,rows,query);
     else root.innerHTML = `<a class="back-link" href="${pageURL(query)}">← Dünya koleksiyonu</a>` +
-      (record ? `<div class="section-heading"><h1>${name(record)}</h1></div>
-        <div class="archive-details">${illustration(record)}<div>${facts(record)}${compareLink(record,query)}</div></div>` : '<h1>Kayıt bulunamadı</h1>');
+      (record ? `<div class="section-heading archive-heading"><h1>${name(record)}</h1></div>
+        <div class="archive-details">${illustration(record)}<div>${facts(record)}${compareLink(record,query)}${reading(record)}</div></div>` : '<h1>Kayıt bulunamadı</h1>');
     document.title = root.querySelector('h1')!.textContent + ' · Halı Motifleri';
   } catch {
     pending = undefined;

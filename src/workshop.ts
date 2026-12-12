@@ -37,7 +37,7 @@ const threading: Record<Technique, { steps: readonly [string, string]; result: s
 
 const parts = {
   frame: { name: 'Gövde', description: 'Tahta çerçeve, tezgâhın üst ve alt kirişlerini taşır. Çözgü ipleri iki kirişi birbirine bağlar.' },
-  warp: { name: 'Çözgü', description: 'Tezgâh boyunca gergin duran ipler. Düğümler burada iki komşu çözgü ipliğine bağlanır.' },
+  warp: { name: 'Çözgü', description: 'Tezgâh boyunca gergin duran ipler. Hav ipliği, düğüm türüne göre bir, iki veya dört çözgünün çevresinden geçebilir.' },
   weft: { name: 'Atkı', description: 'Çözgüler arasından enine geçen iplik. Düğümlü halıda her düğüm sırasının ardından zemin atkısı geçirilir.' },
   pile: { name: 'Hav', description: 'Düğümlerin yüzeye çıkan uçları. Boyları kesilerek yüzey düzlenir. Düz dokumada düğümlü hav oluşmaz.' },
 };
@@ -70,7 +70,7 @@ export function mountWorkshop(root: HTMLElement, startingTechnique?: string, exe
   root.innerHTML = `
   <div class="section-heading"><div><p class="kicker">UYGULAMALI DERS</p><h1>Dokuma Atölyesi</h1><p>İplikleri incele, bir sıra doku ve desenin nasıl oluştuğunu gör.</p></div></div>
   ${scope ? `<p class="text-link"><a href="#/atolye">Kendi dokumana dön</a>${source
-    ? ` · <a href="#/${escape(source)}">${source.startsWith('eser/') ? 'Esere dön' : 'Derse dön'}</a>` : ''}</p>` : ''}
+    ? ` · <a href="#/${escape(source)}">${source.startsWith('ders/') ? 'Derse dön' : 'Esere dön'}</a>` : ''}</p>` : ''}
   <div class="workshop-layout">
     <section class="studio">
       <div class="studio-bar">

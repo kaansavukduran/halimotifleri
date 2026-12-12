@@ -34,7 +34,7 @@ function renderHome() {
     </section>
     <div class="shell home-content">
       <section aria-labelledby="explore">
-        <div class="subheading"><div><h2 id="explore">Nereden başlamak istersin?</h2></div></div>
+        <div class="subheading"><div><h2 id="explore">Halıyı keşfet</h2></div></div>
         <div class="explore-grid">
           <a href="#/eserler" class="explore-card">
             <div class="explore-icon" aria-hidden="true"><svg viewBox="0 0 68 68"><path d="M15 9h38v50H15z M21 15h26v38H21z M34 21l9 13-9 13-9-13z M21 4v5m9-5v5m8-5v5m9-5v5M21 59v5m9-5v5m8-5v5m9-5v5"/></svg></div>
@@ -49,6 +49,7 @@ function renderHome() {
             <div><h3>Sanal tezgâhta doku</h3><p>Bir düğümü bağla, atkıyı geçir ve sırayı sıkıştır.</p></div>${arrow}
           </a>
         </div>
+        <nav class="home-index text-link" aria-label="Atlas rehberleri"><a href="#/turler">Halı türleri ve alt türleri</a><a href="#/tarih">Çağlar boyunca halı</a></nav>
       </section>
       <section class="featured" aria-labelledby="featured-title">
         <div class="subheading"><div><p class="kicker">KOLEKSİYON</p><h2 id="featured-title">Müzeden üç eser</h2></div><a href="#/koleksiyon" class="text-link">Dünya koleksiyonu ${arrow}</a></div>
@@ -153,7 +154,9 @@ function render() {
         if (version !== routeVersion) return;
         const artifact = getRecord(query.get('eser') ?? '');
         const lesson = lessons.find(item => item.id === query.get('ders'));
-        const exercise = artifact ? `eser:${artifact.id}` : lesson ? `ders:${lesson.id}` : undefined;
+        const entry = query.get('kayit') || '';
+        const archive = /^[a-z]+-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry) ? `koleksiyon:${entry}` : undefined;
+        const exercise = artifact ? `eser:${artifact.id}` : lesson ? `ders:${lesson.id}` : archive;
         dispose = mountWorkshop(root, query.get('teknik') ?? undefined, exercise);
       }).catch(() => {
         if (version === routeVersion) root.innerHTML = '<h1>Dokuma Atölyesi</h1><p>Tezgâh yüklenemedi. Sayfayı yenileyip tekrar dene.</p>';
@@ -165,6 +168,9 @@ function render() {
       <p>Fotoğrafların kamu malı durumu veya açık lisansı, atıf bilgileriyle birlikte eser sayfasında gösterilir. Yakınlaştırma ve 3B gösterim, aynı ön yüz fotoğrafını kullanır. Kapak deseni, motif çizimleri ve dokuma modelleri eğitim için hazırlanmıştır.</p>
       <p>Atlas, müze kayıtları ve açık fotoğraf arşivlerinde belgelenen bir seçkidir. Kronoloji kayıtların başlangıç tarihini veya kaynağın verdiği yaklaşık yılı kullanır. Dokuma tarihi bilinmediğinde fotoğraf yılı, dokumanın üretim tarihi yerine kullanılmaz.</p>
       <p>Sol üstteki amblem Vegan Türkiye’nin vektör logosundan uyarlanmıştır. ${sourceLink('https://veganturkiye.com/brand/vegan-turkiye-logo-dark.svg', 'Özgün logo')}</p>
+      <h2>Dünya koleksiyonu</h2>
+      <p>Arşivdeki başlık ve numaralar The Met, Art Institute of Chicago, Minneapolis Institute of Art, Smithsonian Open Access ve Finna kayıtlarından alınmıştır. Fransız müzelerinin verileri ${sourceLink('https://pop.culture.gouv.fr/', 'Ministère de la Culture · POP / Joconde')} koleksiyonundan gelir (Licence Ouverte 2.0, 11 Aralık 2026). Kayıtların kendi bağlantıları ayrıntı sayfalarında yer alır.</p>
+      <p>Gruplar özgün başlık ve nesne türünden türetilmiştir. Yer bilgisinde üretim ve kullanım yerleri veya dokuma geleneği bulunabilir. Ryijy dokumaları arşivde geniş yer tutar. Kayıtların dağılımı dünya üretim oranlarını göstermez. Finna kayıt numaraları, dizindeki özgün tanımlayıcılardır.</p>
       <h2>Kaynakça</h2><ul class="source-list">${Object.values(sources).map(source => `<li>${sourceLink(source.url, source.title)}</li>`).join('')}</ul></div>`;
       break;
     default:

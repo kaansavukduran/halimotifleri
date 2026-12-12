@@ -1,7 +1,8 @@
 import { regionalMotifs } from '../src/regional-motifs.ts';
 import { regionalTypes } from '../src/regional-types.ts';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 
 const records = JSON.parse(await readFile(new URL('../src/artifacts.json', import.meta.url), 'utf8'));
 const map = JSON.parse(await readFile(new URL('../src/map.json', import.meta.url), 'utf8'));
@@ -83,9 +84,16 @@ console.log(`Validated ${records.length} inventory records and ${motifNames.size
 
 const archive = JSON.parse(await readFile(new URL('../public/archive.json', import.meta.url), 'utf8'));
 const links = new Set(records.map(r => r.source));
+const accessions = new Set();
+const photos = new Set(await readdir(new URL('../public/archive/', import.meta.url)));
+const hashes = new Set();
+assert(archive.length >= 5000, 'Missing archive records');
 let illustrated = 0;
 for (const entry of archive) {
-  assert.match(entry.id, /^[a-z]+-[a-z0-9]+$/);
+  assert.match(entry.id, /^[a-z]+-[a-z0-9]+(?:-[a-z0-9]+)*$/);
+  const accession = JSON.stringify([entry.museum, entry.inv]);
+  assert(!accessions.has(accession), entry.id);
+  accessions.add(accession);
   assert(!ids.has(entry.id) && !links.has(entry.url), entry.id);
   ids.add(entry.id);
   links.add(entry.url);
@@ -95,8 +103,13 @@ for (const entry of archive) {
   if (entry.image) {
     assert(entry.credit && ['CC0', 'PDM', 'CC BY 4.0'].includes(entry.license), entry.id);
     const image = await readFile(new URL(`../public/archive/${entry.id}.webp`, import.meta.url));
+    assert(photos.delete(entry.id + '.webp'), entry.id);
+    const digest = createHash('sha256').update(image).digest('hex');
+    assert(!hashes.has(digest), entry.id);
+    hashes.add(digest);
     assert(image.length > 500 && image.toString('ascii', 8, 12) === 'WEBP', entry.id);
     illustrated++;
   }
 }
+assert.equal(photos.size, 0, 'Archive contains unreferenced files');
 console.log(`Verified ${archive.length} archive sources and ${illustrated} illustrated entries.`);

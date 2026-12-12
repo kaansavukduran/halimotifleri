@@ -42,3 +42,25 @@ The East Asian and North African photos from Wikimedia Commons retain their indi
 The Met kayıtları [Open Access CSV](https://github.com/metmuseum/openaccess) verisinden alınmıştır. Halı ve kilim nesne adları üzerinden çizimler, aletler, numuneler ve mevcut seçkideki envanter numaraları elenmiştir. [Koleksiyon API’si](https://metmuseum.github.io/) üzerinden envanter numarası eşleşen kamu malı fotoğraflar CC0 kapsamında kullanılır. Tarih aralıkları müzenin katalog tarihleridir.
 
 Ek kaynaklar [Minneapolis Institute of Art](https://collections.artsmia.org/), [Smithsonian Open Access](https://www.si.edu/openaccess) ve [Finna](https://api.finna.fi/). Smithsonian kayıtları CC0 üstverisinden gelir. Finna kayıtlarındaki tarihler arama dizininde kullanılan yıllardır ve yaklaşık dönem başlangıcını gösterebilir. Ryijy örtüleri ve eyer dokumaları kullanım türleriyle listelenir. Finna görsellerinin kurum, katkı sahibi ve açık lisans bilgileri fotoğrafın altında yer alır.
+
+### 1.0.0 arşiv kapsamı
+
+Dünya koleksiyonunda 5.200 kaynak kaydı, bunların 2.136’sında yerel fotoğraf var. Kayıt sayısı eksiksiz yer halısı sayısı olarak yorumlanmamalı. Arşivdeki gruplar kaynak başlığının ve nesne türünün Türkçe sınıflandırılmasıyla oluşturuldu.
+
+| Kayıt grubu | Kayıt | Fotoğraf |
+| --- | ---: | ---: |
+| Halı ve yaygılar | 2.487 | 771 |
+| Ryijy dokumaları | 1.807 | 1.267 |
+| Halı ve dokuma parçaları | 227 | 90 |
+| Örtüler ve diğer dokumalar | 679 | 8 |
+
+Kayıt kaynakları Finna (2.578), Smithsonian (1.475), The Met (632), Art Institute of Chicago (201), Fransız müzeleri (159) ve Minneapolis Institute of Art (155). Fransız kayıtları [Ministère de la Culture, POP / Joconde](https://pop.culture.gouv.fr/) tarafından yayımlanan [Joconde veri kümesinden](https://ministere-culture.s3.sbg.io.cloud.ovh.net/POP/joconde.csv) alındı (Licence Ouverte 2.0, 11 Aralık 2026). Müze kaydında verilmeyen alanlar boş bırakıldı. Yer bilgisi bir geleneği, yapım yerini veya kullanım bölgesini gösterebilir. Lif ve teknik etiketleri özgün malzeme tanımındaki terimlerden türetilir.
+
+`npm run validate` her kaydın kimliğini, kaynak adresini, kurum ve numara çiftini, fotoğraf dosyasını, atıf ve lisans alanlarını denetler. Aynı dosyanın iki kez kullanılması, kayda bağlı olmayan fotoğraflar ve yinelenen kaynak adresleri derlemeyi durdurur. Bağlantıların güncel erişim durumu ve farklı kurumlardaki kayıtların aynı nesneyi temsil edip etmediği bu yerel denetimle belirlenemez.
+
+### Keşif yolları
+
+- `#/turler` dokuz bölgedeki 61 işaretli örneği gelenek, grup ve alt türle listeler.
+- `#/tarih` on iki tarihsel örneği ve yakın dönem ryijy dokumasını arşive bağlar.
+- `#/koleksiyon?grup=hali` halı ve yaygıları açar. İki kaydı karşılaştırırken ilk seçimi koruyarak filtreleri değiştirebilirsin.
+- `#/dersler` on iki ders ve 36 anlatım adımı içerir. Tezgâhta simetrik, asimetrik, İspanyol ve Jufti düğümleri ile düz dokuma uygulanabilir.

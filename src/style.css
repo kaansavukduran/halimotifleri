@@ -391,3 +391,34 @@ dialog h2 { margin-bottom: 10px; font-size: 1.75rem; }
 .archive-note p { margin-top: 10px; max-width: 70ch; }
 .gallery-filters input[type=number] { min-width: 0; min-height: 43px; border: 1px solid #b9a796; color: inherit; background: var(--canvas); padding: 8px; }
 @media(max-width:640px) { .history-walk li { grid-template-columns: 1fr; } }
+
+.archive-heading h1, .pair-picked { overflow-wrap: anywhere; }
+.reading { margin-top: 24px; border-top: 1px solid var(--line); padding: 20px 0; }
+.reading h2 { font-size: 1.4rem; }
+.archive-groups { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)); gap: 6px; margin: 20px 0; }
+.archive-groups a { padding: 12px; border: 1px solid var(--line); text-decoration: none; font-size: .95rem; font-weight: 650; }
+.archive-groups a:hover { border-color: var(--rust); }
+.archive-groups a[aria-current] { background: var(--rust-dark); color: white; }
+.archive-groups small { display: block; font-weight: 450; margin-top: 4px; }
+.home-index { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 18px; }
+@media(max-width: 610px) {
+  .archive-groups { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .archive-groups a:first-child { grid-column: 1 / -1; }
+  .archive-groups a { padding: 8px; }
+  .home-index { gap: 12px; }
+}
+.archive-links { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; margin-bottom: 20px; }
+.archive-title, .archive-title h1 { margin-bottom: 0; }
+.archive-more { grid-column: 1 / 3; min-width: 0; }
+.archive-more[open] { grid-column: 1 / -1; }
+.archive-more summary { cursor: pointer; color: var(--rust-dark); font-weight: 650; }
+.archive-more .gallery-filters { margin-top: 14px; }
+.archive-clear { justify-self: end; font-size: .92rem; }
+.archive-more[open] + .archive-clear { grid-column: 1 / -1; }
+@media(max-width:760px) {
+  .archive-links, .archive-more, .archive-clear { font-size: .84rem; }
+  .archive-form { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .archive-more, .archive-clear { grid-column: 1 / -1; }
+  .archive-clear { justify-self: start; }
+  .archive-title h1 { font-size: 2.1rem; }
+}

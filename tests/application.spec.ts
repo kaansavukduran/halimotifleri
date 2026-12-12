@@ -475,3 +475,37 @@ test('museum chronology filters intersecting ranges and keeps dates in the share
   await expect(page.getByRole('status')).toContainText('sonra olamaz');
   await expect(cards).toHaveCount(0);
 });
+
+test('archive groups separate related weavings and preserve the filter on mobile', async ({page}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('./#/koleksiyon');
+  const groups = page.getByRole('navigation', { name: 'Kayıt grupları' });
+  await expect(groups.locator('a')).toHaveCount(5);
+  await groups.getByRole('link', { name: /^Halı ve yaygılar/ }).click();
+  await expect(groups.locator('[aria-current]')).toContainText('Halı ve yaygılar');
+  await page.getByRole('combobox', {name:'Görsel',exact:true}).selectOption('Fotoğraflı');
+  await page.reload();
+  await expect(groups.locator('[aria-current]')).toContainText('Halı ve yaygılar');
+  await expect(page.locator('.archive-grid article img')).toHaveCount(24);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  await groups.getByRole('link', { name: /^Ryijy/ }).click();
+  await expect(groups.locator('[aria-current]')).toContainText('Ryijy');
+  await page.getByLabel('Arşivde ara').fill('Vellamo-ryijy');
+  await page.locator('a[href*="/fin-7c3fc4cf50b7e1"]').first().click();
+  await expect(page.locator('.reading')).toContainText('Ryijy ve uzun hav');
+  await expect(page.locator('.photo-credit')).toContainText('Katriina Linna');
+  await page.locator('.back-link').click();
+  await expect(groups.locator('[aria-current]')).toContainText('Ryijy');
+  await expect(page.getByLabel('Arşivde ara')).toHaveValue('Vellamo-ryijy');
+});
+
+test('archive links a documented knot directly to its loom and back', async ({page}) => {
+  await page.goto('./#/koleksiyon/met-451024');
+  await expect(page.locator('.reading h2')).toHaveText('Asimetrik düğüm');
+  await page.getByRole('link',{name:'İplik yolunu tezgâhta izle'}).click();
+  await expect(page.getByRole('combobox',{name:'Teknik',exact:true})).toHaveValue('asymmetric');
+  await page.getByRole('link',{name:'Esere dön'}).click();
+  await expect(page.locator('h1')).toContainText('50.190.1');
+  await page.goto('./#/koleksiyon/chndm-1969-62-12-b');
+  await expect(page.locator('.reading')).toContainText('Parçadan bütüne');
+});

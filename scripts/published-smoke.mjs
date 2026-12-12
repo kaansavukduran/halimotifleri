@@ -95,7 +95,16 @@ try {
   await page.goto(new URL('#/eser/cma-117289?motif=eye-dazzler-zikzagi', url).href);
   await page.locator('.photo-scale img').evaluate(img => img.decode());
   assert.match(await page.locator('#mark-info').innerText(), /İç içe taraklı zikzaklar/);
-  console.log('Published atlas, artifact, and workshop flows passed.');
+  await page.goto(new URL('#/koleksiyon?grup=hali', url).href);
+  await page.locator('.archive-groups a[aria-current][href*="grup=hali"]').waitFor();
+  const archive = JSON.parse(await readFile(new URL('../public/archive.json', import.meta.url), 'utf8'));
+  const counts = await page.locator('.archive-groups small').first().innerText();
+  assert.equal(counts, `${archive.length.toLocaleString('tr')} kayıt · ${archive.filter(r=>r.image).length.toLocaleString('tr')} fotoğraf`);
+  await page.goto(new URL('#/koleksiyon/met-451024', url).href);
+  await page.locator('.archive-details img').evaluate(img => img.decode());
+  await page.getByRole('link', { name: 'İplik yolunu tezgâhta izle' }).click();
+  assert.equal(await page.getByRole('combobox', {name:'Teknik',exact:true}).inputValue(), 'asymmetric');
+  console.log('Published atlas, artifact, archive and workshop flows passed.');
 } finally {
   await browser.close();
 }
