@@ -16,6 +16,8 @@ export const pairStudies: PairStudy[] = [
     text:'Her iki örnekte de göller sıralanıyor. Müze dar kuşaklı örnekte simetrik, diğerinde asimetrik düğüm kaydetmiş. Benzer desenli halıların düğüm yapısını öğrenmek için malzeme kaydına da bakmak gerekir.'},
   {ids:[452554,452192],title:'Bir nişin içinde tek bitki ve bin çiçek',
     text:'İlk halıda göz tek bir büyük gövdeyi aşağıdan yukarıya izler. Diğerinde kapı biçimindeki alan, çok sayıda küçük çiçekle dolar. Dış sınırı takip ettikten sonra içindeki şekillerin ölçeğine bak.'},
+  {ids:[634531,70553],title:'Eyer halısında iki farklı kesim',
+    text:'İç Moğolistan’a atfedilen örneğin ortası daralıyor. Çin örneğinde köşeli girintiler var. İki dokumanın dış çizgilerini izleyerek eyerin biçimine uyum sağlamak için seçilmiş iki farklı çözümü görebilirsin.'},
 ];
 
 export function pairLink(pair: PairStudy) {

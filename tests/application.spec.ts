@@ -813,3 +813,12 @@ test('guided comparisons explain both photographs and survive a shared link',asy
   await page.getByRole('link',{name:/Yan yana oku · Ejderha/}).click();
   await expect(page.locator('.pair-guide')).toContainText('atkıların');
 });
+
+test('regional spellings find the same objects in the guide and in the archive',async({page})=>{
+  for(const [name,id] of [['Khotan','447507'],['Kashgar','447494'],['Samarqand','445278']]){
+    for(const path of ['turler','koleksiyon']){
+      await page.goto('./#/'+path+'?ara='+name);
+      await expect(page.locator('a[href^="#/koleksiyon/met-'+id+'"]').first()).toBeVisible();
+    }
+  }
+});
