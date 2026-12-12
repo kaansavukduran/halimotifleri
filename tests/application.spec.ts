@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { archiveStudies } from '../src/archive-studies';
 import AxeBuilder from '@axe-core/playwright';
 
 test('close-up motifs open on the correct photograph and retain the selected mark', async ({ page }) => {
@@ -385,9 +386,10 @@ test('type index connects local traditions and subtypes to the marked example', 
   await page.setViewportSize({ width: 360, height: 780 });
   await page.goto('./#/atlas');
   await page.getByRole('link', { name: 'Halı türlerini keşfet' }).click();
-  await expect(page.locator('.type-index article')).toHaveCount(103);
+  await expect(page.getByRole('status')).toContainText((61 + archiveStudies.length) + ' fotoğraflı örnek');
+  await expect(page.locator('.type-index article')).toHaveCount(36);
   await page.getByLabel('İnceleme biçimi').selectOption('motif');
-  await expect(page.locator('.type-index article')).toHaveCount(61);
+  await expect(page.getByRole('status')).toContainText('61 fotoğraflı örnek');
   await page.getByLabel('Yöre veya gelenek').selectOption('Şirvan');
   await expect(page.locator('.type-index article')).toHaveCount(2);
   await page.getByLabel('Alt tür veya desen').selectOption('Baklavalı');
@@ -725,11 +727,12 @@ test('markers announce their visible numbers and mobile views pass accessibility
   }
 });
 
-test('type index connects 42 sourced readings to nine regions and archive photos',async({page})=>{
+test('type index connects sourced readings to nine regions and archive photos',async({page})=>{
   await page.setViewportSize({width:320,height:760});
   await page.goto('./#/turler?incele=arsiv');
   const types = page.locator('.type-index article');
-  await expect(types).toHaveCount(42);
+  await expect(page.getByRole('status')).toContainText(archiveStudies.length + ' fotoğraflı örnek');
+  await expect(types).toHaveCount(36);
   await expect(page.locator('[name=bolge] option')).toHaveCount(10);
   await page.getByRole('searchbox').fill('sumak');
   await expect(types).toHaveCount(1);
@@ -742,4 +745,25 @@ test('type index connects 42 sourced readings to nine regions and archive photos
   await expect(page.getByRole('searchbox')).toHaveValue('sumak');
   await page.goto('./#/koleksiyon?ara=Gabbeh');
   await expect(page.locator('.archive-grid')).toContainText('Batı İran · Gabbeh');
+});
+
+test('type pages keep the selection, restore the card and reset when searching',async({page})=>{
+  await page.setViewportSize({width:320,height:680});
+  await page.goto('./#/turler?incele=motif');
+  await page.getByRole('link',{name:'Sayfa 2'}).click();
+  const cards=page.locator('.type-index article');
+  await expect(cards).toHaveCount(25);
+  await expect(cards.first()).toBeInViewport();
+  await page.reload();
+  await expect(page.locator('.archive-pages [aria-current]')).toHaveText('2');
+  const item=cards.nth(3).locator('h2 a');
+  await item.click();
+  await page.locator('.back-link').click();
+  await expect(item).toBeFocused();
+  await page.getByRole('searchbox').fill('hereke');
+  await expect(page).not.toHaveURL(/sayfa=/);
+  await expect(cards.first()).toContainText('Hereke');
+  await page.getByRole('searchbox').press('Enter');
+  await expect(page.locator('.result-tools')).toBeFocused();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
 });

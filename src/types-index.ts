@@ -5,6 +5,7 @@ import { getRecord } from './museum';
 import { regionalTypes } from './regional-types';
 import { imageTag, normalizeSearch } from './exhibits';
 
+const pageSize = 36;
 const rows = regions.flatMap(region => {
   const selected = regionalTypes[region.id].map(type => {
     const record = getRecord(type.artifact)!;
@@ -38,9 +39,11 @@ export function mountTypes(root: HTMLElement, query: URLSearchParams) {
       <option value="motif">İşaretli motifler</option><option value="arsiv">Arşivden okumalar</option></select></label>
       <a href="#/turler" class="button secondary">Seçimleri temizle</a>
     </form>
-    <p role="status"></p><div class="type-index"></div>`;
+    <p role="status"></p><div class="type-index"></div>
+    <nav class="archive-pages" aria-label="Tür dizini sayfaları"></nav>`;
   const form = root.querySelector('form')!;
-  function render() {
+  function render(initial = false) {
+    if (!initial) query.delete('sayfa');
     const mode = form.elements.namedItem('incele') as HTMLSelectElement;
     mode.value = query.get('incele') || '';
     if (!mode.value) { mode.value = ''; query.delete('incele'); }
@@ -57,10 +60,25 @@ export function mountTypes(root: HTMLElement, query: URLSearchParams) {
     }
     const terms = normalizeSearch(query.get('ara') || '').trim().split(/\s+/);
     filtered = filtered.filter(r => terms.every(t => r.words.includes(t)));
+    const pages = Math.ceil(filtered.length / pageSize);
+    const page = Math.max(1, Math.min(pages, Math.trunc(Number(query.get('sayfa'))) || 1));
+    if (page===1) query.delete('sayfa');
+    else query.set('sayfa',String(page));
+    const start = (page-1)*pageSize;
+    const visible = filtered.slice(start,start+pageSize);
+    root.querySelector<HTMLElement>('.archive-pages')!.innerHTML = pages < 2 ? '' :
+      Array.from({length: pages}, (_,index)=>{
+        const target = new URLSearchParams(query);
+        if (index===0) target.delete('sayfa');
+        else target.set('sayfa',String(index+1));
+        const href = '#/turler' + (target.size ? '?' + escape(target.toString()) : '');
+        return `<a class="chip" aria-label="Sayfa ${index+1}" ${index+1===page?'aria-current="page"':''} href="${href}">${index+1}</a>`;
+      }).join('');
     root.querySelector('[role=status]')!.textContent = filtered.length
-      ? `${filtered.length} fotoğraflı örnek · ${new Set(filtered.map(r => r.path.grup)).size} grup`
+      ? `${filtered.length} fotoğraflı örnek · ${new Set(filtered.map(r => r.path.grup)).size} grup` +
+        (pages>1 ? ` · ${start+1}–${start+visible.length} gösteriliyor` : '')
       : 'Örnek bulunamadı. Seçimleri temizleyerek diğer yörelere bakabilirsin.';
-    root.querySelector('.type-index')!.innerHTML = filtered.map(({ path, type }) => `
+    root.querySelector('.type-index')!.innerHTML = visible.map(({ path, type }) => `
       <article><a href="${type.href}">${type.photo}</a>
       <div><p class="kicker">${escape([...new Set([path.bolge,path.yore])].join(' · '))}</p>
       <h2><a href="${type.href}">${escape(type.name)}</a></h2>
@@ -69,14 +87,20 @@ export function mountTypes(root: HTMLElement, query: URLSearchParams) {
       <div class="text-link">${type.archived
         ? `<a href="${type.href}">Arşivde incele</a>`
         : `<a href="#/atlas?bolge=${type.region.id}&amp;aile=${encodeURIComponent(type.family)}">Gruptaki örnekler</a>`} · ${sourceLink(type.source,'Kaynak')}</div></div></article>`).join('');
-    history.replaceState(null,'','#/turler' + (query.size ? '?' + query : ''));
+    history.replaceState(initial ? history.state : null,'','#/turler' + (query.size ? '?' + query : ''));
   }
-  form.onsubmit = e => e.preventDefault();
+  form.onsubmit = e => {
+    e.preventDefault();
+    const bar = root.querySelector<HTMLElement>('.result-tools')!;
+    bar.tabIndex = -1;
+    bar.focus({preventScroll:true});
+    bar.scrollIntoView();
+  };
   form.oninput = e => {
     const input = e.target as HTMLInputElement;
     if (input.value) query.set(input.name, input.value);
     else query.delete(input.name);
     render();
   };
-  render();
+  render(true);
 }

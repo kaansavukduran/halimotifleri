@@ -88,3 +88,7 @@ Listem, kaydedilen eserlerin ve en son açılan 24 eserin kimliklerini tarayıc�
 ## 1.3.0 · Tür dizininde arşiv okumaları
 
 Tür dizininde dokuz bölgeden 103 fotoğraflı örnek yer alır. 61 seçki eserinde motifler fotoğraf üzerinde işaretlidir. [42 arşiv okuması](src/archive-studies.ts) The Met’in açık erişimli eserlerine bağlıdır. Bunlar 5.200 mevcut kayıttan seçilmiştir. Bir tür birden fazla eserle örneklendirilebilir. Derleme, her okumanın bölge, kaynak bağlantısı, fotoğraf ve lisans bilgilerini arşivle karşılaştırır.
+
+### 1.3.1 · Tür dizininde gezinme
+
+Her sayfada en fazla 36 örnek gösterilir. Sayfa, arama ve filtreler bağlantıda saklanır. Bir eserden dönüldüğünde seçilen kart yeniden odaklanır.
