@@ -64,3 +64,11 @@ Kayıt kaynakları Finna (2.578), Smithsonian (1.475), The Met (632), Art Instit
 - `#/tarih` on iki tarihsel örneği ve yakın dönem ryijy dokumasını arşive bağlar.
 - `#/koleksiyon?grup=hali` halı ve yaygıları açar. İki kaydı karşılaştırırken ilk seçimi koruyarak filtreleri değiştirebilirsin.
 - `#/dersler` on iki ders ve 36 anlatım adımı içerir. Tezgâhta simetrik, asimetrik, İspanyol ve Jufti düğümleri ile düz dokuma uygulanabilir.
+
+## 1.1.0 · Mobil kullanım ve erişilebilirlik
+
+Üst menüdeki **Arşiv** bağlantısı dünya koleksiyonuna gider. **Eserler** bölümünde işaretli seçki ve müze bilgileri yer alır. Uzun listelerde sonuç sayısı ve filtrelere dönüş düğmesi görünür kalır. Eserden geri dönüşte önceki konum ve seçilen bağlantı tarayıcı geçmişinden alınır. Arşiv görsellerini aynı ekranda büyütebilir, kaydırabilir ve Escape tuşuyla kapatabilirsin.
+
+Derslerin son okunan adımı ve fotoğraf görünümü bu tarayıcıdaki `halimotifleri.son-ders` kaydında saklanır. Tarayıcı depolaması kapalıyken de dersler serbestçe okunabilir. Rehberli tezgâh sıradaki ipliği seçer ve boş konumu işaretler. Serbest çalışmada iplik seçimi kullanıcıya aittir.
+
+Arayüzdeki değişiklikler ve görsel kullanım koşulları [CREDITS.md](CREDITS.md) dosyasında açıklanmıştır.

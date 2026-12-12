@@ -44,13 +44,15 @@ export function renderGallery(query: URLSearchParams) {
   const region = query.get('bolge') ?? '';
   const period = query.get('donem') ?? '';
   return `
-  <div class="section-heading"><div><p class="kicker">MÜZE KOLEKSİYONU</p><h1>Eserler</h1><p>Halıları ve kilimleri kurum kayıtlarıyla birlikte incele.</p></div><a class="button secondary" href="#/karsilastir">İki eseri karşılaştır ${arrow}</a></div>
-  <p class="text-link"><a href="#/koleksiyon">Dünya koleksiyonunda ara ${arrow}</a></p>
+  <div class="section-heading browse-heading"><div><h1>Eserler</h1><p>Seçkideki halıları ve kilimleri yakından incele.</p></div></div>
+  <div class="browse-links text-link"><a href="#/koleksiyon">Dünya koleksiyonunda ara ${arrow}</a><a href="#/karsilastir">İki eseri karşılaştır ${arrow}</a></div>
   <form id="gallery-filters" class="gallery-filters">
     <label for="gallery-search">Eser ara<input type="search" id="gallery-search" name="ara" placeholder="Eser, motif veya envanter no." value="${escape(query.get('ara') ?? '')}"></label>
     <label for="gallery-region">Bölge<select id="gallery-region" name="bolge"><option value="">Tüm bölgeler</option>${regions.map(value => `<option value="${value.id}" ${value.id === region ? 'selected' : ''}>${value.title}</option>`).join('')}</select></label>
     <label for="gallery-period">Dönem<select id="gallery-period" name="donem"><option value="">Tüm dönemler</option>${periods.map(value => `<option value="${value.id}" ${value.id === period ? 'selected' : ''}>${value.title}</option>`).join('')}</select></label>
-    ${catalogFacets.map(facet => `<label for="gallery-${facet.key}">${facet.title}<select id="gallery-${facet.key}" name="${facet.key}"><option value="">Tümü</option>${facet.groups.map(group => `<optgroup label="${group.title}">${group.options.map(([id, label]) => `<option value="${id}" ${id === query.get(facet.key) ? 'selected' : ''}>${label}</option>`).join('')}</optgroup>`).join('')}</select></label>`).join('')}
+    <details class="more-facets" ${catalogFacets.some(f=>query.has(f.key)) ? 'open' : ''}><summary>Malzeme, teknik ve kullanım</summary>
+    <div class="gallery-filters">${catalogFacets.map(facet => `<label for="gallery-${facet.key}">${facet.title}<select id="gallery-${facet.key}" name="${facet.key}"><option value="">Tümü</option>${facet.groups.map(group => `<optgroup label="${group.title}">${group.options.map(([id, label]) => `<option value="${id}" ${id === query.get(facet.key) ? 'selected' : ''}>${label}</option>`).join('')}</optgroup>`).join('')}</select></label>`).join('')}</div></details>
+    <a href="#/eserler" class="text-link clear-selection">Filtreleri temizle</a>
   </form>
   <p id="catalog-state" class="muted" role="status"></p>
   <div id="gallery-results" class="artifact-grid"></div>`;
@@ -82,7 +84,8 @@ export function bindGallery(root: HTMLElement) {
       return search.split(/\s+/).every(word => tokens.some(token => token.startsWith(word)));
     });
     status.textContent = `${list.length} eser${sourceStatus}`;
-    results.innerHTML = list.length ? list.map(record => galleryCard(record, undefined, filters)).join('') : '<p class="empty">Bu seçimle eşleşen kayıt bulunamadı. Bir filtreyi kaldırıp yeniden dene.</p>';
+    form.querySelector<HTMLElement>('.clear-selection')!.hidden = !filters.size;
+    results.innerHTML = list.length ? list.map(record => galleryCard(record, undefined, filters)).join('') : `<p class="empty">Bu seçkide eşleşen eser yok. <a href="#/koleksiyon?ara=${encodeURIComponent(filters.get('ara') || '')}">Dünya koleksiyonunda ara</a></p>`;
     bindImageErrors(results);
     if (syncURL) history.replaceState(null, '', '#/eserler' + (filters.size ? '?' + filters : ''));
   }
@@ -302,7 +305,7 @@ function motifRegions(motif: Motif) {
 
 export function renderMotifs(query: URLSearchParams) {
   const selected = regions.find(region => region.id === query.get('bolge'));
-  return `<div class="section-heading"><div><p class="kicker">BİÇİMLER VE ANLAMLAR</p><h1>Motif Atlası</h1><p>Bir bölge seç ve dokumalardaki biçimleri, yorumları ve gerçek eser örneklerini incele.</p></div></div>
+  return `<div class="section-heading browse-heading"><div><h1>Motif Atlası</h1><p>Bir motif seçerek dokuma üzerindeki yerini gör.</p></div></div>
   <nav class="atlas-links motif-regions" aria-label="Motif bölgeleri">
     <a class="chip" data-motif-region="" href="#/motifler" ${selected ? '' : 'aria-current="true"'}>Tüm bölgeler</a>
     ${regions.map(region => `<a class="chip" data-motif-region="${region.id}" href="#/motifler?bolge=${region.id}" ${selected?.id === region.id ? 'aria-current="true"' : ''}>${region.title}</a>`).join('')}
@@ -310,6 +313,7 @@ export function renderMotifs(query: URLSearchParams) {
   <form class="motif-filters" id="motif-filters">
     <label for="motif-search">Motif ara<input id="motif-search" type="search" name="ara" value="${escape(query.get('ara') ?? '')}"></label>
     <label for="motif-marked"><input id="motif-marked" type="checkbox" name="isaretli" value="1" ${query.get('isaretli') === '1' ? 'checked' : ''}> Fotoğrafta işaretli olanlar</label>
+    <a class="text-link clear-selection" href="#/motifler">Filtreleri temizle</a>
   </form>
   <p id="motif-state" class="muted" role="status"></p><div id="motif-results" class="motif-grid"></div>`;
 }
@@ -342,6 +346,7 @@ export function bindMotifList(root: HTMLElement, query: URLSearchParams) {
       return words.every(word => terms.includes(word));
     });
     const suffix = motifQuery(selected?.id, term, marked.checked);
+    form.querySelector<HTMLElement>('.clear-selection')!.hidden = !suffix;
     const summary = `${selected ? selected.title + ' · ' : ''}${visible.length} motif`;
     status.textContent = visible.length ? summary : summary + ' · Aramayı veya filtreleri değiştirerek tekrar dene.';
     results.innerHTML = visible.map(motif => `<a class="motif-card" href="#/motif/${motif.id}${escape(suffix)}"><div class="motif-sample">${motifIcon(motif)}</div><div><h2>${motif.title} ${arrow}</h2><p>${motif.form}</p></div></a>`).join('');

@@ -68,9 +68,13 @@ export function mountWorkshop(root: HTMLElement, startingTechnique?: string, exe
   let currentScene = '2d';
 
   root.innerHTML = `
-  <div class="section-heading"><div><p class="kicker">UYGULAMALI DERS</p><h1>Dokuma Atölyesi</h1><p>İplikleri incele, bir sıra doku ve desenin nasıl oluştuğunu gör.</p></div></div>
+  <div class="section-heading browse-heading"><h1>Dokuma Atölyesi</h1></div>
   ${scope ? `<p class="text-link"><a href="#/atolye">Kendi dokumana dön</a>${source
     ? ` · <a href="#/${escape(source)}">${source.startsWith('ders/') ? 'Derse dön' : 'Esere dön'}</a>` : ''}</p>` : ''}
+      <div class="workshop-settings">
+        <label>Teknik<select id="technique">${Object.entries(techniques).map(([id, title]) => `<option value="${id}" ${id === technique ? 'selected' : ''}>${title}</option>`).join('')}</select></label>
+        <label>Çalışma<select id="work-mode"><option value="guided" ${guided ? 'selected' : ''}>Rehberli</option><option value="free" ${guided ? '' : 'selected'}>Serbest</option></select></label>
+      </div>
   <div class="workshop-layout">
     <section class="studio">
       <div class="studio-bar">
@@ -85,6 +89,10 @@ export function mountWorkshop(root: HTMLElement, startingTechnique?: string, exe
         </div>
       </div>
       <div class="studio-visual" id="loom-visual"></div>
+      <div class="thread-practice">
+        <button type="button" class="button secondary" data-action="thread" aria-describedby="thread-detail">İplik yolunu dene</button>
+        <p id="thread-detail" class="muted"></p>
+      </div>
       <label class="layer-separation" hidden>3B kesitte iplik katmanlarını ayır
         <input type="range" min="0" max="100" value="0" step="5">
         <small>Katmanların gerçek konumunu görmek için sürgüyü başa al.</small>
@@ -95,17 +103,10 @@ export function mountWorkshop(root: HTMLElement, startingTechnique?: string, exe
       <p class="part-info" id="part-info"></p>
     </section>
     <section class="studio controls">
-      <div class="workshop-settings">
-        <label>Teknik<select id="technique">${Object.entries(techniques).map(([id, title]) => `<option value="${id}" ${id === technique ? 'selected' : ''}>${title}</option>`).join('')}</select></label>
-        <label>Çalışma<select id="work-mode"><option value="guided" ${guided ? 'selected' : ''}>Rehberli</option><option value="free" ${guided ? '' : 'selected'}>Serbest</option></select></label>
-      </div>
       <p id="work-step" class="work-step"></p>
+      <p id="color-info"></p>
       <div class="palette" role="group" aria-label="İplik rengi">
         ${palette.map((item, index) => `<button type="button" data-color="${index}" aria-label="${item.name}" title="${item.name}" aria-pressed="${color === index}" style="--swatch:${item.hex}"></button>`).join('')}
-      </div>
-      <div class="thread-practice">
-        <button type="button" class="button secondary" data-action="thread" aria-describedby="thread-detail">İplik yolunu dene</button>
-        <p id="thread-detail" class="muted"></p>
       </div>
       <div class="weave-grid" id="weave-grid" role="group" aria-label="Desen ızgarası">${Array.from({ length: rows }, (_, displayRow) => {
         const row = rows - 1 - displayRow;
@@ -144,8 +145,14 @@ export function mountWorkshop(root: HTMLElement, startingTechnique?: string, exe
     return state.grid[state.row].indexOf(null);
   }
 
+  function suggestColor() {
+    const position = nextPosition();
+    if (pattern && position >= 0) color = pattern[state.row][position];
+  }
+
   function paint() {
     const limit = pattern?.length ?? rows;
+    const position = nextPosition();
     const done = state.row >= limit;
     step.textContent = done ? 'Desen tamamlandı' : `${state.row + 1} / ${limit}. sıra · ${state.weft ? 'Sırayı sıkıştır' : state.grid[state.row].includes(null) ? 'Renkleri yerleştir' : 'Atkıyı geçir'}`;
     for (const cell of buttons) {
@@ -155,6 +162,7 @@ export function mountWorkshop(root: HTMLElement, startingTechnique?: string, exe
       const colorIndex = state.grid[row][column];
       const suggested = pattern?.[row]?.[column];
       cell.classList.toggle('current', !done && row === state.row);
+      cell.classList.toggle('next-cell', row === state.row && column === position);
       cell.style.setProperty('--cell', colorIndex === null ? (suggested === undefined ? '#eee1ce' : palette[suggested].hex + '43') : palette[colorIndex].hex);
       cell.setAttribute('aria-disabled', String(row !== state.row || state.weft || done));
       cell.setAttribute('aria-label', `${row + 1}. sıra, ${column + 1}. konum, ${colorIndex !== null ? palette[colorIndex].name : suggested !== undefined ? 'hedef ' + palette[suggested].name : 'boş'}`);
@@ -164,13 +172,19 @@ export function mountWorkshop(root: HTMLElement, startingTechnique?: string, exe
     info.innerHTML = `<strong>${parts[part].name}</strong> ${part === 'warp' ? threading[technique].result : parts[part].description}`;
     root.querySelectorAll<HTMLButtonElement>('[data-part]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.part === part)));
     root.querySelectorAll<HTMLButtonElement>('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
-    const position = nextPosition();
+    root.querySelector<HTMLButtonElement>('[data-action="weft"]')!.disabled = done || state.weft || position >= 0;
+    root.querySelector<HTMLButtonElement>('[data-action="beat"]')!.disabled = done || !state.weft;
+    const suggested = position >= 0 && pattern ? pattern[state.row][position] : undefined;
+    root.querySelector<HTMLElement>('#color-info')!.textContent = 'Seçili iplik · ' + palette[color].name +
+      (suggested !== undefined && suggested !== color ? ' · Sıradaki renk ' + palette[suggested].name : '');
     const { steps, result } = threading[technique];
     threadButton.textContent = threadProgress === undefined ? 'İplik yolunu dene'
       : steps[threadProgress] ?? (position < 0 ? 'Yeniden dene' : `${position + 1}. konuma işle`);
+    threadButton.disabled = position < 0;
     const target = position >= 0 && pattern ? palette[pattern[state.row][position]].name : '';
-    threadDetail.textContent = threadProgress === 2 ? result
-      : threadProgress === undefined && target ? `Sıradaki iplik · ${target}` : '';
+    threadDetail.textContent = position < 0 ? step.textContent : threadProgress === 2 ? result
+      : threadProgress !== undefined ? `${threadProgress + 1}. hareket · ${palette[color].name}`
+      : target ? `Sıradaki iplik · ${target}` : 'Seçili renkle ipliğin izlediği yolu gör.';
     threadDetail.hidden = !threadDetail.textContent;
     layers.hidden = !renderer || view !== 'section';
     root.querySelectorAll<HTMLButtonElement>('[data-color]').forEach(button =>
@@ -214,9 +228,14 @@ export function mountWorkshop(root: HTMLElement, startingTechnique?: string, exe
       const focusedCell = document.activeElement instanceof HTMLButtonElement && document.activeElement.hasAttribute('data-cell');
       history.push(state);
       state = result.state;
+      suggestColor();
+      threadProgress = undefined;
       const saved = save();
       paint();
-      if (focusedCell && state.row >= (pattern?.length ?? rows)) step.focus();
+      if (state.row >= (pattern?.length ?? rows)) step.focus({preventScroll:true});
+      else if (focusedCell && nextPosition() < 0) root.querySelector<HTMLButtonElement>('[data-action="weft"]')!.focus({preventScroll:true});
+      else if (action.kind === 'weft') root.querySelector<HTMLButtonElement>('[data-action="beat"]')!.focus({preventScroll:true});
+      else if (action.kind === 'beat') root.querySelector<HTMLButtonElement>('.next-cell')?.focus({preventScroll:true});
       feedback.textContent = result.message + (saved ? '' : ' Tarayıcı kaydına erişilemiyor.');
       return;
     }
@@ -243,6 +262,8 @@ export function mountWorkshop(root: HTMLElement, startingTechnique?: string, exe
     guided = nextGuided;
     pattern = guided ? (savedStripe ? stripe : patterns[technique]) : undefined;
     state = blank();
+    color = 0;
+    suggestColor();
     history = [];
     threadProgress = undefined;
     const saved = save();
@@ -255,16 +276,22 @@ export function mountWorkshop(root: HTMLElement, startingTechnique?: string, exe
     const target = (event.target as Element).closest<HTMLButtonElement>('button');
     if (!target || target.closest('dialog')) return;
     if (target.dataset.scene) void setScene(target.dataset.scene);
-    if (target.dataset.view) { view = target.dataset.view as View; paint(); }
+    if (target.dataset.view) {
+      view = target.dataset.view as View;
+      if (view !== 'section') threadProgress = undefined;
+      paint();
+    }
     if (target.dataset.part) { part = target.dataset.part as Part; paint(); }
     if (target.dataset.color) {
       color = Number(target.dataset.color);
+      threadProgress = undefined;
       paint();
     }
-    if (target.hasAttribute('data-cell') && Number(target.dataset.row) === state.row && !state.weft) run({ kind: 'place', column: Number(target.dataset.cell), color });
+    if (target.hasAttribute('data-cell') && state.row < (pattern?.length ?? rows) && Number(target.dataset.row) === state.row && !state.weft) run({ kind: 'place', column: Number(target.dataset.cell), color });
     switch (target.dataset.action) {
       case 'thread': {
         view = 'section';
+        if (visual.getBoundingClientRect().top < 0) visual.scrollIntoView({block:'start'});
         const position = nextPosition();
         if (threadProgress === 2 && position >= 0) {
           if (pattern) color = pattern[state.row][position];
@@ -286,7 +313,7 @@ export function mountWorkshop(root: HTMLElement, startingTechnique?: string, exe
       case 'beat': run({ kind: 'beat' }); break;
       case 'undo': {
         const prior = history.pop();
-        if (prior) { state = prior; save(); paint(); feedback.textContent = 'Son işlem geri alındı.'; }
+        if (prior) { state = prior; suggestColor(); threadProgress = undefined; save(); paint(); feedback.textContent = 'Son işlem geri alındı.'; }
         break;
       }
       case 'reset': reset(() => restart()); break;
@@ -302,6 +329,7 @@ export function mountWorkshop(root: HTMLElement, startingTechnique?: string, exe
     reset(() => restart(technique, value));
   });
 
+  suggestColor();
   paint();
   return () => { disposed = true; renderer?.destroy(); };
 }

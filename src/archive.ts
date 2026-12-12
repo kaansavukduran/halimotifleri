@@ -48,6 +48,7 @@ function groupNavigation(rows: Entry[], reset: URLSearchParams, selected: string
     const part = key ? rows.filter(r => group(r)===key) : rows;
     const target = new URLSearchParams(reset);
     if (key) target.set('grup',key);
+    else target.delete('grup');
     return `<a href="${pageURL(target)}" ${(selected || '') === key ? 'aria-current="page"' : ''}>
       ${label}<small>${number(part.length)} kayıt · ${number(part.filter(r=>r.image).length)} fotoğraf</small></a>`;
   }).join('')}</nav>`;
@@ -103,7 +104,10 @@ function compareLink(r: Entry, query: URLSearchParams) {
   if (first === r.id) return '<span class="muted">İlk seçim</span>';
   const q = new URLSearchParams(query);
   q.set(first ? 'ikinci' : 'ilk', r.id);
-  if (!first) q.delete('sayfa');
+  if (!first) {
+    q.delete('sayfa');
+    q.delete('ara');
+  }
   return `<a class="text-link" href="${pageURL(q)}">${first ? 'Yan yana incele' : 'Karşılaştırmaya ekle'}</a>`;
 }
 
@@ -123,7 +127,7 @@ function comparison(a: Entry, b: Entry, query: URLSearchParams) {
     <div class="section-heading"><div><h1>İki dokuma</h1>
       <p>${both.length ? 'İki kayıtta da geçen özellikler · ' + escape(both.join(', ')) : 'Ölçüleri ve yapım tekniklerini müzelerin verdiği bilgilerle incele.'}</p></div>
       <a href="${pageURL(clear)}" class="button secondary">Seçimleri kaldır</a></div>
-    <div class="pair-photos">${[a,b].map(r => `<div><h2>${escape(r.original)}</h2>${illustration(r)}
+    <div class="pair-photos">${[a,b].map(r => `<div><h2><a href="#/koleksiyon/${r.id}?${escape(query.toString())}">${escape(r.original)}</a></h2>${illustration(r)}
       <p class="text-link">${sourceLink(r.url,'Kurum kaydını aç')}</p></div>`).join('')}</div>
     <table class="pair-facts"><caption>Fotoğraflar aynı ölçekte gösterilmiyor. Boş alanlarda kaynak bilgi vermemiştir.</caption>
       <thead><tr><th scope="col">Özellik</th><th scope="col">${name(a)}</th><th scope="col">${name(b)}</th></tr></thead>
@@ -143,8 +147,49 @@ function facts(r: Entry) {
 function illustration(r: Entry) {
   if (!r.image) return '<p class="muted">Bu kaydın fotoğrafı arşive alınmadı. Görsel için kurum kaydına bakabilirsin.</p>';
   const license = r.license === 'CC0' ? 'publicdomain/zero/1.0/' : r.license === 'PDM' ? 'publicdomain/mark/1.0/' : 'licenses/by/4.0/';
-  return `<figure><a href="${photo(r)}" target="_blank" rel="noopener"><img src="${photo(r)}" alt="${escape(r.original)} · ${escape(r.inv)}"></a>
+  return `<figure><button type="button" class="open-photo" aria-haspopup="dialog" aria-label="${escape(r.original)} fotoğrafını büyüt"><img src="${photo(r)}" alt="${escape(r.original)} · ${escape(r.inv)}"><span>Büyüt</span></button>
     <figcaption class="photo-credit">${escape(r.credit!)} · ${sourceLink('https://creativecommons.org/' + license, r.license!)} · WebP’ye dönüştürüldü</figcaption></figure>`;
+}
+
+function bindPhotos(root: HTMLElement) {
+  root.querySelectorAll<HTMLButtonElement>('.open-photo').forEach(opener => {
+    opener.onclick = () => {
+      const photo = opener.querySelector('img')!.cloneNode() as HTMLImageElement;
+      const dialog = document.createElement('dialog');
+      dialog.className = 'photo-dialog';
+      dialog.setAttribute('aria-label', photo.alt);
+      dialog.innerHTML = `<div class="photo-tools">
+        <button class="button secondary" aria-label="Uzaklaştır">−</button>
+        <button class="button secondary" aria-label="Görüntüyü sığdır">Sığdır</button>
+        <button class="button secondary" aria-label="Yaklaştır">+</button>
+        <button class="button primary" autofocus>Kapat</button>
+      </div><div class="photo-pan" tabindex="0" role="region" aria-label="Büyütülen fotoğraf"></div>`;
+      const pan = dialog.querySelector<HTMLElement>('.photo-pan')!;
+      const [less, fit, more, close] = dialog.querySelectorAll('button');
+      pan.append(photo);
+      const credit = opener.nextElementSibling;
+      if (credit) dialog.append(credit.cloneNode(true));
+      root.append(dialog);
+      let scale = 1;
+      function zoom(value: number) {
+        const x = (pan.scrollLeft + pan.clientWidth/2) / pan.scrollWidth;
+        const y = (pan.scrollTop + pan.clientHeight/2) / pan.scrollHeight;
+        scale = Math.min(4, Math.max(1, value));
+        photo.style.width = photo.style.height = scale * 100 + '%';
+        pan.scrollLeft = x * pan.scrollWidth - pan.clientWidth/2;
+        pan.scrollTop = y * pan.scrollHeight - pan.clientHeight/2;
+        less.disabled = scale === 1;
+        more.disabled = scale === 4;
+      }
+      less.onclick = () => zoom(scale - 1);
+      more.onclick = () => zoom(scale + 1);
+      fit.onclick = () => zoom(1);
+      close.onclick = () => dialog.close();
+      dialog.onclose = () => { dialog.remove(); opener.focus({preventScroll:true}); };
+      dialog.showModal();
+      zoom(1);
+    };
+  });
 }
 
 function card(r: Entry, query: URLSearchParams) {
@@ -165,18 +210,17 @@ function browse(root: HTMLElement, rows: Entry[], query: URLSearchParams) {
   }
   query.delete('ikinci');
   if (!first) query.delete('ilk');
-  const unselect = new URLSearchParams(query);
-  unselect.delete('ilk');
   const reset = new URLSearchParams();
   if (first) reset.set('ilk', first.id);
   const subset = rows.filter(r => !query.has('grup') || group(r)===query.get('grup'));
+  if (query.has('grup')) reset.set('grup',query.get('grup')!);
   const advanced = first || ['kurum','tur','ozellik','bas','son','sira'].some(k => query.has(k));
   const select = (key: string, label: string, options: string[]) =>
     `<label>${label}<select name="${key}"><option value="">Tümü</option>${options.map(o =>
       `<option ${query.get(key) === o ? 'selected' : ''}>${escape(o)}</option>`).join('')}</select></label>`;
   root.innerHTML = `<div class="archive-links text-link"><a href="#/eserler">← Eser seçkisi</a><a href="#/tarih">Çağlar boyunca halı</a></div>
     <div class="section-heading archive-title"><h1>Dünya koleksiyonu</h1></div>
-    ${first ? `<p class="pair-picked">İlk seçim · ${name(first)} · ${escape(first.museum)}. İkinci eseri listeden seç. <a href="${pageURL(unselect)}">Seçimi kaldır</a></p>` : ''}
+    ${first ? `<p class="pair-picked">İlk seçim · ${name(first)} · ${escape(first.museum)}. İkinci eseri listeden seç. <a class="unselect" href="#/koleksiyon">Seçimi kaldır</a></p>` : ''}
     ${groupNavigation(rows, reset, query.get('grup'))}
     <form class="gallery-filters archive-form">
       <label>Arşivde ara<input type="search" name="ara" placeholder="Uşak, Polonaise, yün…" value="${escape(query.get('ara') ?? '')}"></label>
@@ -210,6 +254,13 @@ function browse(root: HTMLElement, rows: Entry[], query: URLSearchParams) {
     return {r, features, words, position};
   }).sort((a,b) => Number(!!b.r.image)-Number(!!a.r.image) || a.position-b.position);
   function update() {
+    const unselect = root.querySelector<HTMLAnchorElement>('.unselect');
+    if (unselect) {
+      const single = new URLSearchParams(query);
+      single.delete('ilk');
+      unselect.href = '#/koleksiyon?' + single;
+    }
+    root.querySelector<HTMLElement>('.archive-clear')!.hidden = !Array.from(new FormData(form).values()).some(Boolean);
     const terms = normalizeSearch(query.get('ara') || '').trim().split(/\s+/);
     const matches = (key: string, value: string) => !query.get(key) || query.get(key) === value;
     const from = query.get('bas') ? Number(query.get('bas')) : -Infinity;
@@ -263,12 +314,15 @@ export async function mountArchive(root: HTMLElement, id: string, query: URLSear
     if (!root.isConnected) return;
     const record = rows.find(r=>r.id===id);
     if (!id) browse(root,rows,query);
-    else root.innerHTML = `<a class="back-link" href="${pageURL(query)}">← Dünya koleksiyonu</a>` +
+    else root.innerHTML = `<a class="back-link" href="${pageURL(query)}">← ${query.has('ikinci') ? 'Karşılaştırmaya dön' : 'Dünya koleksiyonu'}</a>` +
       (record ? `<div class="section-heading archive-heading"><h1>${name(record)}</h1></div>
-        <div class="archive-details">${illustration(record)}<div>${facts(record)}${compareLink(record,query)}${reading(record)}</div></div>` : '<h1>Kayıt bulunamadı</h1>');
+        <div class="archive-details">${illustration(record)}<div>${facts(record)}${query.has('ikinci') ? '' : compareLink(record,query)}${reading(record)}</div></div>` : '<h1>Kayıt bulunamadı</h1>');
+    bindPhotos(root);
     document.title = root.querySelector('h1')!.textContent + ' · Halı Motifleri';
   } catch {
     pending = undefined;
-    root.innerHTML = '<h1>Arşiv yüklenemedi</h1><p>Bağlantını kontrol edip sayfayı yenileyebilirsin.</p><a href="#/eserler">Eser seçkisi</a>';
+    if (!root.isConnected) return;
+    root.innerHTML = '<h1>Arşiv yüklenemedi</h1><p>Bağlantı kurulamadı. Seçimlerin korunuyor.</p><button class="button primary retry">Yeniden dene</button> <a href="#/eserler">Eser seçkisi</a>';
+    root.querySelector<HTMLButtonElement>('.retry')!.onclick = () => location.reload();
   }
 }

@@ -15,8 +15,8 @@ type Level = keyof typeof levels;
 
 export function mountTypes(root: HTMLElement, query: URLSearchParams) {
   root.innerHTML = `<a class="back-link" href="#/atlas">← Dünya Halı Atlası</a>
-    <div class="section-heading"><div><h1>Halı türleri</h1>
-    <p>Bir yörede dokunan farklı desenleri ya da aynı desenin başka bölgelerdeki örneklerini incele. Yöre adları bazen bir geleneği, buluntu yerini veya müzenin atfını belirtir.</p></div></div>
+    <div class="section-heading browse-heading"><div><h1>Halı türleri</h1>
+    <p>Yöre adları dokuma geleneğini, buluntu yerini veya müzenin atfını gösterebilir.</p></div></div>
     <form class="gallery-filters"><label>Tür, malzeme veya yöre ara<input type="search" name="ara" placeholder="Hereke, Holbein, şırdak…" value="${escape(query.get('ara') ?? '')}"></label>
       ${Object.entries(levels).map(([key, label]) => `<label>${label}<select name="${key}"></select></label>`).join('')}
       <a href="#/turler" class="button secondary">Seçimleri temizle</a>
@@ -42,7 +42,7 @@ export function mountTypes(root: HTMLElement, query: URLSearchParams) {
       : 'Örnek bulunamadı. Seçimleri temizleyerek diğer yörelere bakabilirsin.';
     root.querySelector('.type-index')!.innerHTML = filtered.map(({ path, type, record, region }) => `
       <article><a href="#/eser/${record.id}">${imageTag(record.image!, false)}</a>
-      <div><p class="kicker">${escape(path.bolge)} · ${escape(path.yore)}</p>
+      <div><p class="kicker">${escape([...new Set([path.bolge,path.yore])].join(' · '))}</p>
       <h2><a href="#/eser/${record.id}">${escape(type.name)}</a></h2>
       <p>${escape(path.grup)} · ${escape(path.tur)}</p>
       <p>${escape(type.reading || type.technique || '')}</p>

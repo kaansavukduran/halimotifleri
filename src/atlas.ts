@@ -2,7 +2,7 @@ import { chronologyYear, compareByDate, overlapsPeriod } from './chronology';
 import { periods, regions, sources } from './content';
 import { escape, sourceLink } from './dom';
 import map from './map.json';
-import { catalog, getRecord } from './museum';
+import { catalog, getRecord, loadCatalog } from './museum';
 import { imageTag } from './exhibits';
 import { regionalFacts, regionalTypes } from './regional-types';
 import { catalogFacets, classify } from './catalog-topics';
@@ -86,6 +86,11 @@ function renderRegionComparison(region: typeof regions[number], period?: Period)
   </div>`;
 }
 
+function photoCount(regionId: string) {
+  const photos = catalog().filter(record => record.region === regionId && record.image).length;
+  return photos ? `Koleksiyonda ${photos} fotoğraflı eser.` : 'Bu bölge için koleksiyona henüz fotoğraf eklenmedi.';
+}
+
 export function renderAtlas(query: URLSearchParams) {
   const selected = regions.find(region => region.id === query.get('bolge')) ?? regions[0];
   const period = periods.find(item => item.id === query.get('donem'));
@@ -99,11 +104,22 @@ export function renderAtlas(query: URLSearchParams) {
     return escape('#/atlas?' + next.toString());
   };
   const material = catalog().filter(record => record.region === selected.id);
-  const photos = material.filter(record => record.image).length;
+  const family = query.get('aile');
+  const matching = regionalTypes[selected.id].filter(type => (!family || family === type.family)
+    && (!period || overlapsPeriod(getRecord(type.artifact)!,period)));
 
   return `
-  <div class="section-heading"><div><p class="kicker">YERLER VE DÖNEMLER</p><h1>Dünya Halı Atlası</h1><p>Bir bölge ya da dönem seçerek dokuma geleneklerini keşfet.</p></div><a href="#/turler" class="button primary">Halı türlerini keşfet</a><a href="#/eserler" class="button secondary">Tüm eserler <span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
-  <p class="text-link"><a href="#/tarih">Çağlar boyunca halı</a> · <a href="#/koleksiyon?bolge=${encodeURIComponent(selected.title)}">Dünya koleksiyonunda ${selected.title}</a></p>
+  <div class="section-heading browse-heading"><h1>Dünya Halı Atlası</h1></div>
+  <nav class="browse-links text-link" aria-label="Atlas rehberleri">
+    <a href="#/turler">Halı türlerini keşfet</a><a href="#/tarih">Çağlar boyunca halı</a>
+  </nav>
+  <div class="atlas-select">
+    <label>Bölge<select id="atlas-region">${regions.map(region=>`<option value="${atlasLink(region.id,period?.id)}" ${region===selected?'selected':''}>${region.title}</option>`).join('')}</select></label>
+    <label>Dönem<select id="atlas-period"><option value="${atlasLink(selected.id)}">Tüm dönemler</option>${periods.map(item=>`<option value="${atlasLink(selected.id,item.id)}" ${item===period?'selected':''}>${item.title}</option>`).join('')}</select></label>
+  </div>
+  ${period ? `<div class="period-note"><p><strong>${periodDate(period.start, period.end)}</strong> · ${period.text}</p>
+    ${matching.length ? `<button type="button" class="button secondary" id="see-period">${matching.length} örneği incele</button>`
+      : `<p>Bu seçimde örnek yok. <a href="${atlasLink(selected.id)}">Tüm dönemlere dön</a></p>`}</div>` : ''}
   <div class="atlas-board">
     <div class="map-frame">
       <svg viewBox="0 65 800 365" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Dünya haritası. Aynı bölgeler aşağıdaki listeden seçilebilir.">
@@ -118,9 +134,10 @@ export function renderAtlas(query: URLSearchParams) {
     </div>
     <div class="atlas-detail">
       <h2>${selected.title}</h2><p>${selected.description}</p>
-      <p class="muted">${photos ? `Koleksiyonda ${photos} fotoğraflı eser.` : 'Bu bölge için koleksiyona henüz fotoğraf eklenmedi.'}</p>
+      <p class="muted" data-atlas-count="${selected.id}">${photoCount(selected.id)}</p>
       <p class="text-link">${sourceLink(sources[selected.source].url, 'Bölgenin kaynağı')}</p>
       ${material.length ? `<a class="button secondary" href="#/eserler?bolge=${selected.id}">Bölgenin ${material.length} eserini gör</a>` : ''}
+      <p class="text-link"><a href="#/koleksiyon?bolge=${encodeURIComponent(selected.title)}">Dünya koleksiyonunda ${selected.title}</a></p>
       <p class="text-link"><a href="#/motifler?bolge=${selected.id}">Bölgenin motiflerini incele</a></p>
     </div>
   </div>
@@ -144,6 +161,17 @@ export function renderAtlas(query: URLSearchParams) {
 }
 
 export function bindAtlas(root: HTMLElement, query: URLSearchParams) {
+  const count = root.querySelector<HTMLElement>('[data-atlas-count]')!;
+  void loadCatalog().then(() => {
+    if (count.isConnected) count.textContent = photoCount(count.dataset.atlasCount!);
+  });
+  root.querySelector('#see-period')?.addEventListener('click', () => {
+    root.querySelector<HTMLElement>('#regional-family')?.focus({preventScroll:true});
+    root.querySelector('.regional-types')?.scrollIntoView({block:'start'});
+  });
+  root.querySelectorAll<HTMLSelectElement>('.atlas-select select').forEach(control => {
+    control.onchange = () => { location.hash = control.value; };
+  });
   root.querySelector<HTMLSelectElement>('#regional-family')?.addEventListener('change', event => {
     const value = (event.currentTarget as HTMLSelectElement).value;
     if (value) query.set('aile', value);

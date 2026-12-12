@@ -5,6 +5,8 @@ import { version as appVersion } from '../package.json';
 import '@fontsource-variable/bricolage-grotesque/wght.css';
 import '@fontsource-variable/instrument-sans/wght.css';
 import './style.css';
+import './interaction.css';
+import {bindListTools, watchNavigation, startNavigation, finishNavigation} from './navigation';
 import { bindAtlas, renderAtlas } from './atlas';
 import { lessons, motifs, sources } from './content';
 import { arrow, asset, sourceLink } from './dom';
@@ -65,6 +67,8 @@ function notFound() {
 
 function render() {
   const version = ++routeVersion;
+  const navigation = startNavigation();
+  let ready: Promise<unknown> | undefined;
   dispose?.();
   dispose = undefined;
   const [rawPath, rawQuery] = (location.hash.slice(1) || '/').split('?');
@@ -75,7 +79,10 @@ function render() {
   const root = document.createElement('div');
   root.className = home ? 'home' : 'route';
   main.replaceChildren(root);
-  const parentSection = ({ tarih: 'atlas', koleksiyon: 'eserler', turler: 'atlas', eser: 'eserler', karsilastir: 'eserler', motif: 'motifler', ders: 'dersler' } as Record<string, string>)[section] ?? section;
+  const shortcut = document.querySelector('.archive-shortcut')!;
+  if (section==='koleksiyon') shortcut.setAttribute('aria-current','page');
+  else shortcut.removeAttribute('aria-current');
+  const parentSection = ({ tarih: 'atlas', turler: 'atlas', eser: 'eserler', karsilastir: 'eserler', motif: 'motifler', ders: 'dersler' } as Record<string, string>)[section] ?? section;
   for (const link of nav) {
     if (link.hash === '#/' + parentSection) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -101,19 +108,13 @@ function render() {
     }
     case 'koleksiyon':
       root.innerHTML = '<p role="status">Müze kayıtları yükleniyor…</p>';
-      void mountArchive(root, id, query);
+      ready = mountArchive(root, id, query);
       break;
     case 'tarih': root.innerHTML = renderHistory(); break;
     case 'turler': mountTypes(root, query); break;
     case 'atlas':
       root.innerHTML = renderAtlas(query);
       bindAtlas(root, query);
-      void loadCatalog().then(ok => {
-        if (ok && root.isConnected && !root.contains(document.activeElement)) {
-          root.innerHTML = renderAtlas(query);
-          bindAtlas(root, query);
-        }
-      });
       break;
     case 'eserler':
       root.innerHTML = renderGallery(query);
@@ -171,6 +172,7 @@ function render() {
       <h2>Dünya koleksiyonu</h2>
       <p>Arşivdeki başlık ve numaralar The Met, Art Institute of Chicago, Minneapolis Institute of Art, Smithsonian Open Access ve Finna kayıtlarından alınmıştır. Fransız müzelerinin verileri ${sourceLink('https://pop.culture.gouv.fr/', 'Ministère de la Culture · POP / Joconde')} koleksiyonundan gelir (Licence Ouverte 2.0, 11 Aralık 2026). Kayıtların kendi bağlantıları ayrıntı sayfalarında yer alır.</p>
       <p>Gruplar özgün başlık ve nesne türünden türetilmiştir. Yer bilgisinde üretim ve kullanım yerleri veya dokuma geleneği bulunabilir. Ryijy dokumaları arşivde geniş yer tutar. Kayıtların dağılımı dünya üretim oranlarını göstermez. Finna kayıt numaraları, dizindeki özgün tanımlayıcılardır.</p>
+      <h2>Yazı tipleri</h2><p>SIL Open Font License 1.1 · <a href="${asset('licenses/bricolage-grotesque.txt')}">Bricolage Grotesque</a> ve <a href="${asset('licenses/instrument-sans.txt')}">Instrument Sans</a></p>
       <h2>Kaynakça</h2><ul class="source-list">${Object.values(sources).map(source => `<li>${sourceLink(source.url, source.title)}</li>`).join('')}</ul></div>`;
       break;
     default:
@@ -179,11 +181,19 @@ function render() {
   const heading = root.querySelector('h1')?.textContent;
   document.title = home ? 'Halı Motifleri — Dünya Halı Atlası' : `${heading || 'Halı Motifleri'} · Halı Motifleri`;
   window.scrollTo(0, 0);
+  const finish = () => {
+    if (!root.isConnected) return;
+    bindListTools(root);
+    finishNavigation(root, navigation);
+  };
+  if (ready) void ready.then(finish);
+  else finish();
 }
 
 document.querySelector('.skip')?.addEventListener('click', event => {
   event.preventDefault();
   main.focus();
 });
-window.addEventListener('hashchange', () => { render(); main.focus({ preventScroll: true }); });
+watchNavigation(main);
+window.addEventListener('hashchange', () => { main.focus({ preventScroll: true }); render(); });
 render();

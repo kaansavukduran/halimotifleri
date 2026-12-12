@@ -94,7 +94,7 @@ test('atlas connects a selected region to its date filters and supports comparis
   await page.getByLabel('İkinci bölge').selectOption('anadolu');
   await page.getByRole('button', { name: 'Karşılaştır', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Anadolu', exact: true })).toBeVisible();
-  await page.getByText('Erken örnekler', { exact: false }).first().click();
+  await page.getByRole('link', { name: /Erken örnekler/ }).click();
   await expect(page.getByRole('heading', { name: 'Erken örnekler' })).toBeVisible();
   await expect(page.getByLabel('İkinci bölge')).toHaveValue('anadolu');
 });
@@ -120,6 +120,8 @@ test('periods filter atlas examples and gallery return keeps the active filters'
 test('guided loom validates color, completes a row and restores progress', async ({ page }) => {
   await page.goto('./#/atolye?teknik=flat');
   const cell = page.getByRole('button', { name: '1. sıra, 1. konum, hedef Çivit mavisi' });
+  await expect(page.getByRole('button', { name: 'Çivit mavisi', exact: true })).toHaveAttribute('aria-pressed','true');
+  await page.getByRole('button',{ name: 'Kökboya kırmızısı', exact:true }).click();
   await cell.click();
   await expect(page.getByRole('status')).toHaveText('Bu konumda çivit mavisi kullan.');
   await page.getByRole('button', { name: 'Çivit mavisi', exact: true }).click();
@@ -208,7 +210,7 @@ test('all twelve lessons offer a marked example and uninterrupted reading on mob
   await page.evaluate(() => localStorage.setItem('halimotifleri.dersler', '["lif"]'));
   await page.reload();
   await expect(page.locator('.lessons-list a')).toHaveCount(12);
-  await expect(page.locator('.lessons-list')).not.toContainText('Tamamlandı');
+  await expect(page.locator('main')).not.toContainText('Tamamlandı');
   await page.getByRole('link', { name: /Liften ipliğe/ }).click();
   for (const [id, title] of [
     ['lif', 'Liften ipliğe'], ['plan', 'Desenden tezgâha'], ['duz', 'Düz dokuma'],
@@ -508,4 +510,104 @@ test('archive links a documented knot directly to its loom and back', async ({pa
   await expect(page.locator('h1')).toContainText('50.190.1');
   await page.goto('./#/koleksiyon/chndm-1969-62-12-b');
   await expect(page.locator('.reading')).toContainText('Parçadan bütüne');
+});
+
+test('long lists return to the selected result and filters stay within reach', async ({page}) => {
+  await page.setViewportSize({width:360,height:800});
+  await page.goto('./#/turler');
+  const item = page.locator('.type-index article h2 a').nth(31);
+  await item.evaluate(a=>a.scrollIntoView({block:'center'}));
+  const y = await page.evaluate(()=>scrollY);
+  expect(y).toBeGreaterThan(1500);
+  await item.click();
+  await page.getByRole('link',{name:'← Halı türleri'}).click();
+  await expect(item).toBeInViewport();
+  await expect(item).toBeFocused();
+  await expect.poll(async()=>Math.abs(await page.evaluate(()=>scrollY)-y)).toBeLessThan(5);
+  await page.getByRole('button',{name:/Filtreler/}).click();
+  await expect(page.getByRole('searchbox')).toBeFocused();
+  await expect(page.getByRole('searchbox')).toBeInViewport();
+  await page.locator('.archive-shortcut').click();
+  await page.getByRole('link',{name:'Sayfa 2',exact:true}).click();
+  await expect(page.locator('.archive-grid article').first()).toBeInViewport();
+  const card=page.locator('.archive-grid article > a').nth(17);
+  await card.click();
+  await expect(page.locator('.archive-details')).toBeVisible();
+  await page.goBack();
+  await expect(card).toBeInViewport();
+  await expect(page.locator('.archive-pages [aria-current]')).toHaveText('2');
+});
+
+test('lesson bookmark keeps step and framing without gating the next lesson', async ({page})=>{
+  await page.setViewportSize({width:360,height:800});
+  await page.goto('./#/ders/siklik');
+  await page.locator('#lesson-next').click();
+  await page.getByRole('button',{name:'Bütününü göster'}).click();
+  await page.reload();
+  await expect(page.locator('#step-number')).toHaveText('2/3');
+  await expect(page.locator('.study-photo')).toHaveAttribute('viewBox',/^0 0 /);
+  await page.locator('.back-link').click();
+  await page.getByRole('link',{name:/Kaldığın yer · Düğüm sıklığı/}).click();
+  await expect(page.locator('#step-number')).toHaveText('2/3');
+  await page.locator('.lesson-example a').click();
+  await page.getByRole('link',{name:'← Derse dön'}).click();
+  await expect(page.locator('#step-number')).toHaveText('2/3');
+  await page.locator('.lesson-continue a').click();
+  await expect(page.locator('h1')).toHaveText('Kilimde renk birleşimleri');
+  await expect(page.locator('#step-number')).toHaveText('1/3');
+});
+
+test('archive photo zoom works in place and restores keyboard focus',async({page})=>{
+  await page.setViewportSize({width:320,height:640});
+  await page.goto('./#/koleksiyon/met-451024');
+  const open=page.locator('.open-photo');
+  await open.click();
+  const viewer = page.getByRole('dialog');
+  await expect(viewer).toBeVisible();
+  await viewer.getByRole('button',{name:'Yaklaştır'}).click();
+  const pan=viewer.locator('.photo-pan');
+  expect(await pan.evaluate(el=>el.scrollWidth/el.clientWidth)).toBeCloseTo(2);
+  await viewer.getByRole('button',{name:'Görüntüyü sığdır'}).click();
+  expect(await pan.evaluate(el=>el.scrollWidth/el.clientWidth)).toBeCloseTo(1);
+  await page.keyboard.press('Escape');
+  await expect(viewer).toHaveCount(0);
+  await expect(open).toBeFocused();
+});
+
+test('archive comparison can be cancelled without losing a changed filter',async({page})=>{
+  await page.goto('./#/koleksiyon?ara=50.190.1');
+  await page.getByRole('link',{name:'Karşılaştırmaya ekle'}).first().click();
+  await expect(page.locator('.pair-picked')).toBeVisible();
+  await expect(page.getByRole('searchbox')).toHaveValue('');
+  await page.getByRole('combobox',{name:'Bölge',exact:true}).selectOption('Anadolu');
+  await page.getByRole('link',{name:'Seçimi kaldır'}).click();
+  await expect(page.locator('.pair-picked')).toHaveCount(0);
+  await expect(page.getByRole('combobox',{name:'Bölge',exact:true})).toHaveValue('Anadolu');
+});
+
+test('small screens keep the navigation, loom and collection within the viewport',async({page})=>{
+  await page.setViewportSize({width:320,height:680});
+  await page.route('https://api.artic.edu/**',route=>route.abort());
+  for (const [url,selector] of [['eserler','#gallery-results article'],['koleksiyon','.archive-grid article'],['dersler','.lesson-group'],['atolye','#technique']]) {
+    await page.goto('./#/'+url);
+    await expect(page.locator(selector).first()).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth),url).toBe(320);
+  }
+  await expect(page.getByRole('button',{name:'İplik yolunu dene'})).toBeInViewport();
+  await expect(page.locator('#loom-visual')).toBeInViewport();
+  await expect(page.getByRole('button',{name:'Atkıyı geçir'})).toBeDisabled();
+  await page.locator('.next-cell').click();
+  await expect(page.locator('.next-cell')).toHaveAttribute('data-cell','1');
+});
+
+test('mobile atlas period controls lead directly to dated examples', async ({page})=>{
+  await page.setViewportSize({width:360,height:800});
+  await page.goto('./#/atlas');
+  await page.locator('#atlas-region').selectOption({label:'Orta Asya'});
+  await expect(page.locator('.atlas-detail h2')).toHaveText('Orta Asya');
+  await page.locator('#atlas-period').selectOption({label:'Erken örnekler'});
+  await page.locator('#see-period').click();
+  await expect(page.locator('#regional-family')).toBeFocused();
+  await expect(page.locator('.regional-type h4').first()).toBeInViewport();
+  await expect(page.locator('.regional-type h4').first()).toContainText('Pazyryk');
 });

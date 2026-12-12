@@ -1,5 +1,5 @@
 import { artifacts, lessons, sources, type Photo } from './content';
-import { arrow, asset, escape, sourceLink } from './dom';
+import { arrow, asset, escape, sourceLink, readStorage, writeStorage } from './dom';
 import { imageTag } from './exhibits';
 
 type Lesson = typeof lessons[number];
@@ -27,9 +27,30 @@ const lessonPhotos: Partial<Record<Lesson['id'], { title: string; text: string; 
   },
 };
 
+const bookmarkKey = 'halimotifleri.son-ders';
+type Bookmark = { id: string; step: number; close: boolean };
+
+function bookmark() {
+  const saved = readStorage<Bookmark | null>(bookmarkKey, null);
+  const lesson = lessons.find(item => item.id === saved?.id);
+  if (!lesson || !saved || !Number.isInteger(saved.step) || saved.step < 1 || saved.step > lesson.steps.length) return;
+  return { lesson, step: saved.step, close: saved.close !== false };
+}
+
 export function renderLessons() {
-  return `<div class="section-heading"><div><p class="kicker">LİFTEN BİTMİŞ HALIYA</p><h1>Üretim Dersleri</h1><p>İlk altı derste iplikten halıya uzanan süreci izle. Sonraki altı derste gerçek dokumaların ayrıntılarına yaklaş.</p></div></div>
-    <div class="lessons-list">${lessons.map(lesson => `<a href="#/ders/${lesson.id}"><div><h2>${lesson.title}</h2><p>${lesson.intro}</p></div>${arrow}</a>`).join('')}</div>`;
+  const saved = bookmark();
+  const list = (items: Lesson[]) => items.map(lesson => {
+    const image = lessonPhotos[lesson.id]?.image ?? artifacts.find(r => r.id === lesson.example.artifact)?.image;
+    return `<a href="#/ders/${lesson.id}">${image ? `<img loading="lazy" src="${asset(image.url)}" alt="">` : ''}
+      <div><h3>${lesson.title}</h3><p>${lesson.intro}</p></div>${arrow}</a>`;
+  }).join('');
+  const studies = lessons.filter(item => 'focus' in item);
+  return `<div class="section-heading browse-heading"><h1>Üretim Dersleri</h1></div>
+    ${saved ? `<a class="resume-reading" href="#/ders/${saved.lesson.id}">Kaldığın yer · ${saved.lesson.title} · ${saved.step}. adım ${arrow}</a>` : ''}
+    <section class="lesson-group"><h2>Liften bitmiş halıya</h2>
+      <div class="lessons-list">${list(lessons.filter(item => !('focus' in item)))}</div></section>
+    <section class="lesson-group"><h2>Müze eserlerini yakından oku</h2>
+      <div class="lessons-list">${list(studies)}</div></section>`;
 }
 
 export function renderLesson(lesson: Lesson) {
@@ -39,11 +60,12 @@ export function renderLesson(lesson: Lesson) {
   const record = artifacts.find(item => item.id === example.artifact)!;
   const next = lessons[lessons.indexOf(lesson) + 1];
   return `<a class="back-link" href="#/dersler">← Üretim Dersleri</a>
-    <div class="section-heading"><div><h1>${lesson.title}</h1><p>${lesson.intro}</p></div></div>
+    <div class="section-heading lesson-heading"><div><h1>${lesson.title}</h1><p>${lesson.intro}</p></div></div>
     <div class="lesson-layout">
       <section class="studio lesson-visual"><div id="lesson-diagram"></div><div class="lesson-control"><label for="lesson-step">Adım <span id="step-number"></span></label><input id="lesson-step" type="range" min="1" max="${lesson.steps.length}" step="1" value="1"></div></section>
       <section class="lesson-copy"><div aria-live="polite" aria-atomic="true"><h2 id="lesson-title"></h2><p id="lesson-copy"></p></div>
-        <div class="work-actions"><button class="button secondary" id="lesson-prev">Önceki</button><button class="button primary" id="lesson-next">Sonraki</button></div>
+        <div class="work-actions step-actions"><button class="button secondary" id="lesson-prev">Önceki</button><button class="button primary" id="lesson-next">Sonraki</button></div>
+        <div id="study-credit"></div>
         <p class="text-link">${sourceLink(source.url, source.title)}</p>
         ${'technique' in lesson ? `<div class="work-actions">
           <a class="button primary" href="#/atolye?teknik=${lesson.technique}&amp;ders=${lesson.id}">${lesson.id === 'dugum' ? 'Simetrik düğümü uygula' : 'Tezgâhta uygula'} ${arrow}</a>
@@ -79,7 +101,9 @@ export function bindLesson(root: HTMLElement, lesson: Lesson) {
 
   const record = artifacts.find(r => r.id === lesson.example.artifact)!;
   const visual = root.querySelector<HTMLElement>('#lesson-diagram')!;
-  let close = true;
+  const saved = bookmark();
+  const resume = saved?.lesson.id === lesson.id ? saved : undefined;
+  let close = resume?.close ?? true;
   function draw(index: number) {
     const [title, details] = lesson.steps[index];
     root.querySelector<HTMLElement>('#lesson-title')!.textContent = title;
@@ -98,8 +122,8 @@ export function bindLesson(root: HTMLElement, lesson: Lesson) {
         <circle cx="${w*mark.x}" cy="${h*mark.y}" r="${Math.min(w,h)*scale*.055}" stroke="#292623" stroke-width="1" fill="none" vector-effect="non-scaling-stroke"/>
       </svg>
       <div class="study-caption"><strong>${escape(mark.label)}</strong>
-        <button class="button secondary" type="button">${close ? 'Bütününü göster' : 'Ayrıntıya yaklaş'}</button></div>
-      <p class="photo-credit">${escape(image.credit)} · ${sourceLink(image.licenseUrl || 'https://creativecommons.org/publicdomain/zero/1.0/', image.rights)} · ${sourceLink(record.source, 'Eser kaydı')}</p>`;
+        <button class="button secondary" type="button">${close ? 'Bütününü göster' : 'Ayrıntıya yaklaş'}</button></div>`;
+      root.querySelector<HTMLElement>('#study-credit')!.innerHTML = `<p class="photo-credit">${escape(image.credit)} · ${sourceLink(image.licenseUrl || 'https://creativecommons.org/publicdomain/zero/1.0/', image.rights)} · ${sourceLink(record.source, 'Eser kaydı')}</p>`;
       visual.querySelector('button')!.onclick = () => {
         close = !close;
         draw(index);
@@ -108,6 +132,8 @@ export function bindLesson(root: HTMLElement, lesson: Lesson) {
     } else visual.innerHTML = diagram(lesson.id, index, title);
     slider.value = String(index + 1);
     slider.setAttribute('aria-valuetext', `${index + 1}. adım: ${title}`);
+    history.replaceState({...history.state, lessonStep: index + 1, close}, '');
+    writeStorage(bookmarkKey, {id: lesson.id, step: index + 1, close});
     prev.disabled = index === 0;
     next.disabled = index === lesson.steps.length - 1;
   }
@@ -115,7 +141,9 @@ export function bindLesson(root: HTMLElement, lesson: Lesson) {
   prev.addEventListener('click', () => draw(Number(slider.value) - 2));
   next.addEventListener('click', () => draw(Number(slider.value)));
   slider.addEventListener('input', () => draw(Number(slider.value) - 1));
-  draw(0);
+  const step = history.state?.lessonStep;
+  if (typeof history.state?.close === 'boolean') close = history.state.close;
+  draw(Number.isInteger(step) && step >= 1 && step <= lesson.steps.length ? step - 1 : (resume?.step ?? 1) - 1);
 }
 
 function flatWeave(step: number) {
