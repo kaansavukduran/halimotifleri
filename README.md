@@ -104,3 +104,4 @@ Her sayfada en fazla 36 örnek gösterilir. Sayfa, arama ve filtreler bağlantı
 | 1.3.6 | Güney Asya | 17 | Keşmir ve Lahor, paşmina, kadife ve beş karşılaştırmalı okuma |
 | 1.3.7 | Doğu Asya | 18 | Kaşgar, Hoten, kang ve eyer halıları |
 | 1.3.8 | Kuzey Afrika | 17 | Mısır, Fustat ve Kahire, parça boyutları ve malzeme atıfları |
+| 1.3.9 | Avrupa | 18 | İspanyol düğümü, Paris saray halıları, masa dokumaları ve Gördes düğümü |

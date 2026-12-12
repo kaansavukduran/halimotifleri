@@ -106,7 +106,7 @@ function reading(r: Entry) {
 const labels = [
   [/\bso?umak\b/, 'Sumak'],
   [/\basymmetrically knotted|\basymmetrical knot/, 'Asimetrik düğüm'],
-  [/\bsymmetrically knotted|\bsymmetrical knot/, 'Simetrik düğüm'],
+  [/\bsymmetrically knotted|\bsymmetrical knot|\bghiordes\)? knot/, 'Simetrik düğüm'],
   [/spanish\) knotted|spanish knot/, 'İspanyol düğümü'],
   [/tapestry wo(?:ven|ve)|tapestry weave|flat[- ]woven/, 'Düz dokuma'],
   [/\bwool\b|yün|\blaine\b/, 'Yün'], [/\bsilk\b|ipek|\bsoie\b/, 'İpek'], [/\bcotton\b|pamuk|\bcoton\b/, 'Pamuk'],

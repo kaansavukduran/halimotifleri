@@ -20,6 +20,8 @@ export const pairStudies: PairStudy[] = [
     text:'İç Moğolistan’a atfedilen örneğin ortası daralıyor. Çin örneğinde köşeli girintiler var. İki dokumanın dış çizgilerini izleyerek eyerin biçimine uyum sağlamak için seçilmiş iki farklı çözümü görebilirsin.'},
   {ids:[451052,448135],title:'Mısır’da iki küçük parça',
     text:'9. yüzyıldan kalan küçük parçada çizgiler kesişiyor. Fustat parçasında dar bir şerit korunmuş. Yüzyıllar ayrı olsa da müze her iki parçada yün ve simetrik düğüm saptamış. Fotoğraflar ayrı ölçeklerde, gerçek boylar aşağıdaki tabloda.'},
+  {ids:[206500,227588],title:'Paris’te iki farklı düğüm sıklığı',
+    text:'Müze aynı büyüklükte bir alanda XIII. Louis halısı için yaklaşık 44, Müzik halısı için 90 düğüm sayıyor. Bir inçkare yaklaşık 6,45 santimetrekaredir. Bu sayılar birim alandaki düğüm miktarını verir. Halının toplam boyutunu ölçmek için uzunluk ve genişliğe bakılır.'},
 ];
 
 export function pairLink(pair: PairStudy) {

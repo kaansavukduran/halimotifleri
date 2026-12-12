@@ -829,3 +829,12 @@ test('uncertain museum fibre alternatives remain attributed and labelled', async
   await expect(page.locator('.facts')).toContainText('olasılıklar dâhil');
   await expect(page.locator('.reading').first()).toContainText('üç olasılık');
 });
+
+test('Ghiordes and single-warp knots open the corresponding loom from European examples',async({page})=>{
+  for (const [id,technique] of [['222094','symmetric'],['451462','spanish']]) {
+    await page.goto('./#/koleksiyon/met-'+id);
+    await page.getByRole('link',{name:'İplik yolunu tezgâhta izle'}).click();
+    await expect(page.getByLabel('Teknik')).toHaveValue(technique);
+    await expect(page.getByRole('link',{name:'Esere dön'})).toHaveAttribute('href',new RegExp(id));
+  }
+});
