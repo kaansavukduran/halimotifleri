@@ -10,56 +10,16 @@ import {bindListTools, watchNavigation, startNavigation, finishNavigation} from 
 import { bindAtlas, renderAtlas } from './atlas';
 import { lessons, motifs, sources } from './content';
 import { arrow, asset, sourceLink } from './dom';
-import { bindArtifact, bindCompare, bindGallery, bindMotif, bindMotifList, galleryCard, hero, motifIcon, renderArtifact, renderCompare, renderGallery, renderMotif, renderMotifs } from './exhibits';
+import { bindArtifact, bindCompare, bindGallery, bindMotif, bindMotifList, renderArtifact, renderCompare, renderGallery, renderMotif, renderMotifs } from './exhibits';
 import { bindLesson, renderLesson, renderLessons } from './lessons';
-import { featuredRecords, getRecord, loadCatalog } from './museum';
+import { mountHome } from './home';
+import { getRecord } from './museum';
 
 const main = document.querySelector<HTMLElement>('#content')!;
 document.querySelector<HTMLElement>('#site-version')!.textContent = `v${appVersion}`;
 const nav = [...document.querySelectorAll<HTMLAnchorElement>('.header-inner nav a')];
 let dispose: (() => void) | undefined;
 let routeVersion = 0;
-
-function renderHome() {
-  return `
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="kicker"><span class="diamond" aria-hidden="true"></span> DÜNYA HALI ATLASI</p>
-        <h1>Bir halı, binlerce <em>düğüm.</em></h1>
-        <p>Gerçek halıları yakından incele, motiflerin izini sür, sonra tezgâha geçip kendi desenini doku.</p>
-        <div class="hero-actions"><a class="button primary" href="#/atlas">Atlası keşfet ${arrow}</a><a class="button text-button" href="#/atolye">Tezgâha geç <span aria-hidden="true">→</span></a></div>
-      </div>
-      <figure class="hero-visual">
-        <img src="${hero}" srcset="${asset('media/atolye-deseni-kucuk.webp')} 680w, ${hero} 1360w" sizes="(max-width: 760px) 100vw, 54vw" width="1360" height="1040" fetchpriority="high" alt="Kiremit ve lacivert ipliklerle hazırlanmış madalyonlu dokuma örneği">
-        <figcaption>Atölye deseni · öğretim örneği</figcaption>
-      </figure>
-    </section>
-    <div class="shell home-content">
-      <section aria-labelledby="explore">
-        <div class="subheading"><div><h2 id="explore">Halıyı keşfet</h2></div></div>
-        <div class="explore-grid">
-          <a href="#/eserler" class="explore-card">
-            <div class="explore-icon" aria-hidden="true"><svg viewBox="0 0 68 68"><path d="M15 9h38v50H15z M21 15h26v38H21z M34 21l9 13-9 13-9-13z M21 4v5m9-5v5m8-5v5m9-5v5M21 59v5m9-5v5m8-5v5m9-5v5"/></svg></div>
-            <div><h3>Gerçek halıları incele</h3><p>Eserleri, dokundukları yerleri ve kaynaklarını keşfet.</p></div>${arrow}
-          </a>
-          <a href="#/motifler" class="explore-card">
-            <div class="explore-icon motif-mini">${motifIcon(motifs.find(motif => motif.id === 'yildiz')!)}</div>
-            <div><h3>Motifleri tanı</h3><p>Madalyondan yıldıza, desenlerin yerini ve anlamını oku.</p></div>${arrow}
-          </a>
-          <a href="#/atolye" class="explore-card">
-            <div class="explore-icon" aria-hidden="true"><svg viewBox="0 0 68 68"><path d="M9 8h50M9 53h50M14 8v53m40-53v53M9 61h12m25 0h13M23 9v43m8-43v43m8-43v43m8-43v43M10 37h48M10 44h48"/></svg></div>
-            <div><h3>Sanal tezgâhta doku</h3><p>Bir düğümü bağla, atkıyı geçir ve sırayı sıkıştır.</p></div>${arrow}
-          </a>
-        </div>
-        <nav class="home-index text-link" aria-label="Atlas rehberleri"><a href="#/turler">Halı türleri ve alt türleri</a><a href="#/tarih">Çağlar boyunca halı</a></nav>
-      </section>
-      <section class="featured" aria-labelledby="featured-title">
-        <div class="subheading"><div><p class="kicker">KOLEKSİYON</p><h2 id="featured-title">Müzeden üç eser</h2></div><a href="#/koleksiyon" class="text-link">Dünya koleksiyonu ${arrow}</a></div>
-        <div id="home-artifacts" class="artifact-grid">${featuredRecords().map(record => galleryCard(record)).join('')}</div>
-      </section>
-      <section class="home-lesson"><div><h2>Bir halı nasıl üretilir?</h2><p>Lifin hazırlanmasından dokumanın tezgâhtan alınmasına kadar her aşamayı incele.</p></div><a class="button secondary" href="#/dersler">Üretim dersleri ${arrow}</a></section>
-    </div>`;
-}
 
 function notFound() {
   return '<div class="section-heading"><div><h1>Bu sayfa bulunamadı</h1><p>Bağlantıyı yeniden kontrol et veya ana sayfaya dön.</p><a class="button primary" href="#/">Ana sayfa</a></div></div>';
@@ -91,19 +51,7 @@ function render() {
   switch (section) {
     case '':
     case undefined: {
-      root.innerHTML = renderHome();
-      void loadCatalog().then(ok => {
-        const target = root.querySelector<HTMLElement>('#home-artifacts');
-        if (ok && target?.isConnected) {
-          target.innerHTML = featuredRecords().map(record => galleryCard(record)).join('');
-          target.querySelectorAll('img').forEach(image => image.addEventListener('error', () => {
-            const message = document.createElement('p');
-            message.className = 'image-unavailable';
-            message.textContent = 'Kurum görseli yüklenemedi.';
-            image.replaceWith(message);
-          }, { once: true }));
-        }
-      });
+      mountHome(root);
       break;
     }
     case 'koleksiyon':
@@ -166,7 +114,7 @@ function render() {
     case 'kaynaklar':
       root.innerHTML = `<div class="section-heading"><div><h1>Kaynaklar ve görsel hakları</h1><p>Eser kaydı, görsel lisansı ve öğretim çiziminin dayanağı.</p></div></div>
       <div class="reference-copy"><h2>Koleksiyon</h2><p>Eser adları, envanter numaraları ve tarihler müze katalogları ve kaynakları belirtilen Wikimedia Commons kayıtlarına dayanır. Türkçe adlar uygulama için çevrilmiştir. Bir bilgi yüklenemezse özgün kurum kaydına bağlantı sunulur.</p>
-      <p>Fotoğrafların kamu malı durumu veya açık lisansı, atıf bilgileriyle birlikte eser sayfasında gösterilir. Yakınlaştırma ve 3B gösterim, aynı ön yüz fotoğrafını kullanır. Kapak deseni, motif çizimleri ve dokuma modelleri eğitim için hazırlanmıştır.</p>
+      <p>Fotoğrafların kamu malı durumu veya açık lisansı, atıf bilgileriyle birlikte eser sayfasında gösterilir. Yakınlaştırma ve 3B gösterim, aynı ön yüz fotoğrafını kullanır. Kapakta Cleveland Museum of Art koleksiyonundaki Saryk Türkmen ana halısı yer alır (CC0). Motif çizimleri ve dokuma modelleri eğitim için hazırlanmıştır.</p>
       <p>Atlas, müze kayıtları ve açık fotoğraf arşivlerinde belgelenen bir seçkidir. Kronoloji kayıtların başlangıç tarihini veya kaynağın verdiği yaklaşık yılı kullanır. Dokuma tarihi bilinmediğinde fotoğraf yılı, dokumanın üretim tarihi yerine kullanılmaz.</p>
       <p>Sol üstteki amblem Vegan Türkiye’nin vektör logosundan uyarlanmıştır. ${sourceLink('https://veganturkiye.com/brand/vegan-turkiye-logo-dark.svg', 'Özgün logo')}</p>
       <h2>Dünya koleksiyonu</h2>

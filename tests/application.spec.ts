@@ -611,3 +611,17 @@ test('mobile atlas period controls lead directly to dated examples', async ({pag
   await expect(page.locator('.regional-type h4').first()).toBeInViewport();
   await expect(page.locator('.regional-type h4').first()).toContainText('Pazyryk');
 });
+
+test('home offers a real marked textile, direct archive search and lesson resume', async ({ page }) => {
+  await page.setViewportSize({width:360,height:800});
+  await page.goto('./#/');
+  await page.locator('.home-cover').click();
+  await expect(page.locator('#mark-info')).toContainText('Dilimli göl');
+  await page.goto('./#/ders/lif');
+  await page.locator('#lesson-next').click();
+  await page.locator('.brand').click();
+  await expect(page.locator('.resume-reading')).toContainText('Liften ipliğe · 2. adım');
+  await page.locator('#home-term').fill('50.190.1');
+  await page.locator('#home-term').press('Enter');
+  await expect(page.locator('.archive-grid')).toContainText('Polonaise Carpet');
+});

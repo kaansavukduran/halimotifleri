@@ -28,10 +28,6 @@ const records = new Map<string, RecordView>(artifacts.map(artifact => [artifact.
 
 export const museumName = (record: RecordView) => record.museum ?? 'Art Institute of Chicago';
 
-export function featuredRecords() {
-  return [...catalog()].sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image))).slice(0, 3);
-}
-
 export const chicagoTotal = chicagoRecords.length;
 let catalogRequest: Promise<number> | undefined;
 

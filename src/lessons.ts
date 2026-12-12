@@ -30,7 +30,7 @@ const lessonPhotos: Partial<Record<Lesson['id'], { title: string; text: string; 
 const bookmarkKey = 'halimotifleri.son-ders';
 type Bookmark = { id: string; step: number; close: boolean };
 
-function bookmark() {
+export function bookmark() {
   const saved = readStorage<Bookmark | null>(bookmarkKey, null);
   const lesson = lessons.find(item => item.id === saved?.id);
   if (!lesson || !saved || !Number.isInteger(saved.step) || saved.step < 1 || saved.step > lesson.steps.length) return;

@@ -401,5 +401,3 @@ export function bindMotif(root: HTMLElement, id: string) {
     });
   }
 }
-
-export const hero = asset('media/atolye-deseni.webp');
