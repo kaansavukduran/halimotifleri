@@ -210,3 +210,8 @@ body:has(.photo-dialog[open]) { overflow: hidden; }
 @media(max-width:355px) {
   .archive-shortcut svg { display: none; }
 }
+.home-search a, .featured .subheading a, .archive-clear:not([hidden]), .regional-type-body .text-link a, .archive-details .text-link a, .artifact-notes .text-link a {
+  display: inline-flex; align-items: center; min-height: var(--target); gap: 4px;
+}
+.photo-mark:focus-visible { outline: 3px solid white; box-shadow: 0 0 0 9px var(--focus); }
+.photo-pan:focus-visible { outline-offset: -4px; }

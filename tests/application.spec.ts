@@ -6,7 +6,7 @@ test('close-up motifs open on the correct photograph and retain the selected mar
   await page.getByRole('link', { name: /Kral Mu’nun sekiz atını betimleyen Çin halısı/ }).click();
   const photo = page.locator('.photo-scale img');
   const view = page.getByRole('button', { name: 'Yakın plan', exact: true });
-  const marker = page.locator('.photo-mark[aria-label="Bordürde örgülü düğüm"]');
+  const marker = page.locator('.photo-mark[aria-label$="Bordürde örgülü düğüm"]');
   await expect(view).toHaveAttribute('aria-pressed', 'true');
   await expect(photo).toHaveAttribute('src', /commons-43152961\.webp$/);
   await expect(marker).toHaveAttribute('aria-pressed', 'true');
@@ -40,7 +40,7 @@ test('motif search keeps region and photo filters when opening an example', asyn
   await expect(page.getByRole('checkbox', { name: 'Fotoğrafta işaretli olanlar' })).toBeChecked();
   await page.getByRole('link', { name: /^Yazılı bordür/ }).click();
   await page.getByRole('link', { name: /Hayvan mücadeleli İran halısı/ }).click();
-  await expect(page.locator('.photo-mark[aria-label="İç bordürde şiir kuşağı"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.photo-mark[aria-label$="İç bordürde şiir kuşağı"]')).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('regional motif atlas shows sourced variants and opens the new kilim at its marker', async ({ page }) => {
@@ -68,7 +68,7 @@ test('South Asian motif details select the matching mark on the licensed dhurrie
   await page.getByRole('link', { name: /^Tavus kuşu/ }).click();
   await expect(page.getByText(/zarafet, gurur ve güzellikle/)).toBeVisible();
   await page.getByRole('link', { name: /Kuzey Hindistan’dan tavus kuşlu dhurrie/ }).click();
-  await expect(page.locator('.photo-mark[aria-label="Merkezde tavus kuşu"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.photo-mark[aria-label$="Merkezde tavus kuşu"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#mark-info')).toContainText('Merkezde tavus kuşu');
 });
 
@@ -708,4 +708,17 @@ test('storage denied shows an explanation without claiming the work was saved',a
   await button.click();
   await expect(page.locator('.save-work')).toContainText('kaydedilemedi');
   await expect(button).toBeVisible();
+});
+
+test('markers announce their visible numbers and mobile views pass accessibility checks',async({page})=>{
+  await page.setViewportSize({width:360,height:800});
+  await page.goto('./#/eser/cma-164835');
+  await expect(page.locator('.photo-mark').first()).toHaveAccessibleName('1. Dilimli göl birimleri');
+  await page.getByRole('button',{name:'Listeme ekle'}).click();
+  for (const hash of ['eser/cma-164835','listem','koleksiyon?ara=Uşak']) {
+    await page.goto('./#/'+hash);
+    if(hash.startsWith('koleksiyon')) await expect(page.locator('.archive-grid img').first()).toBeVisible();
+    const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+    expect(audit.violations).toEqual([]);
+  }
 });

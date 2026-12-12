@@ -12,7 +12,12 @@ const listLabels: Record<string, string> = {
 export function watchNavigation(main: HTMLElement) {
   history.scrollRestoration = 'manual';
   main.addEventListener('submit', event => {
-    if (!(event.target instanceof HTMLFormElement) || event.target.id !== 'region-comparison') return;
+    if (!(event.target instanceof HTMLFormElement)) return;
+    if (event.target.closest('.home-search')) {
+      trip = {from: '#/', to: location.hash, jump: '.result-tools'};
+      return;
+    }
+    if (event.target.id !== 'region-comparison') return;
     const second = new FormData(event.target).get('karsilastir');
     if (second && location.hash.includes('karsilastir=')) {
       trip = {from: '', to: location.hash, jump: '#compare-regions-title'};

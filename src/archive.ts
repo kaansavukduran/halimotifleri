@@ -51,7 +51,7 @@ function groupNavigation(rows: Entry[], reset: URLSearchParams, selected: string
     const target = new URLSearchParams(reset);
     if (key) target.set('grup',key);
     else target.delete('grup');
-    return `<a href="${pageURL(target)}" ${(selected || '') === key ? 'aria-current="page"' : ''}>
+    return `<a data-group="${key}" href="${pageURL(target)}" ${(selected || '') === key ? 'aria-current="page"' : ''}>
       ${label}<small>${number(part.length)} kayıt · ${number(part.filter(r=>r.image).length)} fotoğraf</small></a>`;
   }).join('')}</nav>`;
 }
@@ -88,17 +88,24 @@ function reading(r: Entry) {
   return `<section class="reading"><h2>${title}</h2><p>${note}</p><p class="text-link">${link}</p></section>`;
 }
 
+const labels = [
+  [/\basymmetrically knotted|\basymmetrical knot/, 'Asimetrik düğüm'],
+  [/\bsymmetrically knotted|\bsymmetrical knot/, 'Simetrik düğüm'],
+  [/spanish\) knotted|spanish knot/, 'İspanyol düğümü'],
+  [/tapestry wo(?:ven|ve)|tapestry weave|flat[- ]woven/, 'Düz dokuma'],
+  [/\bwool\b|yün|\blaine\b/, 'Yün'], [/\bsilk\b|ipek|\bsoie\b/, 'İpek'], [/\bcotton\b|pamuk|\bcoton\b/, 'Pamuk'],
+  [/\blinen\b|keten/, 'Keten'], [/\bhemp\b|kenevir/, 'Kenevir'], [/\bmetal\b/, 'Metal iplik'],
+] as const;
+
+const featureCache = new WeakMap<Entry,string[]>();
 function threadInfo(r: Entry): string[] {
-  const text = (r.medium || '').toLowerCase();
-  const labels = [
-    [/\basymmetrically knotted|\basymmetrical knot/, 'Asimetrik düğüm'],
-    [/\bsymmetrically knotted|\bsymmetrical knot/, 'Simetrik düğüm'],
-    [/spanish\) knotted|spanish knot/, 'İspanyol düğümü'],
-    [/tapestry wo(?:ven|ve)|tapestry weave|flat[- ]woven/, 'Düz dokuma'],
-    [/\bwool\b|yün|\blaine\b/, 'Yün'], [/\bsilk\b|ipek|\bsoie\b/, 'İpek'], [/\bcotton\b|pamuk|\bcoton\b/, 'Pamuk'],
-    [/\blinen\b|keten/, 'Keten'], [/\bhemp\b|kenevir/, 'Kenevir'], [/\bmetal\b/, 'Metal iplik'],
-  ] as const;
-  return labels.filter(([rule]) => rule.test(text)).map(([,label]) => label);
+  let features = featureCache.get(r);
+  if (!features) {
+    const text = (r.medium || '').toLowerCase();
+    features = labels.filter(([rule]) => rule.test(text)).map(([,label]) => label);
+    featureCache.set(r,features);
+  }
+  return features;
 }
 
 function compareLink(r: Entry, query: URLSearchParams) {
@@ -163,12 +170,49 @@ export function archiveCard(r: Entry, query?: URLSearchParams) {
 
 // Match names used in museum catalogues without changing the original labels.
 function searchText(value: string) {
-  return normalizeSearch(value).replace(/[-–—/]+/g,' ')
+  return value.replace(/[-–—/]+/g,' ')
     .replace(/\b(?:oushak|ushak)\b/g,'usak')
     .replace(/\b(?:ghiordes|giordes)\b/g,'gordes')
     .replace(/\btabriz\b/g,'tebriz')
     .replace(/\bkashan\b/g,'kasan')
     .replace(/\bprayer (?:rug|carpet)\b/g,'seccade');
+}
+
+const searchCache = new WeakMap<Entry,string>();
+function makeIndex(subset: Entry[]) {
+  // Interleave regions within each photo tier, keeping the same order on shared pages.
+  const rank = new Map<string, number>();
+  return subset.map(r => {
+    const key = [r.area, r.image].join('/');
+    const position = rank.get(key) ?? 0;
+    rank.set(key, position + 1);
+    const features = threadInfo(r);
+    let words = searchCache.get(r);
+    if (!words) {
+      const original = normalizeSearch([r.id,r.original,r.museum,r.kind,r.inv,r.place,r.medium,r.area,r.date,...features].join(' '));
+      const aliases = searchText(original);
+      words = aliases === original ? original : aliases + ' ' + original;
+      searchCache.set(r,words);
+    }
+    return {r, features, words, position};
+  }).sort((a,b) => Number(!!b.r.image)-Number(!!a.r.image) || a.position-b.position);
+}
+
+// The archive is immutable for the life of the page. Each of its five
+// sections shares the same entries but has its own interleaved page order.
+const sections = new WeakMap<Entry[], Map<string, ReturnType<typeof makeIndex>>>();
+function sectionIndex(rows: Entry[], key: string) {
+  let byGroup = sections.get(rows);
+  if (!byGroup) {
+    byGroup = new Map();
+    sections.set(rows,byGroup);
+  }
+  let index = byGroup.get(key);
+  if (!index) {
+    index = makeIndex(key ? rows.filter(r=>group(r)===key) : rows);
+    byGroup.set(key,index);
+  }
+  return index;
 }
 
 function browse(root: HTMLElement, rows: Entry[], query: URLSearchParams) {
@@ -183,7 +227,8 @@ function browse(root: HTMLElement, rows: Entry[], query: URLSearchParams) {
   if (!first) query.delete('ilk');
   const reset = new URLSearchParams();
   if (first) reset.set('ilk', first.id);
-  const subset = rows.filter(r => !query.has('grup') || group(r)===query.get('grup'));
+  const index = sectionIndex(rows, query.get('grup') || '');
+  const subset = index.map(item=>item.r);
   if (query.has('grup')) reset.set('grup',query.get('grup')!);
   const advanced = first || ['kurum','tur','ozellik','bas','son','sira'].some(k => query.has(k));
   const select = (key: string, label: string, options: string[]) =>
@@ -214,17 +259,6 @@ function browse(root: HTMLElement, rows: Entry[], query: URLSearchParams) {
     <div class="active-filters" aria-label="Uygulanan filtreler" role="group"></div>
     <p role="status"></p><div class="artifact-grid archive-grid"></div><nav class="archive-pages" aria-label="Arşiv sayfaları"></nav>`;
   const form = root.querySelector('form')!;
-  // Interleave regions within each photo tier, keeping the same order on shared pages.
-  const rank = new Map<string, number>();
-  const index = subset.map(r => {
-    const key = [r.area, r.image].join('/');
-    const position = rank.get(key) ?? 0;
-    rank.set(key, position + 1);
-    const features = threadInfo(r);
-    const original = [r.id,r.original,r.museum,r.kind,r.inv,r.place,r.medium,r.area,r.date,...features].join(' ');
-    const words = searchText(original) + ' ' + normalizeSearch(original);
-    return {r, features, words, position};
-  }).sort((a,b) => Number(!!b.r.image)-Number(!!a.r.image) || a.position-b.position);
   function update() {
     const unselect = root.querySelector<HTMLAnchorElement>('.unselect');
     if (unselect) {
@@ -236,7 +270,7 @@ function browse(root: HTMLElement, rows: Entry[], query: URLSearchParams) {
     for (const link of root.querySelectorAll<HTMLAnchorElement>('.archive-groups a')) {
       const target = new URLSearchParams(query);
       target.delete('sayfa');
-      const key = new URLSearchParams(link.hash.split('?')[1]).get('grup');
+      const key = link.dataset.group;
       if (key) target.set('grup',key);
       else target.delete('grup');
       link.hash = '/koleksiyon' + (target.size ? '?' + target : '');
@@ -250,7 +284,7 @@ function browse(root: HTMLElement, rows: Entry[], query: URLSearchParams) {
       const text = escape(title + ' · ' + label);
       return [`<button type="button" data-clear="${key}">${text}<span class="remove-hint"> filtresini kaldır</span> <span aria-hidden="true">×</span></button>`];
     }).join('');
-    const terms = searchText(query.get('ara') || '').trim().split(/\s+/);
+    const terms = searchText(normalizeSearch(query.get('ara') || '')).trim().split(/\s+/);
     const matches = (key: string, value: string) => !query.get(key) || query.get(key) === value;
     const from = query.get('bas') ? Number(query.get('bas')) : -Infinity;
     const to = query.get('son') ? Number(query.get('son')) : Infinity;
@@ -299,7 +333,7 @@ function browse(root: HTMLElement, rows: Entry[], query: URLSearchParams) {
     if (location.hash !== currentHash) return;
     query.delete('sayfa');
     new FormData(form).forEach((v,k) => v ? query.set(k,String(v)) : query.delete(k));
-    history.replaceState(null,'','#/koleksiyon?' + query.toString());
+    history.replaceState(null,'','#/koleksiyon' + (query.size ? '?' + query : ''));
     currentHash = location.hash;
     update();
   };

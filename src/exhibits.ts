@@ -213,7 +213,7 @@ export function bindArtifact(root: HTMLElement, id: string, motif?: string | nul
       ${view === '3d' ? '<div class="artifact-3d"></div><p class="muted">Ön yüz fotoğrafıyla oluşturulmuş gösterim.</p>' : `
       <div class="photo-scroll" tabindex="0" aria-label="Eser fotoğrafı. Yakınlaştırınca kaydırılabilir."><div class="photo-scale" style="--zoom:${zoom}">
         ${imageTag(image, true, 'eager')}
-        ${visibleMarks.map(({ mark, index }) => `<button class="photo-mark" type="button" data-mark="${index}" aria-label="${escape(mark.label)}" aria-pressed="${index === selected}" style="left:${mark.x * 100}%;top:${mark.y * 100}%">${index + 1}</button>`).join('')}
+        ${visibleMarks.map(({ mark, index }) => `<button class="photo-mark" type="button" data-mark="${index}" aria-label="${index + 1}. ${escape(mark.label)}" aria-pressed="${index === selected}" style="left:${mark.x * 100}%;top:${mark.y * 100}%">${index + 1}</button>`).join('')}
       </div></div>`}
       ${markOptions ? `<div class="atlas-links" id="mark-options">${markOptions}</div><p id="mark-info" class="part-info" aria-live="polite"></p>` : ''}
       <p class="photo-credit">${escape(image.credit)} · ${sourceLink(image.licenseUrl ?? 'https://creativecommons.org/publicdomain/zero/1.0/', image.rights)}${image.source ? ' · ' + sourceLink(image.source, 'Özgün fotoğraf') : ''}${image.rights.startsWith('CC BY') ? ' · WebP’ye dönüştürüldü ve ölçeklendi' : ''}</p>`;

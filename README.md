@@ -76,3 +76,11 @@ Arayüzdeki değişiklikler ve görsel kullanım koşulları [CREDITS.md](CREDIT
 ### 1.1.1 · Chicago fotoğrafları
 
 `scripts/chicago` içinde saklanan 17 CC0 fotoğraf, 1.0.0 Pages dağıtımından alınmıştır. Yayın sırasında kurumun güncel bilgileri önceliklidir. Kimlik, envanter numarası, fotoğraf kimliği ve kamu malı işareti eşleşiyorsa mevcut fotoğraf kullanılır. Diğer uygun fotoğraflar için müzenin IIIF servisi denenir. Müze API’si erişilemezse doğrulanmış son katalog devreye girer. Yerelde `npm run build` ardından `node scripts/museum-snapshot.mjs dist --offline` ile ağ bağlantısı olmadan aynı kopyalar hazırlanabilir.
+
+## 1.2.0 – 1.2.4 · Keşif ve kişisel koleksiyon
+
+Kapaktaki Saryk halısı işaretli göl motifine açılır. Ana sayfadan arama sonuçlarına ve son okunan derse gidilebilir. Arşivde gruplar arasında geçiş yaparken filtreler korunur. Uşak, Ushak ve Oushak aynı kayıtları bulur. İlk açılışta hazırlanan arama dizini sayfa geçişlerinde yeniden kullanılır.
+
+Arşiv ve eser seçkisindeki tam ekran fotoğraflarda iki parmakla büyütme, sürükleme ve yön tuşları kullanılabilir. + ve − ölçeği değiştirir, 0 görüntüyü sığdırır, Esc fotoğrafı kapatır.
+
+Listem, kaydedilen eserlerin ve en son açılan 24 eserin kimliklerini tarayıcıda `halimotifleri:listem:v1` anahtarı altında tutar. Geçmiş duraklatılabilir ve kaydedilen eserlere dokunmadan temizlenebilir. Site verileri silinirse listeler de silinir.

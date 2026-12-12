@@ -81,12 +81,12 @@ try {
   await page.getByRole('navigation', { name: 'İlgili motifler' }).getByRole('link', { name: 'Elibelinde' }).click();
   await page.getByRole('link', { name: /Elibelinde motifli kilim/ }).click();
   await page.waitForFunction(() => document.querySelector('.photo-scale img')?.naturalWidth > 0);
-  assert.equal(await page.locator('.photo-mark[aria-label="Turuncu elibelinde figürü"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('.photo-mark[aria-label$="Turuncu elibelinde figürü"]').getAttribute('aria-pressed'), 'true');
   await page.goto(new URL('#/motifler?bolge=iran&ara=kitabeli+bordur&isaretli=1', url).href);
   await page.getByRole('link', { name: /^Yazılı bordür/ }).click();
   await page.getByRole('link', { name: /Hayvan mücadeleli İran halısı/ }).click();
   await page.locator('.photo-scale img').evaluate(img => img.decode());
-  assert.equal(await page.locator('.photo-mark[aria-label="İç bordürde şiir kuşağı"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('.photo-mark[aria-label$="İç bordürde şiir kuşağı"]').getAttribute('aria-pressed'), 'true');
   await page.goto(new URL('#/ders/lif', url).href);
   const workshopPhoto = page.getByRole('img', { name: /yün liflerini tutarak/ });
   await workshopPhoto.scrollIntoViewIfNeeded();
@@ -97,7 +97,7 @@ try {
   await page.goto(new URL('#/eser/commons-43152960?motif=orgulu-dugum', url).href);
   await page.locator('.photo-scale img').evaluate(img => img.decode());
   assert.equal(await page.getByRole('button', { name: 'Yakın plan', exact: true }).getAttribute('aria-pressed'), 'true');
-  assert.equal(await page.locator('.photo-mark[aria-label="Bordürde örgülü düğüm"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('.photo-mark[aria-label$="Bordürde örgülü düğüm"]').getAttribute('aria-pressed'), 'true');
   await page.goto(new URL('#/eser/cma-117289?motif=eye-dazzler-zikzagi', url).href);
   await page.locator('.photo-scale img').evaluate(img => img.decode());
   assert.match(await page.locator('#mark-info').innerText(), /İç içe taraklı zikzaklar/);
