@@ -141,7 +141,7 @@ function renderContext(notes: typeof contextNotes) {
 }
 
 function artifactExercise(record: RecordView) {
-  const supported: Record<string, Technique> = { simetrik: 'symmetric', asimetrik: 'asymmetric', duz: 'flat' };
+  const supported: Record<string, Technique> = { simetrik: 'symmetric', asimetrik: 'asymmetric', duz: 'flat', ispanyol: 'spanish', jufti: 'jufti' };
   const matches = classify(record).teknik.flatMap(id => supported[id] ? [supported[id]] : []);
   const link = (technique: Technique) => `#/atolye?teknik=${technique}&amp;eser=${record.id}`;
   if (matches.length === 1) {

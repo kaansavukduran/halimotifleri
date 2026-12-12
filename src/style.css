@@ -380,3 +380,5 @@ dialog h2 { margin-bottom: 10px; font-size: 1.75rem; }
 #lesson-diagram .study-photo { height: min(58vh,480px); background: var(--canvas); overflow: hidden; }
 .study-caption { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px; }
 .study-caption + .photo-credit { background: var(--canvas); }
+.layer-separation { display: grid; gap: 6px; margin: 12px; font-weight: 660; }
+.layer-separation small { color: var(--muted); font-weight: 450; }

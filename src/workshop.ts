@@ -10,7 +10,7 @@ const diamond: Pattern = [
   [2, 2, 2, 1, 1, 2, 2, 2],
 ];
 const stripe: Pattern = [[2, 2, 2, 2, 2, 2, 2, 2], [1, 1, 0, 0, 0, 0, 1, 1], [2, 2, 2, 2, 2, 2, 2, 2]];
-const patterns: Record<Technique, Pattern> = { symmetric: diamond, asymmetric: diamond, flat: stripe };
+const patterns: Record<Technique, Pattern> = { symmetric: diamond, asymmetric: diamond, flat: stripe, spanish: diamond, jufti: diamond };
 
 const threading: Record<Technique, { steps: readonly [string, string]; result: string }> = {
   symmetric: {
@@ -20,6 +20,14 @@ const threading: Record<Technique, { steps: readonly [string, string]; result: s
   asymmetric: {
     steps: ['Sol çözgüyü sar', 'İpliği sağ çözgünün yanından geçir'],
     result: 'İplik sol çözgüyü sarar ve sağ çözgünün yanından geçer. Bu örnek sağa açıktır.',
+  },
+  spanish: {
+    steps: ['Tek çözgünün arkasından geçir', 'İki ucu öne çıkar'],
+    result: 'İp tek çözgüyü sarar. Bir çözgü boş kalır. Sonraki sırada düğümler boş kalan çözgülere kayar.',
+  },
+  jufti: {
+    steps: ['Soldaki iki çözgüyü birlikte sar', 'Sağdaki çifti sarıp ortadan çıkar'],
+    result: 'Bu simetrik Jufti örneğinde tek düğüm dört çözgüye yayılır. Aynı sayıda çözgü üzerinde daha az düğümle daha geniş bir alan kaplanır.',
   },
   flat: {
     steps: ['Atkıyı sol çözgünün üstünden geçir', 'Atkıyı sağ çözgünün altından geçir'],
@@ -36,7 +44,7 @@ const parts = {
 export type Part = keyof typeof parts;
 export type View = 'front' | 'angle' | 'section';
 
-type Renderer = { draw: (state: State, selected: Part, view: View, technique: Technique, progress?: number, color?: number) => void; destroy: () => void; };
+type Renderer = { separate: (value: number) => void; draw: (state: State, selected: Part, view: View, technique: Technique, progress?: number, color?: number) => void; destroy: () => void; };
 
 export function mountWorkshop(root: HTMLElement, startingTechnique?: string, exercise?: string) {
   const initial: Technique | undefined = Object.hasOwn(techniques, startingTechnique ?? '') ? startingTechnique as Technique : undefined;
@@ -77,6 +85,10 @@ export function mountWorkshop(root: HTMLElement, startingTechnique?: string, exe
         </div>
       </div>
       <div class="studio-visual" id="loom-visual"></div>
+      <label class="layer-separation" hidden>3B kesitte iplik katmanlarını ayır
+        <input type="range" min="0" max="100" value="0" step="5">
+        <small>Katmanların gerçek konumunu görmek için sürgüyü başa al.</small>
+      </label>
       <div class="studio-parts" role="group" aria-label="Tezgâh parçaları">
         ${Object.entries(parts).map(([id, item]) => `<button type="button" data-part="${id}" aria-pressed="${part === id}">${item.name}</button>`).join('')}
       </div>
@@ -104,9 +116,19 @@ export function mountWorkshop(root: HTMLElement, startingTechnique?: string, exe
       <div class="work-utilities"><button type="button" data-action="undo">Geri al</button><button type="button" data-action="reset">Baştan başla</button></div>
     </section>
   </div>
+  <nav class="atlas-links" aria-label="Yöresel dokuma örnekleri">
+    <a class="chip" href="#/eser/cma-130131">İspanyol düğümü · Alcaraz</a>
+    <a class="chip" href="#/eser/cma-130363">Jufti · Kuzeybatı İran</a>
+    <a class="chip" href="#/eser/cma-172571">Simetrik · Uşak</a>
+    <a class="chip" href="#/eser/cma-108857">Asimetrik · İsfahan</a>
+    <a class="chip" href="#/eser/commons-89921933">Düz dokuma · Kuzey Hindistan</a>
+  </nav>
   <p class="studio-caption">Öğretim modeli. Her renkli kutu, seçilen tekniğin bir desen konumunu temsil eder. Düz dokuma alıştırmasında renkli atkılardan sonra sabitleyici geçişi simgeler.</p>
   <dialog id="reset-dialog"><form method="dialog"><h2>Dokuma yeniden başlasın mı?</h2><p>Şu anki desen silinecek.</p><div class="work-actions"><button class="button secondary" value="cancel" autofocus>Vazgeç</button><button class="button primary" value="reset">Baştan başla</button></div></form></dialog>`;
 
+  const layers = root.querySelector<HTMLElement>('.layer-separation')!;
+  const slider = layers.querySelector('input')!;
+  slider.oninput = () => renderer?.separate(Number(slider.value) / 100);
   const visual = root.querySelector<HTMLElement>('#loom-visual')!;
   const step = root.querySelector<HTMLElement>('#work-step')!;
   const feedback = root.querySelector<HTMLElement>('#feedback')!;
@@ -139,7 +161,7 @@ export function mountWorkshop(root: HTMLElement, startingTechnique?: string, exe
       cell.tabIndex = !done && row === state.row ? 0 : -1;
     }
     root.querySelector<HTMLButtonElement>('[data-action="undo"]')!.disabled = history.length === 0;
-    info.innerHTML = `<strong>${parts[part].name}</strong> ${parts[part].description}`;
+    info.innerHTML = `<strong>${parts[part].name}</strong> ${part === 'warp' ? threading[technique].result : parts[part].description}`;
     root.querySelectorAll<HTMLButtonElement>('[data-part]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.part === part)));
     root.querySelectorAll<HTMLButtonElement>('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
     const position = nextPosition();
@@ -147,10 +169,12 @@ export function mountWorkshop(root: HTMLElement, startingTechnique?: string, exe
     threadButton.textContent = threadProgress === undefined ? 'İplik yolunu dene'
       : steps[threadProgress] ?? (position < 0 ? 'Yeniden dene' : `${position + 1}. konuma işle`);
     const target = position >= 0 && pattern ? palette[pattern[state.row][position]].name : '';
-    threadDetail.textContent = threadProgress === 2
-      ? result + (target ? ` Bu konum için ${target.toLocaleLowerCase('tr')} kullan.` : '')
-      : '';
+    threadDetail.textContent = threadProgress === 2 ? result
+      : threadProgress === undefined && target ? `Sıradaki iplik · ${target}` : '';
     threadDetail.hidden = !threadDetail.textContent;
+    layers.hidden = !renderer || view !== 'section';
+    root.querySelectorAll<HTMLButtonElement>('[data-color]').forEach(button =>
+      button.setAttribute('aria-pressed', String(Number(button.dataset.color) === color)));
     if (renderer) renderer.draw(state, part, view, technique, threadProgress, color);
     if (currentScene === '2d') visual.innerHTML = loomDiagram(state, part, view, technique, threadProgress, color);
   }
@@ -175,6 +199,7 @@ export function mountWorkshop(root: HTMLElement, startingTechnique?: string, exe
       if (disposed || currentScene !== '3d' || renderer) return;
       visual.replaceChildren();
       renderer = makeLoom(visual, (value) => { part = value; paint(); });
+      renderer.separate(Number(slider.value) / 100);
       paint();
     } catch {
       if (disposed || currentScene !== '3d') return;
@@ -234,8 +259,7 @@ export function mountWorkshop(root: HTMLElement, startingTechnique?: string, exe
     if (target.dataset.part) { part = target.dataset.part as Part; paint(); }
     if (target.dataset.color) {
       color = Number(target.dataset.color);
-      if (threadProgress !== undefined) paint();
-      root.querySelectorAll<HTMLButtonElement>('[data-color]').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.color) === color)));
+      paint();
     }
     if (target.hasAttribute('data-cell') && Number(target.dataset.row) === state.row && !state.weft) run({ kind: 'place', column: Number(target.dataset.cell), color });
     switch (target.dataset.action) {
@@ -243,10 +267,14 @@ export function mountWorkshop(root: HTMLElement, startingTechnique?: string, exe
         view = 'section';
         const position = nextPosition();
         if (threadProgress === 2 && position >= 0) {
+          if (pattern) color = pattern[state.row][position];
           const prior = state;
           run({ kind: 'place', column: position, color });
           if (prior !== state) threadProgress = undefined;
         } else {
+          if (pattern && position >= 0 && threadProgress === undefined) {
+            color = pattern[state.row][position];
+          }
           threadProgress = threadProgress === undefined || threadProgress === 2 ? 0 : threadProgress + 1;
           const { steps, result } = threading[technique];
           feedback.textContent = steps[threadProgress] ?? result;
@@ -285,14 +313,19 @@ function loomDiagram(state: State, selected: Part, view: View, technique: Techni
     `<path d="M${x} ${y}L${toX} ${toY}" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round"/>`;
   const offset = (x: number) => (x - 108) * slant / 373;
   const color = (id: Part, normal: string) => selected === id ? '#bb572f' : normal;
-  const cords = Array.from({ length: 16 }, (_, index) => {
-    const x = 126 + index * 22;
+  const count = technique === 'jufti' ? 32 : 16;
+  const cords = Array.from({ length: count }, (_, index) => {
+    const x = 120 + (index + .5) * 352 / count;
     return line(x, 75 - offset(x), x, 305 - offset(x), color('warp', '#b39773'), 2);
   }).join('');
   const fabric = state.grid.map((row, index) => row.map((item, column) => {
     if (item === null) return '';
     const x = 120 + column * 44;
     const y = 297 - index * 23;
+    if (technique === 'spanish') {
+      const center = x + (index % 2 ? 33 : 11);
+      return line(center, y-offset(center)-16, center, y-offset(center)-4, palette[item].hex, 10);
+    }
     return `<path d="M${x},${y - offset(x)}l44,${-44 * slant / 373}v-22l-44,${44 * slant / 373}Z" fill="${palette[item].hex}" opacity=".92"/>`;
   }).join('')).join('');
   const weft = state.grid.map((_, index) => index < state.row || (index === state.row && state.weft)
@@ -318,17 +351,19 @@ function sectionDiagram(state: State, selected: Part, technique: Technique, thre
   const warp = selected === 'warp' ? '#bd703e' : '#a78a67';
   const weft = selected === 'weft' ? '#a94436' : '#41606b';
   const progress = threadProgress ?? 2;
-  const path = technique === 'flat' ? 'M99 205Q176 230 240 205T360 205T503 205'
+  const positions = technique === 'spanish' ? [300] : technique === 'jufti' ? [195,255,345,405] : [240,360];
+  const path = technique === 'spanish' ? 'M284 94V150C218 177 254 255 300 250C346 255 382 177 316 150V94'
+    : technique === 'jufti' ? 'M283 94V184Q283 252 224 252Q143 252 153 189Q160 142 224 153L300 177L376 153Q440 142 447 189Q457 252 376 252Q317 252 317 184V94'
+    : technique === 'flat' ? 'M99 205Q176 230 240 205T360 205T503 205'
     : technique === 'symmetric' ? 'M286 94V165q0 76-46 77t-42-48q10-37 42-32l61 20 59-20q32-5 42 32 4 49-42 48t-46-77V94'
     : 'M294 94v79q0 70-51 70t-45-55q11-43 55-25l70 24q38 23 70-13v-80';
   return `<svg viewBox="0 0 600 380" role="img" aria-label="${escape(`${techniques[technique]} iplik kesiti`)}">
     <path d="M108 258H495M108 267H495" stroke="#aa8e6d" stroke-width="3" stroke-dasharray="3 7"/>
     ${technique !== 'flat' ? `<path d="M100 205H500" stroke="${weft}" stroke-width="14" stroke-linecap="round"/>` : ''}
-    <circle cx="240" cy="205" r="26" fill="${warp}" stroke="#6e513b" stroke-width="3"/>
-    <circle cx="360" cy="205" r="26" fill="${warp}" stroke="#6e513b" stroke-width="3"/>
+    ${positions.map(x => `<circle data-warp cx="${x}" cy="205" r="${technique === 'jufti' ? 19 : 26}" fill="${warp}" stroke="#6e513b" stroke-width="3"/>`).join('')}
     ${progress > 0 ? `<path data-thread-path d="${path}" pathLength="2" stroke-dasharray="${progress} 2" fill="none" stroke="${yarn}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
     ${technique === 'flat' ? `<circle cx="360" cy="205" r="26" fill="${warp}" stroke="#6e513b" stroke-width="3"/>` : ''}
     <text x="300" y="315" text-anchor="middle" fill="#614233" font-size="19" font-weight="650">${techniques[technique]}</text>
-    <text x="300" y="342" text-anchor="middle" fill="#745a46" font-size="14">İki çözgü çevresinde büyütülmüş iplik yolu</text>
+    <text x="300" y="342" text-anchor="middle" fill="#745a46" font-size="14">${positions.length} çözgü çevresinde büyütülmüş iplik yolu</text>
   </svg>`;
 }

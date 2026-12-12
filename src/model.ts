@@ -8,7 +8,7 @@ export const palette = [
   { name: 'Hardal sarısı', hex: '#bc862f' },
 ] as const;
 
-export type Technique = 'symmetric' | 'asymmetric' | 'flat';
+export type Technique = 'symmetric' | 'asymmetric' | 'flat' | 'spanish' | 'jufti';
 export type Pattern = readonly (readonly number[])[];
 export type Action = { kind: 'place'; column: number; color: number } | { kind: 'weft' } | { kind: 'beat' };
 
@@ -16,6 +16,8 @@ export const techniques: Record<Technique, string> = {
   symmetric: 'Simetrik düğüm',
   asymmetric: 'Asimetrik düğüm',
   flat: 'Düz dokuma',
+  spanish: 'İspanyol düğümü',
+  jufti: 'Jufti düğümü',
 };
 
 export interface State {

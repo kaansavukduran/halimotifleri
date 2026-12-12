@@ -163,6 +163,8 @@ test('artifact exercises use documented technique and keep independent loom save
 test('all workshop techniques teach and apply a distinct thread path on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   for (const [technique, first, second] of [
+    ['spanish', 'Tek çözgünün arkasından geçir', 'İki ucu öne çıkar'],
+    ['jufti', 'Soldaki iki çözgüyü birlikte sar', 'Sağdaki çifti sarıp ortadan çıkar'],
     ['symmetric', 'Sol çözgüyü sar', 'Sağ çözgüyü sar'],
     ['asymmetric', 'Sol çözgüyü sar', 'İpliği sağ çözgünün yanından geçir'],
     ['flat', 'Atkıyı sol çözgünün üstünden geçir', 'Atkıyı sağ çözgünün altından geçir'],
@@ -171,6 +173,7 @@ test('all workshop techniques teach and apply a distinct thread path on mobile',
     await page.getByRole('button', { name: 'Çivit mavisi', exact: true }).press('Enter');
     await page.getByRole('button', { name: 'İplik yolunu dene' }).press('Enter');
     await expect(page.locator('[data-thread-path]')).toHaveCount(0);
+    await expect(page.locator('[data-warp]')).toHaveCount(technique === 'spanish' ? 1 : technique === 'jufti' ? 4 : 2);
     await page.getByRole('button', { name: first, exact: true }).press('Enter');
     await expect(page.locator('[data-thread-path]')).toHaveAttribute('stroke-dasharray', '1 2');
     await page.getByRole('button', { name: second, exact: true }).press('Enter');
@@ -442,5 +445,15 @@ test('each museum study moves between a detail, the full textile and its source'
     await page.getByRole('button', {name:'Ayrıntıya yaklaş'}).click();
     await expect(page.locator('#step-number')).toHaveText('3/3');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  }
+});
+
+test('Spanish and Jufti museum examples open the corresponding loom', async ({page}) => {
+  for (const [id,technique] of [['cma-130131','spanish'],['cma-130363','jufti']]) {
+    await page.goto('./#/eser/'+id);
+    await page.getByRole('link',{name:'Atölyede doku'}).click();
+    await expect(page.getByRole('combobox',{name:'Teknik',exact:true})).toHaveValue(technique);
+    await page.getByRole('button',{name:'İplik yolunu dene'}).click();
+    await expect(page.getByRole('button',{name:'Çivit mavisi',exact:true})).toHaveAttribute('aria-pressed','true');
   }
 });
