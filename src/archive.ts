@@ -1,3 +1,4 @@
+import { bindViewer } from './viewer';
 import { version } from '../package.json';
 import { asset, escape, sourceLink } from './dom';
 import { normalizeSearch } from './exhibits';
@@ -149,47 +150,6 @@ function illustration(r: Entry) {
   const license = r.license === 'CC0' ? 'publicdomain/zero/1.0/' : r.license === 'PDM' ? 'publicdomain/mark/1.0/' : 'licenses/by/4.0/';
   return `<figure><button type="button" class="open-photo" aria-haspopup="dialog" aria-label="${escape(r.original)} fotoğrafını büyüt"><img src="${photo(r)}" alt="${escape(r.original)} · ${escape(r.inv)}"><span>Büyüt</span></button>
     <figcaption class="photo-credit">${escape(r.credit!)} · ${sourceLink('https://creativecommons.org/' + license, r.license!)} · WebP’ye dönüştürüldü</figcaption></figure>`;
-}
-
-function bindPhotos(root: HTMLElement) {
-  root.querySelectorAll<HTMLButtonElement>('.open-photo').forEach(opener => {
-    opener.onclick = () => {
-      const photo = opener.querySelector('img')!.cloneNode() as HTMLImageElement;
-      const dialog = document.createElement('dialog');
-      dialog.className = 'photo-dialog';
-      dialog.setAttribute('aria-label', photo.alt);
-      dialog.innerHTML = `<div class="photo-tools">
-        <button class="button secondary" aria-label="Uzaklaştır">−</button>
-        <button class="button secondary" aria-label="Görüntüyü sığdır">Sığdır</button>
-        <button class="button secondary" aria-label="Yaklaştır">+</button>
-        <button class="button primary" autofocus>Kapat</button>
-      </div><div class="photo-pan" tabindex="0" role="region" aria-label="Büyütülen fotoğraf"></div>`;
-      const pan = dialog.querySelector<HTMLElement>('.photo-pan')!;
-      const [less, fit, more, close] = dialog.querySelectorAll('button');
-      pan.append(photo);
-      const credit = opener.nextElementSibling;
-      if (credit) dialog.append(credit.cloneNode(true));
-      root.append(dialog);
-      let scale = 1;
-      function zoom(value: number) {
-        const x = (pan.scrollLeft + pan.clientWidth/2) / pan.scrollWidth;
-        const y = (pan.scrollTop + pan.clientHeight/2) / pan.scrollHeight;
-        scale = Math.min(4, Math.max(1, value));
-        photo.style.width = photo.style.height = scale * 100 + '%';
-        pan.scrollLeft = x * pan.scrollWidth - pan.clientWidth/2;
-        pan.scrollTop = y * pan.scrollHeight - pan.clientHeight/2;
-        less.disabled = scale === 1;
-        more.disabled = scale === 4;
-      }
-      less.onclick = () => zoom(scale - 1);
-      more.onclick = () => zoom(scale + 1);
-      fit.onclick = () => zoom(1);
-      close.onclick = () => dialog.close();
-      dialog.onclose = () => { dialog.remove(); opener.focus({preventScroll:true}); };
-      dialog.showModal();
-      zoom(1);
-    };
-  });
 }
 
 function card(r: Entry, query: URLSearchParams) {
@@ -359,7 +319,8 @@ export async function mountArchive(root: HTMLElement, id: string, query: URLSear
     else root.innerHTML = `<a class="back-link" href="${pageURL(query)}">← ${query.has('ikinci') ? 'Karşılaştırmaya dön' : 'Dünya koleksiyonu'}</a>` +
       (record ? `<div class="section-heading archive-heading"><h1>${name(record)}</h1></div>
         <div class="archive-details">${illustration(record)}<div>${facts(record)}${query.has('ikinci') ? '' : compareLink(record,query)}${reading(record)}</div></div>` : '<h1>Kayıt bulunamadı</h1>');
-    bindPhotos(root);
+    root.querySelectorAll<HTMLButtonElement>('.open-photo').forEach(opener =>
+      bindViewer(opener,opener.querySelector('img')!,opener.nextElementSibling!));
     document.title = root.querySelector('h1')!.textContent + ' · Halı Motifleri';
   } catch {
     pending = undefined;

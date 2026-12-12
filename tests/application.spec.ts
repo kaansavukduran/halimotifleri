@@ -648,3 +648,29 @@ test('mobile archive keeps filters across groups and accepts museum spellings',a
   await expect(page.getByRole('combobox',{name:'Görsel',exact:true})).toHaveValue('Fotoğraflı');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
 });
+
+test('full screen inspection supports keyboard, dragging and a return to the motif',async({page})=>{
+  await page.setViewportSize({width:320,height:680});
+  await page.goto('./#/eser/cma-164835?motif=gol');
+  const expand = page.getByRole('button',{name:'Tam ekran'});
+  await expand.click();
+  const dialog=page.getByRole('dialog');
+  await expect(dialog.locator('.photo-credit')).toContainText('CC0');
+  await expect(dialog.locator('img')).toHaveAttribute('src',await page.locator('.photo-scale img').evaluate(el=>(el as HTMLImageElement).src));
+  await page.keyboard.press('=');
+  const pan=dialog.locator('.photo-pan');
+  const before=await pan.evaluate(el=>el.scrollLeft);
+  expect(before).toBeGreaterThan(80);
+  await page.mouse.move(100,240);
+  await page.mouse.down();
+  await page.mouse.move(175,240,{steps:5});
+  await page.mouse.up();
+  await expect.poll(()=>pan.evaluate(el=>el.scrollLeft)).toBeLessThan(before-55);
+  await page.keyboard.press('0');
+  await expect(dialog.locator('output')).toHaveText('%100');
+  await pan.dblclick();
+  await expect(dialog.locator('output')).toHaveText('%200');
+  await page.keyboard.press('Escape');
+  await expect(expand).toBeFocused();
+  await expect(page.locator('.photo-mark[aria-pressed=true]')).toBeVisible();
+});

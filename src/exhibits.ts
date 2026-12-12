@@ -1,3 +1,4 @@
+import { bindViewer } from './viewer';
 import { chronologyYear, compareByDate, overlapsPeriod } from './chronology';
 import { regionalFacts, typeByArtifact } from './regional-types';
 import { contextNotes } from './context-notes';
@@ -206,7 +207,7 @@ export function bindArtifact(root: HTMLElement, id: string, motif?: string | nul
         ${record.detail ? `<button data-object-view="detail" aria-pressed="${view === 'detail'}">Yakın plan</button>` : ''}
         ${record.back ? `<button data-object-view="back" aria-pressed="${view === 'back'}">Arka yüz</button>` : ''}
         <button data-object-view="3d" aria-pressed="${view === '3d'}">3B gösterim</button>
-      </div>${view === '3d' ? '<div class="segmented"><button data-angle="front">Karşıdan</button><button data-angle="angle">Açılı</button></div>' : `<label class="zoom-control">Yakınlaştır <input type="range" min="1" max="3" step=".25" value="${zoom}"></label>`}</div>
+      </div>${view === '3d' ? '<div class="segmented"><button data-angle="front">Karşıdan</button><button data-angle="angle">Açılı</button></div>' : `<label class="zoom-control">Yakınlaştır <input type="range" min="1" max="3" step=".25" value="${zoom}"></label><button class="button secondary expand-photo" type="button" aria-haspopup="dialog">Tam ekran</button>`}</div>
       ${view === '3d' ? '<div class="artifact-3d"></div><p class="muted">Ön yüz fotoğrafıyla oluşturulmuş gösterim.</p>' : `
       <div class="photo-scroll" tabindex="0" aria-label="Eser fotoğrafı. Yakınlaştırınca kaydırılabilir."><div class="photo-scale" style="--zoom:${zoom}">
         ${imageTag(image, true, 'eager')}
@@ -214,6 +215,8 @@ export function bindArtifact(root: HTMLElement, id: string, motif?: string | nul
       </div></div>`}
       ${markOptions ? `<div class="atlas-links" id="mark-options">${markOptions}</div><p id="mark-info" class="part-info" aria-live="polite"></p>` : ''}
       <p class="photo-credit">${escape(image.credit)} · ${sourceLink(image.licenseUrl ?? 'https://creativecommons.org/publicdomain/zero/1.0/', image.rights)}${image.source ? ' · ' + sourceLink(image.source, 'Özgün fotoğraf') : ''}${image.rights.startsWith('CC BY') ? ' · WebP’ye dönüştürüldü ve ölçeklendi' : ''}</p>`;
+    const expand = media.querySelector<HTMLButtonElement>('.expand-photo');
+    if (expand) bindViewer(expand,media.querySelector('.photo-scale img')!,media.querySelector('.photo-credit')!);
     bindImageErrors(media);
     media.querySelectorAll<HTMLButtonElement>('[data-object-view]').forEach(button => {
       button.addEventListener('click', () => {

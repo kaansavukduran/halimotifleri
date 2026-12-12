@@ -153,13 +153,13 @@
 .pair-photos h2 a { color: var(--rust-dark); text-underline-offset: .14em; }
 .pair-facts thead th { position: sticky; top: 0; background: var(--canvas); }
 body:has(.photo-dialog[open]) { overflow: hidden; }
-.photo-dialog { width: min(96vw,1140px); max-width: 96vw; max-height: 96dvh; padding: 10px; }
+.photo-dialog { width: 100%; height: 100dvh; max-width: none; max-height: none; padding: 10px; border: 0; margin: 0; }
 .photo-dialog::backdrop { background: #1e1612de; }
-.photo-tools { display: flex; gap: 6px; margin-bottom: 10px; }
+.photo-tools { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
 .photo-tools button { min-width: var(--target); padding: 8px; }
 .photo-tools button:last-child { margin-left: auto; }
-.photo-pan { overflow: auto; width: 100%; height: min(68dvh,820px); background: #eee2d4; overscroll-behavior: contain; }
-.photo-pan img { max-width: none; object-fit: contain; }
+.photo-pan { overflow: auto; width: 100%; flex: 1; min-height: 100px; touch-action: none; user-select: none; cursor: zoom-in; background: #eee2d4; overscroll-behavior: contain; }
+.photo-pan img { display: block; max-width: none; object-fit: contain; }
 .photo-dialog .photo-credit { padding: 10px 4px 2px; overflow-wrap: anywhere; }
 .motif-filters label[for=motif-marked] { cursor: pointer; }
 .period-note { padding: 12px 16px; border-left: 3px solid var(--rust); background: var(--canvas); margin-bottom: 14px; }
@@ -180,3 +180,10 @@ body:has(.photo-dialog[open]) { overflow: hidden; }
 .archive-term label { min-width: 0; flex: 1; }
 .archive-term button { height: 44px; }
 @media(max-width:760px) { .archive-term { grid-column: 1/-1; } }
+.photo-dialog[open] { display: flex; flex-direction: column; }
+.photo-pan.zoomed { cursor: grab; }
+.photo-pan.zoomed:active { cursor: grabbing; }
+.photo-tools output { font-size: .875rem; font-variant-numeric: tabular-nums; }
+#pan-help { font-size: .9rem; margin: 8px 4px 0; }
+.photo-dialog .photo-credit { max-height: 18dvh; overflow: auto; }
+@media (max-height: 460px) { #pan-help { position: absolute; clip-path: inset(50%); } }
