@@ -738,7 +738,7 @@ test('type index connects sourced readings to nine regions and archive photos',a
   await expect(types).toHaveCount(4);
   await page.getByRole('searchbox').fill('sumak geometrik');
   await expect(types).toHaveCount(1);
-  await page.getByRole('link',{name:'Arşivde incele'}).click();
+  await page.getByRole('link',{name:'Arşivde incele',exact:true}).click();
   await expect(page.locator('.reading').first()).toContainText('sarma hareketi');
   await expect(page.locator('.archive-details img')).toHaveAttribute('src',/met-447487.webp/);
   await expect(page.locator('.archive-details a[href*="metmuseum"]')).toHaveAttribute('href',/447487$/);
@@ -780,12 +780,12 @@ test('each regional reading list links to its photograph and original museum sou
     await expect(page.getByRole('status')).toContainText(examples.length+' fotoğraflı örnek');
     const card = page.locator('.type-index article').filter({has:page.locator('a[href="#/koleksiyon/'+record.artifact+'"]')});
     await expect(card.getByRole('link',{name:'Kaynak'})).toHaveAttribute('href',record.source);
-    await card.getByRole('link',{name:'Arşivde incele'}).click();
+    await card.getByRole('link',{name:'Arşivde incele',exact:true}).click();
     await expect(page.locator('h1')).toHaveText(record.name);
     await expect(page.locator('.reading').first()).toContainText(record.reading);
     await page.locator('.archive-details img').evaluate(img=>(img as HTMLImageElement).decode());
     await page.locator('.back-link').click();
-    await expect(card.getByRole('link',{name:'Arşivde incele'})).toBeFocused();
+    await expect(card.getByRole('link',{name:'Arşivde incele',exact:true})).toBeFocused();
   }
 });
 
@@ -837,4 +837,21 @@ test('Ghiordes and single-warp knots open the corresponding loom from European e
     await expect(page.getByLabel('Teknik')).toHaveValue(technique);
     await expect(page.getByRole('link',{name:'Esere dön'})).toHaveAttribute('href',new RegExp(id));
   }
+});
+
+test('archive readings are searchable and filterable independently of all photos',async({page})=>{
+  await page.setViewportSize({width:320,height:660});
+  await page.goto('./#/turler');
+  await page.getByRole('link',{name:/açıklamalı eseri arşivde/}).click();
+  const status=page.getByRole('status');
+  await expect(status).toContainText(archiveStudies.length+' sonuç');
+  await expect(page.locator('.archive-grid article').filter({hasText:'Türkçe okuma'})).toHaveCount(24);
+  await page.getByRole('combobox',{name:'Bölge',exact:true}).selectOption('Amerika');
+  await page.reload();
+  await expect(status).toContainText(archiveStudies.filter(item=>item.area==='Amerika').length+' sonuç');
+  await page.getByRole('searchbox').fill('devegiller');
+  await expect(page.locator('.archive-grid a[href^="#/koleksiyon/met-315787"]')).toBeVisible();
+  await page.getByRole('button',{name:/Görsel .*kaldır/}).click();
+  await expect(page.getByRole('searchbox')).toHaveValue('devegiller');
+  await expect(page.getByRole('combobox',{name:'Bölge',exact:true})).toHaveValue('Amerika');
 });

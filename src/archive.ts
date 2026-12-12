@@ -27,6 +27,7 @@ interface Entry {
 }
 
 const limit = 24;
+const illustratedStudy = 'Açıklamalı fotoğraflar';
 const number = (n: number) => n.toLocaleString('tr');
 const photo = (r: Entry) => asset('archive/' + r.id + '.webp');
 const name = (r: Entry) => escape(studyById.get(r.id)?.name ?? (r.id.startsWith('fin-') || r.inv.length > 25 ? r.kind : r.kind + ' · ' + r.inv));
@@ -187,7 +188,7 @@ function illustration(r: Entry) {
 export function archiveCard(r: Entry, query?: URLSearchParams) {
   return `<article class="artifact-card" data-start="${r.start ?? ''}" data-end="${r.end ?? ''}"><a href="#/koleksiyon/${r.id}${query?.size ? '?' + escape(query.toString()) : ''}">
     <div class="artifact-preview">${r.image ? `<img loading="lazy" decoding="async" src="${photo(r)}" alt="${escape(r.original)}">` : '<span class="muted">Kurum kaydı</span>'}</div>
-    <div class="artifact-card-text"><small>${escape(r.museum)}</small><h2>${name(r)}</h2>
+    <div class="artifact-card-text"><small>${escape(r.museum)}${studyById.has(r.id) ? ' · Türkçe okuma' : ''}</small><h2>${name(r)}</h2>
     <p>${escape(r.original)}</p><small>${origin(r)}</small></div></a>
     ${query ? `<div class="pair-action">${compareLink(r,query)}</div>` : ''}</article>`;
 }
@@ -204,7 +205,7 @@ function makeIndex(subset: Entry[]) {
     let words = searchCache.get(r);
     if (!words) {
       const study = studyById.get(r.id);
-      const original = normalizeSearch([study?.name,study?.family,study?.tradition,study?.subtype,r.id,r.original,r.museum,r.kind,r.inv,r.place,r.medium,r.area,r.date,...features].join(' '));
+      const original = normalizeSearch([study?.name,study?.family,study?.tradition,study?.subtype,study?.reading,r.id,r.original,r.museum,r.kind,r.inv,r.place,r.medium,r.area,r.date,...features].join(' '));
       const aliases = searchText(original);
       words = aliases === original ? original : aliases + ' ' + original;
       searchCache.set(r,words);
@@ -256,7 +257,7 @@ function browse(root: HTMLElement, rows: Entry[], query: URLSearchParams) {
     <form class="gallery-filters archive-form">
       <div class="archive-term"><label>Arşivde ara<input type="search" name="ara" enterkeyhint="search" placeholder="Uşak, Polonaise, yün…" value="${escape(query.get('ara') ?? '')}"></label><button type="submit" class="button primary">Ara</button></div>
       ${select('bolge','Bölge',unique(subset.map(r=>r.area || 'Belirtilmemiş')))}
-      ${select('gorsel','Görsel',['Fotoğraflı', 'Sadece kayıt'])}
+      ${select('gorsel','Görsel',['Fotoğraflı', illustratedStudy, 'Sadece kayıt'])}
       <details class="archive-more" ${advanced ? 'open' : ''}><summary>Tür, kurum, teknik ve tarih</summary>
       <div class="gallery-filters">
       ${select('tur','Eser türü',unique(subset.map(r=>r.kind)))}
@@ -308,7 +309,8 @@ function browse(root: HTMLElement, rows: Entry[], query: URLSearchParams) {
       && matches('bolge',r.area || 'Belirtilmemiş') && matches('tur',r.kind) && matches('kurum',r.museum)
       && (!feature || features.includes(feature))
       && (from === -Infinity && to === Infinity || (from <= to && r.start != null && r.start <= to && (r.end ?? r.start) >= from))
-      && matches('gorsel',r.image ? 'Fotoğraflı' : 'Sadece kayıt'));
+      && (query.get('gorsel')===illustratedStudy ? studyById.has(r.id)
+        : matches('gorsel',r.image ? 'Fotoğraflı' : 'Sadece kayıt')));
     if (query.get('sira')) {
       const order = query.get('sira') === 'Eski' ? 1 : -1;
       filtered.sort(({r:a},{r:b}) => a.start == null || b.start == null

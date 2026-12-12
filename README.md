@@ -105,3 +105,8 @@ Her sayfada en fazla 36 örnek gösterilir. Sayfa, arama ve filtreler bağlantı
 | 1.3.7 | Doğu Asya | 18 | Kaşgar, Hoten, kang ve eyer halıları |
 | 1.3.8 | Kuzey Afrika | 17 | Mısır, Fustat ve Kahire, parça boyutları ve malzeme atıfları |
 | 1.3.9 | Avrupa | 18 | İspanyol düğümü, Paris saray halıları, masa dokumaları ve Gördes düğümü |
+| 1.3.10 | Amerika | 18 | Peru Moche-Wari, Kanada, ABD’de kanca işi ve çapraz dikiş |
+
+1.3.10 itibarıyla dizinde 263 açıklamalı örnek vardır. Seçkideki 61 işaretli fotoğrafa 202 arşiv okuması eşlik eder. Bu sayılar eser örneklerini gösterir. Aynı teknik veya alt tür birden fazla eserle anlatılabilir. Kayıtların tümü mevcut koleksiyondan gelir.
+
+Tür dizininde “İki halıyı yan yana oku” bölümündeki dokuz karşılaştırma paylaşıma açık bağlantılarla açılır. Arşivde Görsel filtresinden “Açıklamalı fotoğraflar” seçilince yalnızca Türkçe okuması olan arşiv eserleri görünür. Arama, özgün müze bilgilerinin yanında bu okumaların metnini de tarar.

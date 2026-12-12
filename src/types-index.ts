@@ -34,11 +34,12 @@ type Level = keyof typeof levels;
 export function mountTypes(root: HTMLElement, query: URLSearchParams) {
   root.innerHTML = `<a class="back-link" href="#/atlas">← Dünya Halı Atlası</a>
     <div class="section-heading browse-heading"><div><h1>Halı türleri</h1>
-    <p>Yöre adları dokuma geleneğini, buluntu yerini veya müzenin atfını gösterebilir. Her örnek kendi fotoğrafına ve kurum kaydına açılır.</p></div></div>
+    <p>Yöre adları dokuma geleneğini, buluntu yerini veya müzenin atfını gösterebilir.</p>
+    <a class="text-link study-archive" href="#/koleksiyon?gorsel=${encodeURIComponent('Açıklamalı fotoğraflar')}">${archiveStudies.length} açıklamalı eseri arşivde incele</a></div></div>
     <details class="study-pairs"><summary>İki halıyı yan yana oku</summary>
       <ul>${pairStudies.map(pair=>`<li><a href="${pairLink(pair)}">${escape(pair.title)}</a></li>`).join('')}</ul>
     </details>
-    <form class="gallery-filters"><label>Tür, malzeme veya yöre ara<input type="search" name="ara" placeholder="Hereke, Holbein, şırdak…" value="${escape(query.get('ara') ?? '')}"></label>
+    <form class="gallery-filters type-filters"><label>Tür, malzeme veya yöre ara<input type="search" enterkeyhint="search" name="ara" placeholder="Hereke, Holbein, şırdak…" value="${escape(query.get('ara') ?? '')}"></label>
       ${Object.entries(levels).map(([key, label]) => `<label>${label}<select name="${key}"></select></label>`).join('')}
       <label>İnceleme biçimi<select name="incele"><option value="">Tümü</option>
       <option value="motif">İşaretli motifler</option><option value="arsiv">Arşivden okumalar</option></select></label>
@@ -65,6 +66,7 @@ export function mountTypes(root: HTMLElement, query: URLSearchParams) {
     }
     const terms = searchText(normalizeSearch(query.get('ara') || '')).trim().split(/\s+/);
     filtered = filtered.filter(r => terms.every(t => r.words.includes(t)));
+    form.querySelector<HTMLAnchorElement>('a')!.hidden = !Array.from(new FormData(form).values()).some(Boolean);
     const pages = Math.ceil(filtered.length / pageSize);
     const page = Math.max(1, Math.min(pages, Math.trunc(Number(query.get('sayfa'))) || 1));
     if (page===1) query.delete('sayfa');

@@ -222,3 +222,12 @@ body:has(.photo-dialog[open]) { overflow: hidden; }
 .pair-guide { max-width: 68ch; margin-bottom: 18px; }
 .pair-guide h2 { font-size: 1.45rem; margin-bottom: 8px; }
 .pair-guide p { margin: 0; }
+.study-archive { display: inline-flex; align-items: center; min-height: var(--target); }
+.type-filters .button[hidden] { display: none; }
+.type-filters .button { align-self: end; }
+@media (min-width: 761px) {
+  .type-filters .button { justify-self: start; }
+}
+@media (max-width: 760px) {
+  .type-filters label:last-of-type:has(+ a[hidden]) { grid-column: 1 / -1; }
+}
