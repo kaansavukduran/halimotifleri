@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { chromium } from '@playwright/test';
+import { chromium, expect } from '@playwright/test';
 
 const url = process.argv[2];
 const { version } = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
@@ -48,9 +48,12 @@ try {
   assert.equal(await page.locator('.brand svg path').getAttribute('transform'), 'rotate(180 626.5 647.5)');
   await page.goto(new URL('#/atlas?bolge=kuzey-afrika', url).href);
   const rabat = page.locator('.regional-type').filter({ hasText: 'Rabat · Simetrik düğümlü yün halı' });
-  await rabat.scrollIntoViewIfNeeded();
-  await rabat.locator('img').evaluate(img => img.decode());
-  assert.match(await rabat.innerText(), /Yün temel ve yün hav/);
+  // The catalog may replace the provisional atlas card while its lazy image loads.
+  await expect(async () => {
+    await rabat.scrollIntoViewIfNeeded({ timeout: 3000 });
+    await rabat.locator('img').evaluate(img => img.decode(), undefined, { timeout: 3000 });
+    assert.match(await rabat.innerText({ timeout: 3000 }), /Yün temel ve yün hav/);
+  }).toPass({ timeout: 15000 });
   await rabat.getByRole('link', { name: 'İşaretli fotoğrafı incele' }).click();
   await page.getByRole('heading', { name: 'Rabat düğümlü halısı', level: 1 }).waitFor();
   await page.getByRole('button', { name: 'Mavi baklava', exact: true }).first().click();
