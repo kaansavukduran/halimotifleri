@@ -1,3 +1,4 @@
+import { pairLink, pairStudies } from './pair-studies';
 import { searchText } from './rug-search';
 import { archiveStudies } from './archive-studies';
 import { regions } from './content';
@@ -34,6 +35,9 @@ export function mountTypes(root: HTMLElement, query: URLSearchParams) {
   root.innerHTML = `<a class="back-link" href="#/atlas">← Dünya Halı Atlası</a>
     <div class="section-heading browse-heading"><div><h1>Halı türleri</h1>
     <p>Yöre adları dokuma geleneğini, buluntu yerini veya müzenin atfını gösterebilir. Her örnek kendi fotoğrafına ve kurum kaydına açılır.</p></div></div>
+    <details class="study-pairs"><summary>İki halıyı yan yana oku</summary>
+      <ul>${pairStudies.map(pair=>`<li><a href="${pairLink(pair)}">${escape(pair.title)}</a></li>`).join('')}</ul>
+    </details>
     <form class="gallery-filters"><label>Tür, malzeme veya yöre ara<input type="search" name="ara" placeholder="Hereke, Holbein, şırdak…" value="${escape(query.get('ara') ?? '')}"></label>
       ${Object.entries(levels).map(([key, label]) => `<label>${label}<select name="${key}"></select></label>`).join('')}
       <label>İnceleme biçimi<select name="incele"><option value="">Tümü</option>

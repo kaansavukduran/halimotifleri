@@ -799,3 +799,17 @@ test('sumak includes the museum spelling soumak without losing the original desc
   await expect(page.locator('.facts')).toContainText('soumak weave');
   await expect(page.locator('.reading').last()).toContainText('Sumakta ipliğin yolu');
 });
+
+test('guided comparisons explain both photographs and survive a shared link',async({page})=>{
+  await page.setViewportSize({width:320,height:690});
+  await page.goto('./#/turler');
+  await page.locator('.study-pairs summary').click();
+  await page.getByRole('link',{name:'Ejderha deseni, iki teknik'}).click();
+  await page.reload();
+  await expect(page.locator('.pair-guide')).toContainText('simetrik düğüm');
+  await expect(page.locator('.pair-photos img')).toHaveCount(2);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+  await page.locator('.pair-photos h2 a').first().click();
+  await page.getByRole('link',{name:/Yan yana oku · Ejderha/}).click();
+  await expect(page.locator('.pair-guide')).toContainText('atkıların');
+});

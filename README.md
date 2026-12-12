@@ -101,3 +101,4 @@ Her sayfada en fazla 36 örnek gösterilir. Sayfa, arama ve filtreler bağlantı
 | 1.3.3 | İran | 22 | Bahçe, Polonaise, ağaçlı desenler ve Horasan |
 | 1.3.4 | Kafkasya | 17 | Sumak, Şirvan, Kazak, ejderhalı halılar ve Kuba |
 | 1.3.5 | Orta Asya | 11 | Teke ve Yomud ana halıları, Semerkant ve Herat |
+| 1.3.6 | Güney Asya | 17 | Keşmir ve Lahor, paşmina, kadife ve beş karşılaştırmalı okuma |

@@ -1,3 +1,4 @@
+import { pairStudies } from '../src/pair-studies.ts';
 import { archiveStudies } from '../src/archive-studies.ts';
 import { regionalMotifs } from '../src/regional-motifs.ts';
 import { regionalTypes } from '../src/regional-types.ts';
@@ -125,3 +126,12 @@ for (const study of archiveStudies) {
   studies.add(row.id);
 }
 console.log(`Verified ${studies.size} illustrated readings against archive sources.`);
+
+const paired = new Set();
+for (const pair of pairStudies) {
+  assert.ok(pair.title && pair.text && pair.ids.length===2);
+  for (const id of pair.ids) {
+    assert.ok(studies.has('met-'+id) && !paired.has(id),pair.title);
+    paired.add(id);
+  }
+}

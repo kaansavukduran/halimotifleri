@@ -1,3 +1,4 @@
+import { pairLink, pairStudies } from './pair-studies';
 import { searchText } from './rug-search';
 import { studyById } from './archive-studies';
 import { bindSave, saveControl } from './saved';
@@ -92,8 +93,10 @@ function reading(r: Entry) {
     link = '<a href="#/ders/lif">Liften ipliğe geçişi izle</a>';
   }
   const study = studyById.get(r.id);
+  const pair = pairStudies.find(p=>p.ids.some(id=>'met-'+id===r.id));
   const context = study ? `<section class="reading"><h2>${escape(study.subtype)}</h2><p>${escape(study.reading)}</p>
-    <p class="text-link"><a href="#/turler?bolge=${encodeURIComponent(study.area)}">${escape(study.area)} örneklerini incele</a></p></section>` : '';
+    <p class="text-link"><a href="#/turler?bolge=${encodeURIComponent(study.area)}">${escape(study.area)} örneklerini incele</a></p>
+    ${pair ? `<a class="text-link" href="${pairLink(pair)}">Yan yana oku · ${escape(pair.title)}</a>` : ''}</section>` : '';
   return `${context}<section class="reading"><h2>${title}</h2><p>${note}</p><p class="text-link">${link}</p></section>`;
 }
 
@@ -135,6 +138,7 @@ function comparison(a: Entry, b: Entry, query: URLSearchParams) {
   back.delete('ikinci');
   const clear = new URLSearchParams(back);
   clear.delete('ilk');
+  const guide = pairStudies.find(p=>'met-'+p.ids[0]===a.id && 'met-'+p.ids[1]===b.id);
   const both = threadInfo(a).filter(item => threadInfo(b).includes(item));
   const fields = [
     ['Tür', a.kind, b.kind], ['Yer veya gelenek', a.place, b.place],
@@ -146,7 +150,10 @@ function comparison(a: Entry, b: Entry, query: URLSearchParams) {
     <div class="section-heading"><div><h1>İki dokuma</h1>
       <p>${both.length ? 'İki kayıtta da geçen özellikler · ' + escape(both.join(', ')) : 'Ölçüleri ve yapım tekniklerini müzelerin verdiği bilgilerle incele.'}</p></div>
       <a href="${pageURL(clear)}" class="button secondary">Seçimleri kaldır</a></div>
-    <div class="pair-photos">${[a,b].map(r => `<div><h2><a href="#/koleksiyon/${r.id}${query?.size ? '?' + escape(query.toString()) : ''}">${escape(r.original)}</a></h2>${illustration(r)}
+    ${guide ? `<section class="pair-guide">
+      <h2>${escape(guide.title)}</h2><p>${escape(guide.text)}</p>
+      <a class="text-link" href="#/turler">Halı türlerine dön</a></section>` : ''}
+    <div class="pair-photos">${[a,b].map(r => `<div><h2><a href="#/koleksiyon/${r.id}${query?.size ? '?' + escape(query.toString()) : ''}">${guide ? name(r) : escape(r.original)}</a></h2>${illustration(r)}
       <p class="text-link">${sourceLink(r.url,'Kurum kaydını aç')}</p></div>`).join('')}</div>
     <table class="pair-facts"><caption>Fotoğraflar aynı ölçekte gösterilmiyor. Boş alanlarda kaynak bilgi vermemiştir.</caption>
       <thead><tr><th scope="col">Özellik</th><th scope="col">${name(a)}</th><th scope="col">${name(b)}</th></tr></thead>

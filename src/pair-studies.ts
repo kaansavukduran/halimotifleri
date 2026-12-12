@@ -1,0 +1,23 @@
+// Each comparison describes two identified archive objects. The first id
+// determines the display order, including when the link is opened from the second.
+export interface PairStudy {
+  ids: [number,number];
+  title: string;
+  text: string;
+}
+export const pairStudies: PairStudy[] = [
+  {ids:[445364,445311],title:'Uşak’ta yıldız ve madalyon',
+    text:'Yıldızlı örnekte göz bir büyük biçimden yanındakine geçer. Madalyonlu halıda ise en geniş biçim merkezde durur. İkisinde de yün ve simetrik düğüm kullanılmış. Yerleşimi değiştirince aynı teknikle iki ayrı düzen kurulabiliyor.'},
+  {ids:[451940,448423],title:'Bahçe halısının bütünü ve bir parça',
+    text:'Uzun halıdaki yolları gözle izle. Diğer halıdan kalan parçada aynı türden bir kesişimi daha yakından görebilirsin. Bu iki ayrı eseri birlikte incelemek, bir parçadaki küçük işaretlerin bütündeki görevini anlamayı kolaylaştırır.'},
+  {ids:[447577,452312],title:'Ejderha deseni, iki teknik',
+    text:'Kuba’ya atfedilen halının yüzeyini simetrik düğümlerin uçları oluşturur. Kırmızı zeminli örnekte desen, atkıların çözgülere sarılmasıyla eklenir. Müze iki eserde de ejderha adını kullanıyor.'},
+  {ids:[447506,452597],title:'İki Yomud halısının düğümleri',
+    text:'Her iki örnekte de göller sıralanıyor. Müze dar kuşaklı örnekte simetrik, diğerinde asimetrik düğüm kaydetmiş. Benzer desenli halıların düğüm yapısını öğrenmek için malzeme kaydına da bakmak gerekir.'},
+  {ids:[452554,452192],title:'Bir nişin içinde tek bitki ve bin çiçek',
+    text:'İlk halıda göz tek bir büyük gövdeyi aşağıdan yukarıya izler. Diğerinde kapı biçimindeki alan, çok sayıda küçük çiçekle dolar. Dış sınırı takip ettikten sonra içindeki şekillerin ölçeğine bak.'},
+];
+
+export function pairLink(pair: PairStudy) {
+  return `#/koleksiyon?ilk=met-${pair.ids[0]}&amp;ikinci=met-${pair.ids[1]}`;
+}
