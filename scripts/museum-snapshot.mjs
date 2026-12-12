@@ -6,15 +6,26 @@ const output = process.argv[2] ?? 'dist';
 const records = JSON.parse(await readFile(new URL('../src/artifacts.json', import.meta.url), 'utf8')).filter(record => record.id.startsWith('aic-'));
 const ids = records.map(record => record.museumId).join(',');
 const fields = 'id,main_reference_number,date_display,date_start,date_end,place_of_origin,medium_display,dimensions,image_id,is_public_domain,thumbnail,credit_line';
-const response = await fetch(`https://api.artic.edu/api/v1/artworks?ids=${ids}&limit=100&fields=${fields}`, { signal: AbortSignal.timeout(20000) });
-assert.ok(response.ok, `AIC catalog HTTP ${response.status}`);
-const { data } = await response.json();
-assert.ok(Array.isArray(data) && data.length > 0, 'AIC returned no records');
+const backup = JSON.parse(await readFile(new URL('./chicago/catalog.json', import.meta.url), 'utf8')).data;
+const cached = new Map(backup.map(item => [item.id, item]));
+let data = backup;
+if (!process.argv.includes('--offline')) {
+  try {
+    const response = await fetch(`https://api.artic.edu/api/v1/artworks?ids=${ids}&limit=100&fields=${fields}`, { signal: AbortSignal.timeout(20000) });
+    assert.ok(response.ok, `AIC catalog HTTP ${response.status}`);
+    const catalog = await response.json();
+    assert.ok(Array.isArray(catalog.data) && catalog.data.length, 'AIC returned no records');
+    data = catalog.data;
+  } catch (error) {
+    console.warn('Using the verified Chicago inventory:', error.message);
+  }
+}
 const inventory = new Map(data.map(item => [item?.id, item]));
 for (const record of records) {
-  const item = inventory.get(record.museumId);
-  assert.ok(item, `AIC did not return ${record.id}`);
+  const item = inventory.get(record.museumId) ?? cached.get(record.museumId);
+  assert.ok(item, `Missing ${record.id}`);
   assert.equal(item.main_reference_number, record.accession, record.id);
+  inventory.set(record.museumId, item);
 }
 const target = join(output, 'museum');
 await mkdir(target, { recursive: true });
@@ -27,6 +38,17 @@ async function saveRecord(record) {
   delete item.local_image;
   if (item.is_public_domain !== true || !/^[a-f0-9-]{36}$/i.test(item.image_id ?? '')) return item;
   eligible++;
+  const saved = cached.get(record.museumId);
+  if (saved?.is_public_domain === true && saved.image_id === item.image_id &&
+      saved.main_reference_number === record.accession && saved.local_image === `museum/${record.id}.jpg`) {
+    const name = `${record.id}.jpg`;
+    const jpeg = await readFile(new URL('./chicago/' + name, import.meta.url));
+    assert(jpeg.length > 500 && jpeg[0] === 255 && jpeg[1] === 216 && jpeg.at(-2) === 255 && jpeg.at(-1) === 217, record.id);
+    await writeFile(join(target, name), jpeg);
+    photos++;
+    return { ...item, local_image: saved.local_image };
+  }
+  if (process.argv.includes('--offline')) return item;
   const url = `https://www.artic.edu/iiif/2/${item.image_id}/full/843,/0/default.jpg`;
   try {
     let image;
@@ -64,7 +86,7 @@ for (let index = 0; index < records.length; index += 4) {
   snapshot.push(...await Promise.all(records.slice(index, index + 4).map(saveRecord)));
 }
 await writeFile(join(target, 'catalog.json'), JSON.stringify({ data: snapshot }) + '\n');
-const message = `AIC snapshot: ${snapshot.length} records, ${photos} of ${eligible} eligible CC0 photographs downloaded.`;
+const message = `AIC snapshot: ${snapshot.length} records, ${photos} of ${eligible} eligible CC0 photographs available locally.`;
 console.log(process.env.GITHUB_ACTIONS ? `::notice title=Museum snapshot::${message}` : message);
 if (imageProblems.size) {
   const problems = [...imageProblems].map(([problem, count]) => `${problem} (${count})`).join(', ');

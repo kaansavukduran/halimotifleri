@@ -72,3 +72,7 @@ Kayıt kaynakları Finna (2.578), Smithsonian (1.475), The Met (632), Art Instit
 Derslerin son okunan adımı ve fotoğraf görünümü bu tarayıcıdaki `halimotifleri.son-ders` kaydında saklanır. Tarayıcı depolaması kapalıyken de dersler serbestçe okunabilir. Rehberli tezgâh sıradaki ipliği seçer ve boş konumu işaretler. Serbest çalışmada iplik seçimi kullanıcıya aittir.
 
 Arayüzdeki değişiklikler ve görsel kullanım koşulları [CREDITS.md](CREDITS.md) dosyasında açıklanmıştır.
+
+### 1.1.1 · Chicago fotoğrafları
+
+`scripts/chicago` içinde saklanan 17 CC0 fotoğraf, 1.0.0 Pages dağıtımından alınmıştır. Yayın sırasında kurumun güncel bilgileri önceliklidir. Kimlik, envanter numarası, fotoğraf kimliği ve kamu malı işareti eşleşiyorsa mevcut fotoğraf kullanılır. Diğer uygun fotoğraflar için müzenin IIIF servisi denenir. Müze API’si erişilemezse doğrulanmış son katalog devreye girer. Yerelde `npm run build` ardından `node scripts/museum-snapshot.mjs dist --offline` ile ağ bağlantısı olmadan aynı kopyalar hazırlanabilir.

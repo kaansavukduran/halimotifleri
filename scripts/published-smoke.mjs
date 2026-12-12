@@ -11,9 +11,8 @@ const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
   const snapshot = await page.request.get(new URL('museum/catalog.json', url).href);
-  if (snapshot.status() === 404) {
-    console.warn('::warning title=Museum snapshot unavailable::The published site is using its bundled inventory.');
-  } else {
+  {
+    const baseline = JSON.parse(await readFile(new URL('./chicago/catalog.json', import.meta.url), 'utf8')).data;
     assert.ok(snapshot.ok(), `Museum snapshot HTTP ${snapshot.status()}`);
     const { data } = await snapshot.json();
     assert.equal(data.length, inventory.length);
@@ -24,6 +23,10 @@ try {
       const entry = entries.get(record.museumId);
       assert.equal(entry?.main_reference_number, record.accession, record.id);
       if (entry.is_public_domain === true && /^[a-f0-9-]{36}$/i.test(entry.image_id ?? '')) eligible++;
+      const saved = baseline.find(item => item.id === entry.id);
+      if (saved?.local_image && entry.is_public_domain === true && saved.image_id === entry.image_id) {
+        assert.equal(entry.local_image, saved.local_image, record.id);
+      }
       if (!entry.local_image) continue;
       assert.equal(entry.is_public_domain, true, record.id);
       assert.equal(entry.local_image, `museum/${record.id}.jpg`);
