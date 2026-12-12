@@ -18,6 +18,8 @@ export const pairStudies: PairStudy[] = [
     text:'İlk halıda göz tek bir büyük gövdeyi aşağıdan yukarıya izler. Diğerinde kapı biçimindeki alan, çok sayıda küçük çiçekle dolar. Dış sınırı takip ettikten sonra içindeki şekillerin ölçeğine bak.'},
   {ids:[634531,70553],title:'Eyer halısında iki farklı kesim',
     text:'İç Moğolistan’a atfedilen örneğin ortası daralıyor. Çin örneğinde köşeli girintiler var. İki dokumanın dış çizgilerini izleyerek eyerin biçimine uyum sağlamak için seçilmiş iki farklı çözümü görebilirsin.'},
+  {ids:[451052,448135],title:'Mısır’da iki küçük parça',
+    text:'9. yüzyıldan kalan küçük parçada çizgiler kesişiyor. Fustat parçasında dar bir şerit korunmuş. Yüzyıllar ayrı olsa da müze her iki parçada yün ve simetrik düğüm saptamış. Fotoğraflar ayrı ölçeklerde, gerçek boylar aşağıdaki tabloda.'},
 ];
 
 export function pairLink(pair: PairStudy) {

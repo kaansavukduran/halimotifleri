@@ -87,6 +87,9 @@ function reading(r: Entry) {
     title = 'Parçadan bütüne';
     note = 'İnce bir şeridin yanında tekrarlanan desen, kenar kuşağından kalmış olabilir. Parçanın bugünkü ölçüleri ilk dokumanın boyutlarını göstermez.';
     link = '<a href="#/ders/kusak">Kuşakları bir bütün üzerinde izle</a>';
+  } else if (hasAlternatives(r)) {
+    title = 'Malzeme kaydını okurken';
+    note = 'Müze, malzeme ya da yapım tekniği için bir olasılık belirtmiş. Filtrelerde kayıtta geçen terimler birlikte yer alır. Bunların hepsinin aynı eserde kullanıldığı kesinleşmiş olmayabilir.';
   } else if (features.includes('Yün')) {
     title = 'Yünün dokumadaki görevi';
     note = 'Yün, dikey çözgülerde, yatay atkılarda veya yüzeydeki havda kullanılabilir. Katalogda yalnızca yün yazıyorsa hangi ipliğin yünden yapıldığını kesin olarak bilemeyiz.';
@@ -142,7 +145,7 @@ function comparison(a: Entry, b: Entry, query: URLSearchParams) {
   const both = threadInfo(a).filter(item => threadInfo(b).includes(item));
   const fields = [
     ['Tür', a.kind, b.kind], ['Yer veya gelenek', a.place, b.place],
-    ['Tarih', a.date, b.date], ['Lif ve teknik', threadInfo(a).join(', '), threadInfo(b).join(', ')],
+    ['Tarih', a.date, b.date], [hasAlternatives(a) || hasAlternatives(b) ? 'Terimler ve olasılıklar' : 'Lif ve teknik', threadInfo(a).join(', '), threadInfo(b).join(', ')],
     ['Müze tanımı', a.medium, b.medium], ['Ölçüler', a.size, b.size],
     ['Kurum', a.museum, b.museum], ['Numara', a.inv, b.inv],
   ];
@@ -160,10 +163,14 @@ function comparison(a: Entry, b: Entry, query: URLSearchParams) {
       <tbody>${fields.map(([label,x,y])=>`<tr><th scope="row">${label}</th><td>${escape(x || '—')}</td><td>${escape(y || '—')}</td></tr>`).join('')}</tbody></table>`;
 }
 
+function hasAlternatives(r: Entry) {
+  return /\b(or|possibly|probably|perhaps)\b|\?/i.test(r.medium || '');
+}
+
 function facts(r: Entry) {
   const fields = [
     ['Kurum', r.museum], ['Kayıt numarası', r.inv], ['Özgün başlık', r.original],
-    ['Lif ve teknik', threadInfo(r).join(', ')], ['Yer veya gelenek', r.place], ['Tarih', r.date], ['Malzeme ve yapım', r.medium], ['Ölçüler', r.size],
+    [hasAlternatives(r) ? 'Kayıtta geçen terimler (olasılıklar dâhil)' : 'Lif ve teknik', threadInfo(r).join(', ')], ['Yer veya gelenek', r.place], ['Tarih', r.date], ['Malzeme ve yapım', r.medium], ['Ölçüler', r.size],
   ];
   return `<dl class="facts">${fields.filter(([,value]) => value).map(([label, value]) =>
     `<div><dt>${label}</dt><dd>${escape(value!)}</dd></div>`).join('')}</dl>

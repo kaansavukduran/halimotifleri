@@ -822,3 +822,10 @@ test('regional spellings find the same objects in the guide and in the archive',
     }
   }
 });
+
+test('uncertain museum fibre alternatives remain attributed and labelled', async({page})=>{
+  await page.goto('./#/koleksiyon/met-451045');
+  await expect(page.locator('.facts')).toContainText('Wool, cotton, or linen');
+  await expect(page.locator('.facts')).toContainText('olasılıklar dâhil');
+  await expect(page.locator('.reading').first()).toContainText('üç olasılık');
+});
