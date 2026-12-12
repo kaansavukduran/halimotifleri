@@ -1,3 +1,4 @@
+import { archiveStudies } from '../src/archive-studies.ts';
 import { regionalMotifs } from '../src/regional-motifs.ts';
 import { regionalTypes } from '../src/regional-types.ts';
 import assert from 'node:assert/strict';
@@ -113,3 +114,14 @@ for (const entry of archive) {
 }
 assert.equal(photos.size, 0, 'Archive contains unreferenced files');
 console.log(`Verified ${archive.length} archive sources and ${illustrated} illustrated entries.`);
+
+assert.equal(new Set(archiveStudies.map(row=>row.area)).size, 9);
+const studies = new Set();
+for (const study of archiveStudies) {
+  const row = archive.find(entry=>entry.id===study.artifact);
+  assert.ok(row?.image && row.license==='CC0' && row.url===study.source && row.area===study.area,study.artifact);
+  assert.ok(study.tradition && study.family && study.subtype && study.reading && study.name);
+  assert.ok(!studies.has(row.id),row.id);
+  studies.add(row.id);
+}
+console.log(`Verified ${studies.size} illustrated readings against archive sources.`);

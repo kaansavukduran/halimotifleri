@@ -84,3 +84,7 @@ Kapaktaki Saryk halısı işaretli göl motifine açılır. Ana sayfadan arama s
 Arşiv ve eser seçkisindeki tam ekran fotoğraflarda iki parmakla büyütme, sürükleme ve yön tuşları kullanılabilir. + ve − ölçeği değiştirir, 0 görüntüyü sığdırır, Esc fotoğrafı kapatır.
 
 Listem, kaydedilen eserlerin ve en son açılan 24 eserin kimliklerini tarayıcıda `halimotifleri:listem:v1` anahtarı altında tutar. Geçmiş duraklatılabilir ve kaydedilen eserlere dokunmadan temizlenebilir. Site verileri silinirse listeler de silinir.
+
+## 1.3.0 · Tür dizininde arşiv okumaları
+
+Tür dizininde dokuz bölgeden 103 fotoğraflı örnek yer alır. 61 seçki eserinde motifler fotoğraf üzerinde işaretlidir. [42 arşiv okuması](src/archive-studies.ts) The Met’in açık erişimli eserlerine bağlıdır. Bunlar 5.200 mevcut kayıttan seçilmiştir. Bir tür birden fazla eserle örneklendirilebilir. Derleme, her okumanın bölge, kaynak bağlantısı, fotoğraf ve lisans bilgilerini arşivle karşılaştırır.

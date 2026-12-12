@@ -1,3 +1,4 @@
+import { studyById } from './archive-studies';
 import { bindSave, saveControl } from './saved';
 import { bindViewer } from './viewer';
 import { version } from '../package.json';
@@ -26,7 +27,7 @@ interface Entry {
 const limit = 24;
 const number = (n: number) => n.toLocaleString('tr');
 const photo = (r: Entry) => asset('archive/' + r.id + '.webp');
-const name = (r: Entry) => escape(r.id.startsWith('fin-') || r.inv.length > 25 ? r.kind : r.kind + ' · ' + r.inv);
+const name = (r: Entry) => escape(studyById.get(r.id)?.name ?? (r.id.startsWith('fin-') || r.inv.length > 25 ? r.kind : r.kind + ' · ' + r.inv));
 const origin = (r: Entry) => escape([r.place, r.date].filter(Boolean).join(' · '));
 const unique = (values: string[]) => [...new Set(values)].sort((a,b) => a.localeCompare(b,'tr'));
 const pageURL = (q: URLSearchParams) => '#/koleksiyon' + (q.size ? '?' + escape(q.toString()) : '');
@@ -85,10 +86,14 @@ function reading(r: Entry) {
     note = 'Yün, dikey çözgülerde, yatay atkılarda veya yüzeydeki havda kullanılabilir. Katalogda yalnızca yün yazıyorsa hangi ipliğin yünden yapıldığını kesin olarak bilemeyiz.';
     link = '<a href="#/ders/lif">Liften ipliğe geçişi izle</a>';
   }
-  return `<section class="reading"><h2>${title}</h2><p>${note}</p><p class="text-link">${link}</p></section>`;
+  const study = studyById.get(r.id);
+  const context = study ? `<section class="reading"><h2>${escape(study.subtype)}</h2><p>${escape(study.reading)}</p>
+    <p class="text-link"><a href="#/turler?bolge=${encodeURIComponent(study.area)}">${escape(study.area)} örneklerini incele</a></p></section>` : '';
+  return `${context}<section class="reading"><h2>${title}</h2><p>${note}</p><p class="text-link">${link}</p></section>`;
 }
 
 const labels = [
+  [/\bsumak\b/, 'Sumak'],
   [/\basymmetrically knotted|\basymmetrical knot/, 'Asimetrik düğüm'],
   [/\bsymmetrically knotted|\bsymmetrical knot/, 'Simetrik düğüm'],
   [/spanish\) knotted|spanish knot/, 'İspanyol düğümü'],
@@ -189,7 +194,8 @@ function makeIndex(subset: Entry[]) {
     const features = threadInfo(r);
     let words = searchCache.get(r);
     if (!words) {
-      const original = normalizeSearch([r.id,r.original,r.museum,r.kind,r.inv,r.place,r.medium,r.area,r.date,...features].join(' '));
+      const study = studyById.get(r.id);
+      const original = normalizeSearch([study?.name,study?.family,study?.tradition,study?.subtype,r.id,r.original,r.museum,r.kind,r.inv,r.place,r.medium,r.area,r.date,...features].join(' '));
       const aliases = searchText(original);
       words = aliases === original ? original : aliases + ' ' + original;
       searchCache.set(r,words);

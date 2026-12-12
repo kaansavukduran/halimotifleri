@@ -385,6 +385,8 @@ test('type index connects local traditions and subtypes to the marked example', 
   await page.setViewportSize({ width: 360, height: 780 });
   await page.goto('./#/atlas');
   await page.getByRole('link', { name: 'Halı türlerini keşfet' }).click();
+  await expect(page.locator('.type-index article')).toHaveCount(103);
+  await page.getByLabel('İnceleme biçimi').selectOption('motif');
   await expect(page.locator('.type-index article')).toHaveCount(61);
   await page.getByLabel('Yöre veya gelenek').selectOption('Şirvan');
   await expect(page.locator('.type-index article')).toHaveCount(2);
@@ -721,4 +723,23 @@ test('markers announce their visible numbers and mobile views pass accessibility
     const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
     expect(audit.violations).toEqual([]);
   }
+});
+
+test('type index connects 42 sourced readings to nine regions and archive photos',async({page})=>{
+  await page.setViewportSize({width:320,height:760});
+  await page.goto('./#/turler?incele=arsiv');
+  const types = page.locator('.type-index article');
+  await expect(types).toHaveCount(42);
+  await expect(page.locator('[name=bolge] option')).toHaveCount(10);
+  await page.getByRole('searchbox').fill('sumak');
+  await expect(types).toHaveCount(1);
+  await page.getByRole('link',{name:'Arşivde incele'}).click();
+  await expect(page.locator('.reading').first()).toContainText('sarma hareketi');
+  await expect(page.locator('.archive-details img')).toHaveAttribute('src',/met-447487.webp/);
+  await expect(page.locator('.archive-details a[href*="metmuseum"]')).toHaveAttribute('href',/447487$/);
+  await page.locator('.back-link').click();
+  await expect(types).toHaveCount(1);
+  await expect(page.getByRole('searchbox')).toHaveValue('sumak');
+  await page.goto('./#/koleksiyon?ara=Gabbeh');
+  await expect(page.locator('.archive-grid')).toContainText('Batı İran · Gabbeh');
 });
